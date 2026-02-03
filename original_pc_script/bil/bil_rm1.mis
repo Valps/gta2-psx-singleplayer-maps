@@ -1,0 +1,167 @@
+// Decompiled from "bil_rm1.scr" Using Epic GTA2 Script Decompiler by T.M.
+
+COUNTER m_13_count1 = 0
+COUNTER m_13_count2 = 0
+COUNTER m_13_count3 = 0
+COUNTER m_13_count4 = 0
+COUNTER m_13_count5 = 0
+COUNTER m_13_count6 = 0
+COUNTER m_13_count7 = 0
+COUNTER m_13_count8 = 0
+COUNTER m_13_count9 = 0
+COUNTER m_13_count10 = 0
+COUNTER m_13_count11 = 0
+COUNTER m_13_count12 = 0
+COUNTER m_13_count13 = 0
+COUNTER m_13_count14 = 8999
+OBJ_DATA m_13_obj1
+OBJ_DATA m_13_obj2
+TIMER_DATA m_13_timer1
+
+m_13_function1:
+	SET savecount8 = 0
+	DISPLAY_MESSAGE (3856)
+	DISPLAY_BRIEF (3560)
+	SET savecount78 = 1
+	SET savecount80 = 1
+	DISPLAY_TIMER (m_13_timer1, 300)
+	m_13_obj1 = CREATE_OBJ (197.50, 15.50, 2.00) 0 COLLECT_02 15 END
+	m_13_obj2 = CREATE_OBJ (198.50, 15.50, 2.00) 0 COLLECT_04 15 END
+	FORCE_CLEANUP (m_13_obj1)
+	FORCE_CLEANUP (m_13_obj2)
+	SETUP_MODELCHECK_DESTROY (COPCAR)
+	WHILE_EXEC ( m_13_count1 < 2 )
+				IF ( HAS_MODELCHECK_HAPPENED() )
+							++m_13_count1
+				ENDIF
+				IF ( ( m_13_count1 = 1 )
+							AND ( m_13_count2 = 0 ) )
+
+							SET m_13_count2 = 1
+							DISPLAY_BRIEF_NOW (3561)
+				ENDIF
+				IF ( ( ( m_13_count14 = 0 )
+							AND ( m_13_count1 < 2 ) )
+							AND ( savecount8 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (3574)
+							SET savecount8 = 1
+							CLEAR_TIMER (m_13_timer1)
+							DISPLAY_MESSAGE (3730)
+							RETURN
+				ENDIF
+				--m_13_count14
+	ENDWHILE
+	IF ( ( m_13_count1 = 2 )
+				AND ( m_13_count13 = 0 ) )
+
+				SETUP_MODELCHECK_DESTROY (SWATVAN)
+				DISPLAY_BRIEF_NOW (3565)
+				SET m_13_count13 = 1
+	ENDIF
+	WHILE_EXEC ( ( m_13_count5 < 1 )
+				AND ( m_13_count13 = 1 ) )
+
+				IF ( HAS_MODELCHECK_HAPPENED() )
+							++m_13_count5
+				ENDIF
+				IF ( ( ( m_13_count14 = 0 )
+							AND ( m_13_count5 < 1 ) )
+							AND ( savecount8 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (3575)
+							SET savecount8 = 1
+							CLEAR_TIMER (m_13_timer1)
+							DISPLAY_MESSAGE (3730)
+							RETURN
+				ENDIF
+				--m_13_count14
+	ENDWHILE
+	IF ( ( m_13_count5 = 1 )
+				AND ( m_13_count13 = 1 ) )
+
+				SETUP_MODELCHECK_DESTROY (EDSELFBI)
+				DISPLAY_BRIEF_NOW (3569)
+				SET m_13_count13 = 2
+	ENDIF
+	WHILE_EXEC ( ( m_13_count9 < 2 )
+				AND ( m_13_count13 = 2 ) )
+
+				IF ( HAS_MODELCHECK_HAPPENED() )
+							++m_13_count9
+				ENDIF
+				IF ( ( m_13_count9 = 1 )
+							AND ( m_13_count10 = 0 ) )
+
+							SET m_13_count10 = 1
+							DISPLAY_BRIEF_NOW (3570)
+				ENDIF
+				IF ( ( ( m_13_count14 = 0 )
+							AND ( m_13_count9 < 2 ) )
+							AND ( savecount8 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (3576)
+							SET savecount8 = 1
+							CLEAR_TIMER (m_13_timer1)
+							DISPLAY_MESSAGE (3730)
+							RETURN
+				ENDIF
+				--m_13_count14
+	ENDWHILE
+	IF ( ( ( ( ( m_13_count5 >= 1 )
+				AND ( m_13_count1 >= 2 ) )
+				AND ( m_13_count9 >= 2 ) )
+				AND ( savecount8 = 0 ) )
+				AND ( savecount50 = 0 ) )
+
+				CLEAR_ALL_BRIEFS ()
+				DISPLAY_BRIEF (3573)
+				SET savecount50 = 1
+				CLEAR_TIMER (m_13_timer1)
+				++savecount94
+				DISPLAY_MESSAGE (3100)
+				ADD_SCORE (p1, 60000)
+				ADD_MULTIPLIER (p1, 1)
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (russgang, p1, 1)
+				CLEAR_WANTED_LEVEL (p1)
+				RETURN
+	ENDIF
+
+	m_13_function2:
+	REMOVE_ARROW (arrow1)
+	REMOVE_ARROW (arrow2)
+	REMOVE_ARROW (arrow3)
+	REMOVE_ARROW (arrow4)
+	CLEAR_TIMER (m_13_timer1)
+	IF ( savecount50 = 1 )
+				++savecount84
+				++savecount88
+				IF ( savecount84 > 6 )
+							DISPLAY_BRIEF (3673)
+							DISPLAY_MESSAGE (3672)
+				ENDIF
+	ENDIF
+	IF ( savecount8 = 1 )
+				++savecount87
+				++savecount89
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (russgang, p1, -1)
+				CLEAR_WANTED_LEVEL (p1)
+	ENDIF
+	IF ( CHECK_DEATHARREST_EXECUTED() )
+				++savecount87
+				++savecount89
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (russgang, p1, -1)
+				CLEAR_WANTED_LEVEL (p1)
+	ENDIF
+	MISSION_HAS_FINISHED ()
+	SET savecount78 = 0
+	SET savecount80 = 0
+RETURN
+
+MISSIONSTART
+GOSUB m_13_function1:
+GOSUB m_13_function2:
+MISSIONEND

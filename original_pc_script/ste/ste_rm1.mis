@@ -1,0 +1,395 @@
+// Decompiled from "ste_rm1.scr" Using Epic GTA2 Script Decompiler by T.M.
+
+CHAR_DATA m_6_chr1
+CHAR_DATA m_6_chr2
+CHAR_DATA m_6_chr3
+CHAR_DATA m_6_chr4
+CHAR_DATA m_6_chr5
+CHAR_DATA m_6_chr6
+CHAR_DATA m_6_chr7
+CHAR_DATA m_6_chr8
+CAR_DATA m_6_auto1
+COUNTER m_6_count1 = 0
+COUNTER m_6_count2 = 0
+COUNTER m_6_count3 = 0
+COUNTER m_6_count4 = 0
+COUNTER m_6_count5 = 0
+COUNTER m_6_count6 = 0
+COUNTER m_6_count7 = 0
+COUNTER m_6_count8 = 0
+COUNTER m_6_count9 = 0
+COUNTER m_6_count10 = 0
+COUNTER m_6_count11 = 0
+COUNTER m_6_count12 = 0
+COUNTER m_6_count13 = 0
+COUNTER m_6_count14 = 0
+COUNTER m_6_count15 = 0
+COUNTER m_6_count16 = 0
+COUNTER m_6_count17 = 0
+COUNTER m_6_count18 = 0
+COUNTER m_6_count19 = 0
+COUNTER m_6_count20 = 0
+COUNTER m_6_count21 = 0
+COUNTER m_6_count22 = 0
+COUNTER m_6_count23 = 0
+SOUND m_6_sound1
+
+m_6_function1:
+	SET savecount11 = 0
+	DISPLAY_MESSAGE (2673)
+	SET savecount81 = 1
+	SET savecount83 = 1
+	DISPLAY_BRIEF (2051)
+	m_6_chr8 = CREATE_CHAR (70.50, 28.50, 2.00) 6 90 CRIMINAL END
+	GIVE_WEAPON (m_6_chr8, PISTOL)
+	ADD_CHAR_TO_GANG (m_6_chr8, redngang)
+	ADD_GROUP_TO_CHARACTER (m_6_chr8, 6)
+	SET_CHAR_OBJECTIVE (m_6_chr8, WAIT_ON_FOOT)
+	SET_CHAR_THREAT_REACTION (m_6_chr8, NO_REACTION)
+	MAKE_NEW_LEADER_OF_GROUP (m_6_chr8, p1)
+	m_6_chr1 = CREATE_CHAR (63.50, 193.50, 2.00) 8 90 CRIMINAL_TYPE1 END
+	SET_CHAR_OBJECTIVE (m_6_chr1, KILL_CHAR_ANY_MEANS, p1)
+	SET_CHAR_THREAT_REACTION (m_6_chr1, NO_REACTION)
+	SET_CHAR_THREAT_SEARCH (m_6_chr1, LINE_OF_SIGHT_PLAYER_ONLY)
+	GIVE_WEAPON (m_6_chr1, PISTOL)
+	ADD_CHAR_TO_GANG (m_6_chr1, zaibgang)
+	SET_FAVOURITE_MODEL (m_6_chr1, VTYPE)
+	SET m_6_count2 = 1
+	m_6_chr2 = CREATE_CHAR (216.50, 164.50, 2.00) 8 90 CRIMINAL_TYPE1 END
+	SET_CHAR_OBJECTIVE (m_6_chr2, KILL_CHAR_ANY_MEANS, p1)
+	SET_CHAR_THREAT_REACTION (m_6_chr2, NO_REACTION)
+	SET_CHAR_THREAT_SEARCH (m_6_chr2, LINE_OF_SIGHT_PLAYER_ONLY)
+	GIVE_WEAPON (m_6_chr2, SHOTGUN)
+	ADD_CHAR_TO_GANG (m_6_chr2, zaibgang)
+	SET_FAVOURITE_MODEL (m_6_chr2, VTYPE)
+	SET m_6_count3 = 1
+	WHILE_EXEC ( m_6_count1 < 8 )
+				IF ( ( m_6_count2 = 1 )
+							AND ( HAS_CHARACTER_DIED(m_6_chr1) ) )
+
+							REMOVE_ARROW (arrow2)
+							++m_6_count1
+							SET m_6_count2 = 0
+				ENDIF
+				IF ( ( ( m_6_count2 = 0 )
+							AND ( m_6_count1 < 8 ) )
+							AND ( m_6_count22 < 6 ) )
+
+							m_6_chr1 = CREATE_CHAR (63.50, 193.50, 2.00) 8 90 CRIMINAL END
+							SET_CHAR_OBJECTIVE (m_6_chr1, KILL_CHAR_ANY_MEANS, p1)
+							SET_CHAR_THREAT_REACTION (m_6_chr1, NO_REACTION)
+							SET_CHAR_THREAT_SEARCH (m_6_chr1, LINE_OF_SIGHT_PLAYER_ONLY)
+							ADD_CHAR_TO_GANG (m_6_chr1, zaibgang)
+							SET_FAVOURITE_MODEL (m_6_chr1, VTYPE)
+							++m_6_count22
+							IF ( ( m_6_count1 = 1 )
+										AND ( m_6_count6 = 0 ) )
+
+										GIVE_WEAPON (m_6_chr1, SHOTGUN)
+										SET m_6_count6 = 1
+										SET m_6_count2 = 1
+							ENDIF
+							IF ( ( m_6_count1 = 2 )
+										AND ( m_6_count7 = 0 ) )
+
+										GIVE_WEAPON (m_6_chr1, SHOTGUN)
+										SET m_6_count7 = 1
+										SET m_6_count2 = 1
+							ENDIF
+							IF ( ( m_6_count1 = 3 )
+										AND ( m_6_count8 = 0 ) )
+
+										GIVE_WEAPON (m_6_chr1, GRENADE)
+										SET m_6_count8 = 1
+										SET m_6_count2 = 1
+							ENDIF
+							IF ( ( m_6_count1 = 4 )
+										AND ( m_6_count9 = 0 ) )
+
+										GIVE_WEAPON (m_6_chr1, MACHINE_GUN)
+										SET m_6_count9 = 1
+										SET m_6_count2 = 1
+							ENDIF
+							IF ( ( m_6_count1 = 5 )
+										AND ( m_6_count10 = 0 ) )
+
+										GIVE_WEAPON (m_6_chr1, MOLOTOV)
+										SET m_6_count10 = 1
+										SET m_6_count2 = 1
+							ENDIF
+							IF ( ( m_6_count1 = 6 )
+										AND ( m_6_count11 = 0 ) )
+
+										GIVE_WEAPON (m_6_chr1, MACHINE_GUN)
+										SET m_6_count11 = 1
+										SET m_6_count2 = 1
+							ENDIF
+							IF ( ( m_6_count1 = 7 )
+										AND ( m_6_count12 = 0 ) )
+
+										GIVE_WEAPON (m_6_chr1, SILENCED_MACHINE_GUN)
+										SET m_6_count12 = 1
+										SET m_6_count2 = 1
+							ENDIF
+				ENDIF
+				IF ( ( m_6_count3 = 1 )
+							AND ( HAS_CHARACTER_DIED(m_6_chr2) ) )
+
+							REMOVE_ARROW (arrow3)
+							++m_6_count1
+							SET m_6_count3 = 0
+				ENDIF
+				IF ( ( ( m_6_count3 = 0 )
+							AND ( m_6_count1 < 8 ) )
+							AND ( m_6_count22 < 6 ) )
+
+							m_6_chr2 = CREATE_CHAR (216.50, 164.50, 2.00) 8 90 CRIMINAL END
+							SET_CHAR_OBJECTIVE (m_6_chr2, KILL_CHAR_ANY_MEANS, p1)
+							SET_CHAR_THREAT_REACTION (m_6_chr2, NO_REACTION)
+							SET_CHAR_THREAT_SEARCH (m_6_chr2, LINE_OF_SIGHT_PLAYER_ONLY)
+							ADD_CHAR_TO_GANG (m_6_chr2, zaibgang)
+							SET_FAVOURITE_MODEL (m_6_chr2, VTYPE)
+							++m_6_count22
+							IF ( ( m_6_count1 = 1 )
+										AND ( m_6_count6 = 0 ) )
+
+										GIVE_WEAPON (m_6_chr2, SHOTGUN)
+										SET m_6_count6 = 1
+										SET m_6_count3 = 1
+							ENDIF
+							IF ( ( m_6_count1 = 2 )
+										AND ( m_6_count7 = 0 ) )
+
+										GIVE_WEAPON (m_6_chr2, PISTOL)
+										SET m_6_count7 = 1
+										SET m_6_count3 = 1
+							ENDIF
+							IF ( ( m_6_count1 = 3 )
+										AND ( m_6_count8 = 0 ) )
+
+										GIVE_WEAPON (m_6_chr2, GRENADE)
+										SET m_6_count8 = 1
+										SET m_6_count3 = 1
+							ENDIF
+							IF ( ( m_6_count1 = 4 )
+										AND ( m_6_count9 = 0 ) )
+
+										GIVE_WEAPON (m_6_chr2, PISTOL)
+										SET m_6_count9 = 1
+										SET m_6_count3 = 1
+							ENDIF
+							IF ( ( m_6_count1 = 5 )
+										AND ( m_6_count10 = 0 ) )
+
+										GIVE_WEAPON (m_6_chr2, MOLOTOV)
+										SET m_6_count10 = 1
+										SET m_6_count3 = 1
+							ENDIF
+							IF ( ( m_6_count1 = 6 )
+										AND ( m_6_count11 = 0 ) )
+
+										GIVE_WEAPON (m_6_chr2, PISTOL)
+										SET m_6_count11 = 1
+										SET m_6_count3 = 1
+							ENDIF
+							IF ( ( m_6_count1 = 7 )
+										AND ( m_6_count12 = 0 ) )
+
+										GIVE_WEAPON (m_6_chr2, SILENCED_MACHINE_GUN)
+										SET m_6_count12 = 1
+										SET m_6_count3 = 1
+							ENDIF
+				ENDIF
+				IF ( m_6_count3 = 1 )
+							IF ( ( IS_ITEM_ONSCREEN(m_6_chr2) )
+										AND ( m_6_count5 = 0 ) )
+
+										POINT_ARROW_AT (arrow3, m_6_chr2)
+										SET m_6_count5 = 1
+										IF ( IS_CHARACTER_IN_ANY_CAR(p1) )
+													SET_CHAR_MAX_DRIVESPEED (m_6_chr2, 0.40)
+										ELSE
+													SET_CHAR_MAX_DRIVESPEED (m_6_chr2, 0.00)
+										ENDIF
+							ENDIF
+				ENDIF
+				IF ( m_6_count3 = 1 )
+							IF ( ( NOT ( IS_ITEM_ONSCREEN(m_6_chr2) ) )
+										AND ( m_6_count5 = 1 ) )
+
+										SET m_6_count5 = 0
+										REMOVE_ARROW (arrow3)
+										IF ( IS_CHARACTER_IN_ANY_CAR(p1) )
+													SET_CHAR_MAX_DRIVESPEED (m_6_chr2, 0.40)
+										ELSE
+													SET_CHAR_MAX_DRIVESPEED (m_6_chr2, 0.00)
+										ENDIF
+							ENDIF
+				ENDIF
+				IF ( m_6_count3 = 1 )
+							IF ( ( IS_CHARACTER_IN_ANY_CAR(p1) )
+										AND ( IS_ITEM_ONSCREEN(m_6_chr2) ) )
+
+										SET_CHAR_MAX_DRIVESPEED (m_6_chr2, 0.40)
+							ELSE
+										IF ( ( NOT ( IS_CHARACTER_IN_ANY_CAR(p1) ) )
+													AND ( IS_ITEM_ONSCREEN(m_6_chr2) ) )
+
+													SET_CHAR_MAX_DRIVESPEED (m_6_chr2, 0.00)
+										ENDIF
+							ENDIF
+				ENDIF
+				IF ( m_6_count2 = 1 )
+							IF ( ( IS_ITEM_ONSCREEN(m_6_chr1) )
+										AND ( m_6_count4 = 0 ) )
+
+										POINT_ARROW_AT (arrow2, m_6_chr1)
+										SET m_6_count4 = 1
+										IF ( IS_CHARACTER_IN_ANY_CAR(p1) )
+													SET_CHAR_MAX_DRIVESPEED (m_6_chr1, 0.40)
+										ELSE
+													SET_CHAR_MAX_DRIVESPEED (m_6_chr1, 0.00)
+										ENDIF
+							ENDIF
+				ENDIF
+				IF ( m_6_count2 = 1 )
+							IF ( ( NOT ( IS_ITEM_ONSCREEN(m_6_chr1) ) )
+										AND ( m_6_count4 = 1 ) )
+
+										SET m_6_count4 = 0
+										REMOVE_ARROW (arrow2)
+										IF ( IS_CHARACTER_IN_ANY_CAR(p1) )
+													SET_CHAR_MAX_DRIVESPEED (m_6_chr1, 0.40)
+										ELSE
+													SET_CHAR_MAX_DRIVESPEED (m_6_chr1, 0.00)
+										ENDIF
+							ENDIF
+				ENDIF
+				IF ( m_6_count2 = 1 )
+							IF ( ( IS_CHARACTER_IN_ANY_CAR(p1) )
+										AND ( IS_ITEM_ONSCREEN(m_6_chr1) ) )
+
+										SET_CHAR_MAX_DRIVESPEED (m_6_chr1, 0.40)
+							ELSE
+										IF ( ( NOT ( IS_CHARACTER_IN_ANY_CAR(p1) ) )
+													AND ( IS_ITEM_ONSCREEN(m_6_chr1) ) )
+
+													SET_CHAR_MAX_DRIVESPEED (m_6_chr1, 0.00)
+										ENDIF
+							ENDIF
+				ENDIF
+	ENDWHILE
+	DISPLAY_BRIEF (2060)
+	REMOVE_ARROW (arrow2)
+	REMOVE_ARROW (arrow3)
+	DISPLAY_BRIEF (2061)
+	m_6_auto1 = CREATE_CAR (128.00, 126.50, 2.00) 1 95 LIMO END
+	SET_CAR_BULLETPROOF (m_6_auto1, ON)
+	SET_CAR_FLAMEPROOF (m_6_auto1, ON)
+	SET_CAR_ROCKETPROOF (m_6_auto1, ON)
+	m_6_chr3 = CREATE_CHAR (128.50, 125.50, 2.00) 8 90 GUARD END
+	SET_CHAR_THREAT_SEARCH (m_6_chr3, AREA_PLAYER_ONLY)
+	SET_CHAR_THREAT_REACTION (m_6_chr3, REACT_AS_NORMAL)
+	GIVE_WEAPON (m_6_chr3, MACHINE_GUN)
+	ADD_CHAR_TO_GANG (m_6_chr3, zaibgang)
+	SET_CHAR_OBJECTIVE (m_6_chr3, WAIT_ON_FOOT)
+	m_6_chr4 = CREATE_CHAR (129.50, 125.50, 2.00) 8 90 GUARD END
+	SET_CHAR_THREAT_SEARCH (m_6_chr4, AREA_PLAYER_ONLY)
+	SET_CHAR_THREAT_REACTION (m_6_chr4, REACT_AS_NORMAL)
+	GIVE_WEAPON (m_6_chr4, MACHINE_GUN)
+	ADD_CHAR_TO_GANG (m_6_chr4, zaibgang)
+	SET_CHAR_OBJECTIVE (m_6_chr4, WAIT_ON_FOOT)
+	m_6_chr5 = CREATE_CHAR (128.50, 127.50, 2.00) 8 90 GUARD END
+	SET_CHAR_THREAT_SEARCH (m_6_chr5, AREA_PLAYER_ONLY)
+	SET_CHAR_THREAT_REACTION (m_6_chr5, REACT_AS_NORMAL)
+	GIVE_WEAPON (m_6_chr5, MACHINE_GUN)
+	ADD_CHAR_TO_GANG (m_6_chr5, zaibgang)
+	SET_CHAR_OBJECTIVE (m_6_chr5, WAIT_ON_FOOT)
+	m_6_chr6 = CREATE_CHAR (129.50, 127.50, 2.00) 8 90 GUARD END
+	SET_CHAR_THREAT_SEARCH (m_6_chr6, AREA_PLAYER_ONLY)
+	SET_CHAR_THREAT_REACTION (m_6_chr6, REACT_AS_NORMAL)
+	GIVE_WEAPON (m_6_chr6, MACHINE_GUN)
+	ADD_CHAR_TO_GANG (m_6_chr6, zaibgang)
+	SET_CHAR_OBJECTIVE (m_6_chr6, WAIT_ON_FOOT)
+	m_6_chr7 = CREATE_CHAR (128.50, 129.50, 2.00) 8 90 DUMMY END
+	SET_CHAR_OBJECTIVE (m_6_chr7, ENTER_CAR_AS_PASSENGER, m_6_auto1)
+	POINT_ARROW_AT (arrow1, m_6_auto1)
+	WHILE_EXEC ( m_6_count23 = 0 )
+				IF ( IS_CHAR_OBJECTIVE_PASSED(m_6_chr7) )
+							CHANGE_CAR_LOCK (m_6_auto1, LOCKED)
+				ENDIF
+				IF ( IS_CAR_WRECKED(m_6_auto1) )
+							DELETE_ITEM (m_6_sound1)
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (2062)
+							DISPLAY_MESSAGE (2999)
+							SET m_6_count23 = 1
+							ADD_SCORE (p1, 50000)
+							SET savecount53 = 1
+							CLEAR_WANTED_LEVEL (p1)
+							ADD_MULTIPLIER (p1, 1)
+							CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (redngang, p1, 1)
+							RETURN
+				ENDIF
+				IF ( m_6_count21 = 1 )
+							DISPLAY_BRIEF (2065)
+							SET m_6_count21 = 2
+				ENDIF
+				IF ( ( CHECK_ANY_WEAPON_TYPE_HIT_CAR(m_6_auto1) )
+							AND ( m_6_count21 = 0 ) )
+
+							IF ( ( ( ( ( ( ( ( ( ( CHECK_WEAPON_TYPE_HIT_CAR(m_6_auto1, BY_EXPLOSION) )
+										OR ( CHECK_WEAPON_TYPE_HIT_CAR(m_6_auto1, BY_GUN) ) )
+										OR ( CHECK_WEAPON_TYPE_HIT_CAR(m_6_auto1, BY_FLAMETHROWER) ) )
+										OR ( CHECK_WEAPON_TYPE_HIT_CAR(m_6_auto1, BY_GRENADE) ) )
+										OR ( CHECK_WEAPON_TYPE_HIT_CAR(m_6_auto1, BY_MOLOTOV) ) )
+										OR ( CHECK_WEAPON_TYPE_HIT_CAR(m_6_auto1, BY_ROCKET_LAUNCHER) ) )
+										OR ( CHECK_WEAPON_TYPE_HIT_CAR(m_6_auto1, BY_ELECTRO_WEAPON) ) )
+										OR ( CHECK_WEAPON_TYPE_HIT_CAR(m_6_auto1, BY_ROCKET_LAUNCHER) ) )
+										OR ( CHECK_WEAPON_TYPE_HIT_CAR(m_6_auto1, BY_ELECTRO_WEAPON) ) )
+										OR ( CHECK_WEAPON_TYPE_HIT_CAR(m_6_auto1, BY_SHOTGUN) ) )
+
+										DISPLAY_BRIEF (2063)
+										m_6_sound1 = CREATE_SOUND (128.00, 126.50, 2.00) SMUG_LAUGH PLAY_FOREVER END
+										SET m_6_count21 = 1
+							ENDIF
+				ENDIF
+	ENDWHILE
+RETURN
+
+
+m_6_function2:
+	IF ( m_6_count21 = 1 )
+				DELETE_ITEM (m_6_sound1)
+	ENDIF
+	IF ( NOT ( HAS_CHARACTER_DIED(m_6_chr8) ) )
+				DESTROY_GROUP (m_6_chr8)
+	ENDIF
+	SET savecount81 = 0
+	SET savecount83 = 0
+	REMOVE_ARROW (arrow1)
+	REMOVE_ARROW (arrow3)
+	REMOVE_ARROW (arrow4)
+	IF ( NOT ( HAS_CHARACTER_DIED(m_6_chr1) ) )
+				MAKE_CHAR_DO_NOTHING (m_6_chr1)
+	ENDIF
+	IF ( NOT ( HAS_CHARACTER_DIED(m_6_chr2) ) )
+				MAKE_CHAR_DO_NOTHING (m_6_chr2)
+	ENDIF
+	IF ( savecount53 = 1 )
+				++savecount87
+				++savecount91
+	ENDIF
+	IF ( CHECK_DEATHARREST_EXECUTED() )
+				++savecount90
+				++savecount92
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (redngang, p1, -1)
+				CLEAR_WANTED_LEVEL (p1)
+	ENDIF
+	MISSION_HAS_FINISHED ()
+RETURN
+
+MISSIONSTART
+GOSUB m_6_function1:
+GOSUB m_6_function2:
+MISSIONEND

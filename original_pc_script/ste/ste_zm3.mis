@@ -1,0 +1,140 @@
+// Decompiled from "ste_zm3.scr" Using Epic GTA2 Script Decompiler by T.M.
+
+COUNTER m_22_count1 = 0
+COUNTER m_22_count2 = 0
+COUNTER m_22_count3 = 0
+COUNTER m_22_count4 = 0
+COUNTER m_22_count5 = 0
+COUNTER m_22_count6 = 0
+COUNTER m_22_count7 = 0
+COUNTER m_22_count8 = 0
+COUNTER m_22_count9 = 0
+COUNTER m_22_count10 = 0
+OBJ_DATA m_22_obj1
+CHAR_DATA m_22_chr1
+CAR_DATA m_22_auto1
+CAR_DATA m_22_auto2
+CAR_DATA m_22_auto3
+CAR_DATA m_22_auto4
+
+m_22_function1:
+	SET savecount84 = 1
+	SET savecount81 = 1
+	DISPLAY_MESSAGE (2468)
+	DISPLAY_BRIEF (2881)
+	MAKE_DOOR_AUTOMATIC (door1)
+	WHILE_EXEC ( m_22_count1 = 0 )
+				IF ( ( IS_CHARACTER_IN_MODEL(p1, SWATVAN) )
+							AND ( m_22_count2 = 0 ) )
+
+							DISPLAY_BRIEF (2882)
+							POINT_ARROW_AT (arrow1, 211.00, 33.00, 3.00)
+							SET m_22_count2 = 1
+							STORE_CAR_CHARACTER_IS_IN (p1, m_22_auto1)
+							UPDATE_DOOR_TARGET (door1, m_22_auto1)
+				ENDIF
+				IF ( ( NOT ( IS_CHARACTER_IN_MODEL(p1, SWATVAN) ) )
+							AND ( m_22_count2 = 1 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (2883)
+							REMOVE_ARROW (arrow1)
+							SET m_22_count2 = 0
+				ENDIF
+				IF ( ( ( m_22_count2 = 1 )
+							AND ( IS_CAR_IN_BLOCK(m_22_auto1, 211.00, 31.00, 3.00, 2.00, 2.00) ) )
+							AND ( IS_CHARACTER_IN_CAR(p1, m_22_auto1) ) )
+
+							REMOVE_ARROW (arrow1)
+							PARK (m_22_auto1, door1)
+							SET m_22_count7 = 1
+				ENDIF
+				IF ( m_22_count7 = 1 )
+							WHILE_EXEC ( NOT ( HAS_PARK_FINISHED() ) )
+										DO_NOWT
+										ENDEXEC
+							ENDWHILE
+							SET m_22_count1 = 1
+				ENDIF
+	ENDWHILE
+	DISPLAY_BRIEF (2884)
+	WHILE_EXEC ( m_22_count3 = 0 )
+				IF ( ( IS_CHARACTER_IN_MODEL(p1, EDSELFBI) )
+							AND ( m_22_count4 = 0 ) )
+
+							DISPLAY_BRIEF (2885)
+							POINT_ARROW_AT (arrow1, 211.00, 33.00, 3.00)
+							SET m_22_count4 = 1
+							STORE_CAR_CHARACTER_IS_IN (p1, m_22_auto1)
+							UPDATE_DOOR_TARGET (door1, m_22_auto1)
+				ENDIF
+				IF ( ( NOT ( IS_CHARACTER_IN_MODEL(p1, EDSELFBI) ) )
+							AND ( m_22_count4 = 1 ) )
+
+							DISPLAY_BRIEF_NOW (2886)
+							REMOVE_ARROW (arrow1)
+							SET m_22_count4 = 0
+				ENDIF
+				IF ( ( ( m_22_count4 = 1 )
+							AND ( IS_CAR_IN_BLOCK(m_22_auto1, 211.00, 31.00, 3.00, 2.00, 2.00) ) )
+							AND ( IS_CHARACTER_IN_CAR(p1, m_22_auto1) ) )
+
+							REMOVE_ARROW (arrow1)
+							PARK (m_22_auto1, door1)
+							SET m_22_count8 = 1
+				ENDIF
+				IF ( m_22_count8 = 1 )
+							WHILE_EXEC ( NOT ( HAS_PARK_FINISHED() ) )
+										DO_NOWT
+										ENDEXEC
+							ENDWHILE
+							SET m_22_count3 = 1
+				ENDIF
+	ENDWHILE
+	IF ( ( ( m_22_count1 = 1 )
+				AND ( m_22_count3 = 1 ) )
+				AND ( m_22_count10 = 0 ) )
+
+				CLEAR_ALL_BRIEFS ()
+				DISPLAY_BRIEF (2890)
+				ADD_SCORE (p1, 50000)
+				SET savecount65 = 1
+				DISPLAY_MESSAGE (2999)
+				IF ( savecount58 = 1 )
+							SET_PHONE_DEAD (obj13)
+							DISABLE_THREAD_TRIGGER (trigger8)
+				ENDIF
+				IF ( savecount59 = 1 )
+							SET_PHONE_DEAD (obj14)
+							DISABLE_THREAD_TRIGGER (trigger9)
+				ENDIF
+				CLEAR_WANTED_LEVEL (p1)
+				ADD_MULTIPLIER (p1, 1)
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (zaibgang, p1, 1)
+	ENDIF
+RETURN
+
+
+m_22_function2:
+	SET savecount81 = 0
+	SET savecount84 = 0
+	REMOVE_ARROW (arrow1)
+	MAKE_DOOR_MANUAL (door1)
+	IF ( savecount65 = 1 )
+				++savecount86
+				++savecount91
+	ENDIF
+	IF ( CHECK_DEATHARREST_EXECUTED() )
+				++savecount89
+				++savecount92
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (zaibgang, p1, -1)
+				CLEAR_WANTED_LEVEL (p1)
+	ENDIF
+	MISSION_HAS_FINISHED ()
+RETURN
+
+MISSIONSTART
+SET savecount23 = 0
+GOSUB m_22_function1:
+GOSUB m_22_function2:
+MISSIONEND

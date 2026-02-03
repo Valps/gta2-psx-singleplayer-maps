@@ -1,0 +1,933 @@
+// Decompiled from "bil_kh2.scr" Using Epic GTA2 Script Decompiler by T.M.
+
+CHAR_DATA m_5_chr1
+CHAR_DATA m_5_chr2
+CHAR_DATA m_5_chr3
+CHAR_DATA m_5_chr4
+CHAR_DATA m_5_chr5
+CHAR_DATA m_5_chr6
+CHAR_DATA m_5_chr7
+CHAR_DATA m_5_chr8
+CHAR_DATA m_5_chr9
+CHAR_DATA m_5_chr10
+CHAR_DATA m_5_chr11
+CHAR_DATA m_5_chr12
+CHAR_DATA m_5_chr13
+OBJ_DATA m_5_obj1
+OBJ_DATA m_5_obj2
+OBJ_DATA m_5_obj3
+OBJ_DATA m_5_obj4
+OBJ_DATA m_5_obj5
+COUNTER m_5_count1 = 0
+COUNTER m_5_count2 = 0
+COUNTER m_5_count3 = 0
+COUNTER m_5_count4 = 0
+COUNTER m_5_count5 = 0
+COUNTER m_5_count6 = 0
+COUNTER m_5_count7 = 0
+COUNTER m_5_count8 = 0
+COUNTER m_5_count9 = 0
+COUNTER m_5_count10 = 0
+COUNTER m_5_count11 = 0
+COUNTER m_5_count12 = 0
+COUNTER m_5_count13 = 0
+COUNTER m_5_count14 = 0
+COUNTER m_5_count15 = 0
+COUNTER m_5_count16 = 0
+COUNTER m_5_count17 = 0
+COUNTER m_5_count18 = 0
+COUNTER m_5_count19 = 0
+COUNTER m_5_count20 = 0
+COUNTER m_5_count21 = 0
+COUNTER m_5_count22 = 0
+COUNTER m_5_count23 = 0
+OBJ_DATA m_5_obj6
+OBJ_DATA m_5_obj7
+OBJ_DATA m_5_obj8
+OBJ_DATA m_5_obj9
+COUNTER m_5_count24 = 0
+COUNTER m_5_count25 = 0
+COUNTER m_5_count26 = 0
+COUNTER m_5_count27 = 0
+COUNTER m_5_count28 = 0
+COUNTER m_5_count29 = 0
+COUNTER m_5_count30 = 0
+COUNTER m_5_count31 = 0
+COUNTER m_5_count32 = 0
+COUNTER m_5_count33 = 0
+COUNTER m_5_count34 = 0
+COUNTER m_5_count35 = 0
+COUNTER m_5_count36 = 0
+COUNTER m_5_count37 = 0
+COUNTER m_5_count38 = 0
+COUNTER m_5_count39 = 0
+COUNTER m_5_count40 = 0
+SOUND m_5_sound1
+SOUND m_5_sound2
+SOUND m_5_sound3
+SOUND m_5_sound4
+
+m_5_function1:
+	SET savecount17 = 0
+	DISPLAY_MESSAGE (3846)
+	DISPLAY_BRIEF (3351)
+	SET savecount78 = 1
+	SET savecount79 = 1
+	m_5_chr13 = CREATE_CHAR (214.50, 119.50, 2.00) 9 80 CRIMINAL END
+	SET_CHAR_OBJECTIVE (m_5_chr13, WAIT_ON_FOOT)
+	SET_CHAR_THREAT_REACTION (m_5_chr13, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_SEARCH (m_5_chr13, LINE_OF_SIGHT)
+	GIVE_WEAPON (m_5_chr13, PISTOL)
+	ADD_CHAR_TO_GANG (m_5_chr13, krisgang)
+	ADD_GROUP_TO_CHARACTER (m_5_chr13, 3)
+	SET m_5_count40 = 1
+	POINT_ARROW_AT (arrow1, m_5_chr13)
+	m_5_chr3 = CREATE_CHAR (230.50, 73.50, 3.00) 10 90 CRIMINAL END
+	m_5_chr6 = CREATE_CHAR (236.50, 57.50, 2.00) 10 90 CRIMINAL END
+	m_5_chr9 = CREATE_CHAR (231.50, 68.00, 2.00) 10 90 CRIMINAL END
+	m_5_chr12 = CREATE_CHAR (242.50, 72.50, 2.00) 10 90 CRIMINAL END
+	ADD_PATROL_POINT (m_5_chr3, 230.50, 69.50, 3.00)
+	ADD_PATROL_POINT (m_5_chr3, 230.50, 73.50, 3.00)
+	ADD_PATROL_POINT (m_5_chr6, 239.50, 57.50, 2.00)
+	ADD_PATROL_POINT (m_5_chr6, 236.50, 57.50, 2.00)
+	ADD_PATROL_POINT (m_5_chr9, 231.50, 71.50, 2.00)
+	ADD_PATROL_POINT (m_5_chr9, 231.50, 68.50, 2.00)
+	ADD_PATROL_POINT (m_5_chr12, 239.50, 72.50, 2.00)
+	ADD_PATROL_POINT (m_5_chr12, 242.50, 72.50, 2.00)
+	SET_CHAR_THREAT_REACTION (m_5_chr3, NO_REACTION)
+	SET_CHAR_THREAT_REACTION (m_5_chr6, NO_REACTION)
+	SET_CHAR_THREAT_REACTION (m_5_chr9, NO_REACTION)
+	SET_CHAR_THREAT_REACTION (m_5_chr12, NO_REACTION)
+	SET_CHAR_THREAT_SEARCH (m_5_chr3, LINE_OF_SIGHT_PLAYER_ONLY)
+	SET_CHAR_THREAT_SEARCH (m_5_chr6, LINE_OF_SIGHT_PLAYER_ONLY)
+	SET_CHAR_THREAT_SEARCH (m_5_chr9, LINE_OF_SIGHT_PLAYER_ONLY)
+	SET_CHAR_THREAT_SEARCH (m_5_chr12, LINE_OF_SIGHT_PLAYER_ONLY)
+	GIVE_WEAPON (m_5_chr3, SHOTGUN)
+	GIVE_WEAPON (m_5_chr6, PISTOL)
+	GIVE_WEAPON (m_5_chr9, SHOTGUN)
+	GIVE_WEAPON (m_5_chr12, PISTOL)
+	ADD_CHAR_TO_GANG (m_5_chr3, russgang)
+	ADD_CHAR_TO_GANG (m_5_chr6, russgang)
+	ADD_CHAR_TO_GANG (m_5_chr9, russgang)
+	ADD_CHAR_TO_GANG (m_5_chr12, russgang)
+	m_5_chr1 = CREATE_CHAR (232.50, 61.50, 3.00) 10 270 CRIMINAL END
+	m_5_chr2 = CREATE_CHAR (230.50, 63.50, 3.00) 10 90 CRIMINAL END
+	m_5_chr4 = CREATE_CHAR (239.50, 61.50, 2.00) 10 90 CRIMINAL END
+	m_5_chr5 = CREATE_CHAR (234.50, 58.50, 2.00) 10 90 CRIMINAL END
+	m_5_chr7 = CREATE_CHAR (232.50, 64.50, 2.00) 10 270 CRIMINAL END
+	m_5_chr8 = CREATE_CHAR (232.50, 68.50, 2.00) 10 90 CRIMINAL END
+	m_5_chr10 = CREATE_CHAR (239.50, 64.50, 2.00) 10 90 CRIMINAL END
+	m_5_chr11 = CREATE_CHAR (241.50, 65.50, 2.00) 10 90 CRIMINAL END
+	m_5_obj1 = CREATE_OBJ (237.50, 54.50, 2.00) 0 COLLECT_01 15 END
+	m_5_obj2 = CREATE_OBJ (228.50, 58.50, 4.00) 0 COLLECT_04 15 END
+	m_5_obj3 = CREATE_OBJ (230.50, 53.50, 2.00) 0 COLLECT_35 END
+	m_5_obj4 = CREATE_OBJ (244.50, 74.50, 2.00) 0 COLLECT_36 END
+	FORCE_CLEANUP (m_5_obj1)
+	FORCE_CLEANUP (m_5_obj2)
+	FORCE_CLEANUP (m_5_obj3)
+	FORCE_CLEANUP (m_5_obj4)
+	ADD_PATROL_POINT (m_5_chr2, 230.50, 67.50, 3.00)
+	ADD_PATROL_POINT (m_5_chr2, 230.50, 63.50, 3.00)
+	ADD_PATROL_POINT (m_5_chr5, 236.50, 59.50, 2.00)
+	ADD_PATROL_POINT (m_5_chr5, 234.50, 58.50, 2.00)
+	ADD_PATROL_POINT (m_5_chr8, 232.50, 65.50, 2.00)
+	ADD_PATROL_POINT (m_5_chr8, 232.50, 68.50, 2.00)
+	ADD_PATROL_POINT (m_5_chr11, 241.50, 68.50, 2.00)
+	ADD_PATROL_POINT (m_5_chr11, 241.50, 65.50, 2.00)
+	SET_CHAR_THREAT_REACTION (m_5_chr1, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_REACTION (m_5_chr2, NO_REACTION)
+	SET_CHAR_THREAT_REACTION (m_5_chr4, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_REACTION (m_5_chr5, NO_REACTION)
+	SET_CHAR_THREAT_REACTION (m_5_chr7, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_REACTION (m_5_chr8, NO_REACTION)
+	SET_CHAR_THREAT_REACTION (m_5_chr10, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_REACTION (m_5_chr11, NO_REACTION)
+	SET_CHAR_THREAT_SEARCH (m_5_chr1, LINE_OF_SIGHT_PLAYER_ONLY)
+	SET_CHAR_THREAT_SEARCH (m_5_chr2, LINE_OF_SIGHT_PLAYER_ONLY)
+	SET_CHAR_THREAT_SEARCH (m_5_chr4, LINE_OF_SIGHT_PLAYER_ONLY)
+	SET_CHAR_THREAT_SEARCH (m_5_chr5, LINE_OF_SIGHT_PLAYER_ONLY)
+	SET_CHAR_THREAT_SEARCH (m_5_chr7, LINE_OF_SIGHT_PLAYER_ONLY)
+	SET_CHAR_THREAT_SEARCH (m_5_chr8, LINE_OF_SIGHT_PLAYER_ONLY)
+	SET_CHAR_THREAT_SEARCH (m_5_chr10, LINE_OF_SIGHT_PLAYER_ONLY)
+	SET_CHAR_THREAT_SEARCH (m_5_chr11, LINE_OF_SIGHT_PLAYER_ONLY)
+	GIVE_WEAPON (m_5_chr1, MACHINE_GUN)
+	GIVE_WEAPON (m_5_chr2, PISTOL)
+	GIVE_WEAPON (m_5_chr4, MACHINE_GUN)
+	GIVE_WEAPON (m_5_chr5, SHOTGUN)
+	GIVE_WEAPON (m_5_chr7, MACHINE_GUN)
+	GIVE_WEAPON (m_5_chr8, PISTOL)
+	GIVE_WEAPON (m_5_chr10, MACHINE_GUN)
+	GIVE_WEAPON (m_5_chr11, SHOTGUN)
+	ADD_CHAR_TO_GANG (m_5_chr1, russgang)
+	ADD_CHAR_TO_GANG (m_5_chr2, russgang)
+	ADD_CHAR_TO_GANG (m_5_chr4, russgang)
+	ADD_CHAR_TO_GANG (m_5_chr5, russgang)
+	ADD_CHAR_TO_GANG (m_5_chr7, russgang)
+	ADD_CHAR_TO_GANG (m_5_chr8, russgang)
+	ADD_CHAR_TO_GANG (m_5_chr10, russgang)
+	ADD_CHAR_TO_GANG (m_5_chr11, russgang)
+	SET_CHAR_OBJECTIVE (m_5_chr1, GUARD_SPOT, 232.50, 61.50, 3.00)
+	SET_CHAR_OBJECTIVE (m_5_chr4, GUARD_SPOT, 239.50, 61.50, 2.00)
+	SET_CHAR_OBJECTIVE (m_5_chr7, GUARD_SPOT, 232.50, 64.50, 2.00)
+	SET_CHAR_OBJECTIVE (m_5_chr10, GUARD_SPOT, 239.50, 64.50, 2.00)
+	WHILE_EXEC ( m_5_count22 = 0 )
+				IF ( LOCATE_ANOTHER_CHARACTER_ANY_MEANS(p1, m_5_chr13, 2.00, 2.00) )
+							SET m_5_count22 = 1
+							REMOVE_ARROW (arrow1)
+							MAKE_NEW_LEADER_OF_GROUP (m_5_chr13, p1)
+				ENDIF
+				IF ( ( HAS_CHARACTER_DIED(m_5_chr13) )
+							AND ( m_5_count23 = 0 ) )
+
+							DISPLAY_BRIEF_NOW (3352)
+							SET m_5_count23 = 1
+							SET m_5_count22 = 1
+							REMOVE_ARROW (arrow1)
+				ENDIF
+	ENDWHILE
+	POINT_ARROW_AT (arrow1, 236.50, 63.50, 2.00)
+	DISPLAY_BRIEF (3320)
+	WHILE_EXEC ( NOT ( m_5_count33 = 4 ) )
+				IF ( ( IS_CHAR_IN_ZONE(p1, B16) )
+							AND ( m_5_count35 = 0 ) )
+
+							DISPLAY_BRIEF_NOW (3321)
+							REMOVE_ARROW (arrow1)
+							SET m_5_count35 = 1
+				ENDIF
+				IF ( ( NOT ( IS_CHAR_IN_ZONE(p1, B16) ) )
+							AND ( m_5_count35 = 1 ) )
+
+							DISPLAY_BRIEF_NOW (3322)
+							POINT_ARROW_AT (arrow1, 236.50, 63.50, 2.00)
+							SET m_5_count35 = 0
+				ENDIF
+				IF ( ( ( HAS_CHAR_SPOTTED_PLAYER(m_5_chr3) )
+							AND ( IS_CHAR_IN_ZONE(p1, B16) ) )
+							AND ( m_5_count4 = 0 ) )
+
+							SET m_5_count4 = 1
+							SET_CHAR_OBJECTIVE (m_5_chr3, KILL_CHAR_ON_FOOT, p1)
+							DISPLAY_BRIEF_NOW (3325)
+				ENDIF
+				IF ( ( ( HAS_CHAR_SPOTTED_PLAYER(m_5_chr6) )
+							AND ( IS_CHAR_IN_ZONE(p1, B16) ) )
+							AND ( m_5_count7 = 0 ) )
+
+							SET m_5_count7 = 1
+							SET_CHAR_OBJECTIVE (m_5_chr6, KILL_CHAR_ON_FOOT, p1)
+							DISPLAY_BRIEF_NOW (3328)
+				ENDIF
+				IF ( ( ( HAS_CHAR_SPOTTED_PLAYER(m_5_chr9) )
+							AND ( IS_CHAR_IN_ZONE(p1, B16) ) )
+							AND ( m_5_count10 = 0 ) )
+
+							SET m_5_count10 = 1
+							SET_CHAR_OBJECTIVE (m_5_chr9, KILL_CHAR_ON_FOOT, p1)
+							DISPLAY_BRIEF_NOW (3331)
+				ENDIF
+				IF ( ( ( HAS_CHAR_SPOTTED_PLAYER(m_5_chr12) )
+							AND ( IS_CHAR_IN_ZONE(p1, B16) ) )
+							AND ( m_5_count13 = 0 ) )
+
+							SET m_5_count13 = 1
+							SET_CHAR_OBJECTIVE (m_5_chr12, KILL_CHAR_ON_FOOT, p1)
+							DISPLAY_BRIEF_NOW (3334)
+				ENDIF
+				IF ( ( ( HAS_CHAR_SPOTTED_PLAYER(m_5_chr1) )
+							AND ( IS_CHAR_IN_ZONE(p1, B16) ) )
+							AND ( m_5_count2 = 0 ) )
+
+							SET m_5_count2 = 1
+							DISPLAY_BRIEF_NOW (3323)
+				ENDIF
+				IF ( ( ( HAS_CHAR_SPOTTED_PLAYER(m_5_chr2) )
+							AND ( IS_CHAR_IN_ZONE(p1, B16) ) )
+							AND ( m_5_count3 = 0 ) )
+
+							SET m_5_count3 = 1
+							SET_CHAR_OBJECTIVE (m_5_chr2, KILL_CHAR_ON_FOOT, p1)
+							DISPLAY_BRIEF_NOW (3324)
+				ENDIF
+				IF ( ( ( HAS_CHAR_SPOTTED_PLAYER(m_5_chr4) )
+							AND ( IS_CHAR_IN_ZONE(p1, B16) ) )
+							AND ( m_5_count5 = 0 ) )
+
+							SET m_5_count5 = 1
+							DISPLAY_BRIEF_NOW (3326)
+				ENDIF
+				IF ( ( ( HAS_CHAR_SPOTTED_PLAYER(m_5_chr5) )
+							AND ( IS_CHAR_IN_ZONE(p1, B16) ) )
+							AND ( m_5_count6 = 0 ) )
+
+							SET m_5_count6 = 1
+							SET_CHAR_OBJECTIVE (m_5_chr5, KILL_CHAR_ON_FOOT, p1)
+							DISPLAY_BRIEF_NOW (3327)
+				ENDIF
+				IF ( ( ( HAS_CHAR_SPOTTED_PLAYER(m_5_chr7) )
+							AND ( IS_CHAR_IN_ZONE(p1, B16) ) )
+							AND ( m_5_count8 = 0 ) )
+
+							SET m_5_count8 = 1
+							DISPLAY_BRIEF_NOW (3329)
+				ENDIF
+				IF ( ( ( HAS_CHAR_SPOTTED_PLAYER(m_5_chr8) )
+							AND ( IS_CHAR_IN_ZONE(p1, B16) ) )
+							AND ( m_5_count9 = 0 ) )
+
+							SET m_5_count9 = 1
+							SET_CHAR_OBJECTIVE (m_5_chr8, KILL_CHAR_ON_FOOT, p1)
+							DISPLAY_BRIEF_NOW (3330)
+				ENDIF
+				IF ( ( ( HAS_CHAR_SPOTTED_PLAYER(m_5_chr10) )
+							AND ( IS_CHAR_IN_ZONE(p1, B16) ) )
+							AND ( m_5_count11 = 0 ) )
+
+							SET m_5_count11 = 1
+							DISPLAY_BRIEF_NOW (3332)
+				ENDIF
+				IF ( ( ( HAS_CHAR_SPOTTED_PLAYER(m_5_chr11) )
+							AND ( IS_CHAR_IN_ZONE(p1, B16) ) )
+							AND ( m_5_count12 = 0 ) )
+
+							SET m_5_count12 = 1
+							SET_CHAR_OBJECTIVE (m_5_chr11, KILL_CHAR_ON_FOOT, p1)
+							DISPLAY_BRIEF_NOW (3333)
+				ENDIF
+				IF ( ( HAS_CHARACTER_DIED(m_5_chr1) )
+							AND ( m_5_count14 = 0 ) )
+
+							IF ( m_5_count34 = 0 )
+										DISPLAY_BRIEF_NOW (3335)
+										SET m_5_count14 = 1
+										++m_5_count34
+							ELSE
+										IF ( m_5_count34 = 1 )
+													DISPLAY_BRIEF_NOW (3336)
+													SET m_5_count14 = 1
+													++m_5_count34
+										ELSE
+													IF ( m_5_count34 = 2 )
+																DISPLAY_BRIEF_NOW (3337)
+																SET m_5_count14 = 1
+																++m_5_count34
+													ELSE
+																IF ( m_5_count34 = 3 )
+																			DISPLAY_BRIEF_NOW (3338)
+																			SET m_5_count14 = 1
+																			++m_5_count34
+																ENDIF
+													ENDIF
+										ENDIF
+							ENDIF
+				ENDIF
+				IF ( ( ( IS_ITEM_ONSCREEN(m_5_chr1) )
+							AND ( m_5_count14 = 0 ) )
+							AND ( m_5_count24 = 0 ) )
+
+							SET m_5_count24 = 1
+							POINT_ARROW_AT (arrow1, m_5_chr1)
+							SET m_5_count28 = 1
+				ENDIF
+				IF ( ( NOT ( IS_ITEM_ACCURATELY_ONSCREEN(m_5_chr1) ) )
+							AND ( m_5_count24 = 1 ) )
+
+							SET m_5_count24 = 0
+							REMOVE_ARROW (arrow1)
+				ENDIF
+				IF ( ( ( ( IS_POINT_ONSCREEN(232.50, 61.50, 3.00) )
+							AND ( m_5_count14 = 1 ) )
+							AND ( m_5_count29 = 0 ) )
+							AND ( m_5_count18 = 0 ) )
+
+							SET m_5_count29 = 1
+							DISPLAY_BRIEF_NOW (3346)
+							POINT_ARROW_AT (arrow1, 232.50, 61.50, 3.00)
+							SET m_5_count28 = 1
+				ENDIF
+				IF ( ( NOT ( IS_POINT_ONSCREEN(232.50, 61.50, 3.00) ) )
+							AND ( m_5_count29 = 1 ) )
+
+							SET m_5_count29 = 0
+							REMOVE_ARROW (arrow1)
+				ENDIF
+				IF ( ( ( LOCATE_CHARACTER_ON_FOOT(p1, 232.50, 61.50, 3.00, 0.50, 0.50) )
+							AND ( m_5_count14 = 1 ) )
+							AND ( m_5_count18 = 0 ) )
+
+							SET m_5_count18 = 1
+							m_5_obj6 = CREATE_OBJ (232.50, 61.50, 3.00) 0 BOMB END
+							REMOVE_ARROW (arrow1)
+							++m_5_count33
+							SET m_5_count36 = 1
+							m_5_sound1 = CREATE_SOUND (232.50, 61.50, 6.00) BOMB_TICK PLAY_FOREVER END
+							FORCE_CLEANUP (m_5_sound1)
+							IF ( m_5_count33 = 1 )
+										DISPLAY_BRIEF_NOW (3339)
+							ELSE
+										IF ( m_5_count33 = 2 )
+													DISPLAY_BRIEF_NOW (3340)
+										ELSE
+													IF ( m_5_count33 = 3 )
+																DISPLAY_BRIEF_NOW (3341)
+													ELSE
+																IF ( m_5_count33 = 4 )
+																			DISPLAY_BRIEF_NOW (3342)
+																ENDIF
+													ENDIF
+										ENDIF
+							ENDIF
+				ENDIF
+				IF ( ( HAS_CHARACTER_DIED(m_5_chr4) )
+							AND ( m_5_count15 = 0 ) )
+
+							IF ( m_5_count34 = 0 )
+										DISPLAY_BRIEF_NOW (3335)
+										SET m_5_count15 = 1
+										++m_5_count34
+							ELSE
+										IF ( m_5_count34 = 1 )
+													DISPLAY_BRIEF_NOW (3336)
+													SET m_5_count15 = 1
+													++m_5_count34
+										ELSE
+													IF ( m_5_count34 = 2 )
+																DISPLAY_BRIEF_NOW (3337)
+																SET m_5_count15 = 1
+																++m_5_count34
+													ELSE
+																IF ( m_5_count34 = 3 )
+																			DISPLAY_BRIEF_NOW (3338)
+																			SET m_5_count15 = 1
+																			++m_5_count34
+																ENDIF
+													ENDIF
+										ENDIF
+							ENDIF
+				ENDIF
+				IF ( ( ( IS_ITEM_ONSCREEN(m_5_chr4) )
+							AND ( m_5_count15 = 0 ) )
+							AND ( m_5_count25 = 0 ) )
+
+							SET m_5_count25 = 1
+							POINT_ARROW_AT (arrow2, m_5_chr4)
+							SET m_5_count28 = 1
+				ENDIF
+				IF ( ( NOT ( IS_ITEM_ACCURATELY_ONSCREEN(m_5_chr4) ) )
+							AND ( m_5_count25 = 1 ) )
+
+							SET m_5_count25 = 0
+							REMOVE_ARROW (arrow2)
+				ENDIF
+				IF ( ( ( ( IS_POINT_ONSCREEN(239.50, 61.50, 2.00) )
+							AND ( m_5_count15 = 1 ) )
+							AND ( m_5_count30 = 0 ) )
+							AND ( m_5_count19 = 0 ) )
+
+							SET m_5_count30 = 1
+							DISPLAY_BRIEF_NOW (3347)
+							POINT_ARROW_AT (arrow2, 239.50, 61.50, 2.00)
+							SET m_5_count28 = 1
+				ENDIF
+				IF ( ( NOT ( IS_POINT_ONSCREEN(239.50, 61.50, 2.00) ) )
+							AND ( m_5_count30 = 1 ) )
+
+							SET m_5_count30 = 0
+							REMOVE_ARROW (arrow2)
+				ENDIF
+				IF ( ( ( LOCATE_CHARACTER_ON_FOOT(p1, 239.50, 61.50, 2.00, 0.50, 0.50) )
+							AND ( m_5_count15 = 1 ) )
+							AND ( m_5_count19 = 0 ) )
+
+							SET m_5_count19 = 1
+							m_5_obj7 = CREATE_OBJ (239.50, 61.50, 2.00) 0 BOMB END
+							REMOVE_ARROW (arrow2)
+							++m_5_count33
+							SET m_5_count37 = 1
+							m_5_sound2 = CREATE_SOUND (239.50, 61.50, 6.00) BOMB_TICK PLAY_FOREVER END
+							FORCE_CLEANUP (m_5_sound2)
+							IF ( m_5_count33 = 1 )
+										DISPLAY_BRIEF_NOW (3339)
+							ELSE
+										IF ( m_5_count33 = 2 )
+													DISPLAY_BRIEF_NOW (3340)
+										ELSE
+													IF ( m_5_count33 = 3 )
+																DISPLAY_BRIEF_NOW (3341)
+													ELSE
+																IF ( m_5_count33 = 4 )
+																			DISPLAY_BRIEF_NOW (3342)
+																ENDIF
+													ENDIF
+										ENDIF
+							ENDIF
+				ENDIF
+				IF ( ( HAS_CHARACTER_DIED(m_5_chr7) )
+							AND ( m_5_count16 = 0 ) )
+
+							IF ( m_5_count34 = 0 )
+										DISPLAY_BRIEF_NOW (3335)
+										SET m_5_count16 = 1
+										++m_5_count34
+							ELSE
+										IF ( m_5_count34 = 1 )
+													DISPLAY_BRIEF_NOW (3336)
+													SET m_5_count16 = 1
+													++m_5_count34
+										ELSE
+													IF ( m_5_count34 = 2 )
+																DISPLAY_BRIEF_NOW (3337)
+																SET m_5_count16 = 1
+																++m_5_count34
+													ELSE
+																IF ( m_5_count34 = 3 )
+																			DISPLAY_BRIEF_NOW (3338)
+																			SET m_5_count16 = 1
+																			++m_5_count34
+																ENDIF
+													ENDIF
+										ENDIF
+							ENDIF
+				ENDIF
+				IF ( ( ( IS_ITEM_ONSCREEN(m_5_chr7) )
+							AND ( m_5_count16 = 0 ) )
+							AND ( m_5_count26 = 0 ) )
+
+							SET m_5_count26 = 1
+							POINT_ARROW_AT (arrow3, m_5_chr7)
+							SET m_5_count28 = 1
+				ENDIF
+				IF ( ( NOT ( IS_ITEM_ACCURATELY_ONSCREEN(m_5_chr7) ) )
+							AND ( m_5_count26 = 1 ) )
+
+							SET m_5_count26 = 0
+							REMOVE_ARROW (arrow3)
+				ENDIF
+				IF ( ( ( ( IS_POINT_ONSCREEN(232.50, 64.50, 2.00) )
+							AND ( m_5_count16 = 1 ) )
+							AND ( m_5_count31 = 0 ) )
+							AND ( m_5_count20 = 0 ) )
+
+							SET m_5_count31 = 1
+							DISPLAY_BRIEF_NOW (3348)
+							POINT_ARROW_AT (arrow3, 232.50, 64.50, 2.00)
+							SET m_5_count28 = 1
+				ENDIF
+				IF ( ( NOT ( IS_POINT_ONSCREEN(232.50, 64.50, 2.00) ) )
+							AND ( m_5_count31 = 1 ) )
+
+							SET m_5_count31 = 0
+							REMOVE_ARROW (arrow3)
+				ENDIF
+				IF ( ( ( LOCATE_CHARACTER_ON_FOOT(p1, 232.50, 64.50, 2.00, 0.50, 0.50) )
+							AND ( m_5_count16 = 1 ) )
+							AND ( m_5_count20 = 0 ) )
+
+							SET m_5_count20 = 1
+							m_5_obj8 = CREATE_OBJ (232.50, 64.50, 2.00) 0 BOMB END
+							REMOVE_ARROW (arrow3)
+							++m_5_count33
+							SET m_5_count38 = 1
+							m_5_sound3 = CREATE_SOUND (232.50, 64.50, 6.00) BOMB_TICK PLAY_FOREVER END
+							FORCE_CLEANUP (m_5_sound3)
+							IF ( m_5_count33 = 1 )
+										DISPLAY_BRIEF_NOW (3339)
+							ELSE
+										IF ( m_5_count33 = 2 )
+													DISPLAY_BRIEF_NOW (3340)
+										ELSE
+													IF ( m_5_count33 = 3 )
+																DISPLAY_BRIEF_NOW (3341)
+													ELSE
+																IF ( m_5_count33 = 4 )
+																			DISPLAY_BRIEF_NOW (3342)
+																ENDIF
+													ENDIF
+										ENDIF
+							ENDIF
+				ENDIF
+				IF ( ( HAS_CHARACTER_DIED(m_5_chr10) )
+							AND ( m_5_count17 = 0 ) )
+
+							IF ( m_5_count34 = 0 )
+										DISPLAY_BRIEF_NOW (3335)
+										SET m_5_count17 = 1
+										++m_5_count34
+							ELSE
+										IF ( m_5_count34 = 1 )
+													DISPLAY_BRIEF_NOW (3336)
+													SET m_5_count17 = 1
+													++m_5_count34
+										ELSE
+													IF ( m_5_count34 = 2 )
+																DISPLAY_BRIEF_NOW (3337)
+																SET m_5_count17 = 1
+																++m_5_count34
+													ELSE
+																IF ( m_5_count34 = 3 )
+																			DISPLAY_BRIEF_NOW (3338)
+																			SET m_5_count17 = 1
+																			++m_5_count34
+																ENDIF
+													ENDIF
+										ENDIF
+							ENDIF
+				ENDIF
+				IF ( ( ( IS_ITEM_ONSCREEN(m_5_chr10) )
+							AND ( m_5_count17 = 0 ) )
+							AND ( m_5_count27 = 0 ) )
+
+							SET m_5_count27 = 1
+							POINT_ARROW_AT (arrow4, m_5_chr10)
+							SET m_5_count28 = 1
+				ENDIF
+				IF ( ( NOT ( IS_ITEM_ACCURATELY_ONSCREEN(m_5_chr10) ) )
+							AND ( m_5_count27 = 1 ) )
+
+							SET m_5_count27 = 0
+							REMOVE_ARROW (arrow4)
+				ENDIF
+				IF ( ( ( ( IS_POINT_ONSCREEN(239.50, 64.50, 2.00) )
+							AND ( m_5_count17 = 1 ) )
+							AND ( m_5_count32 = 0 ) )
+							AND ( m_5_count21 = 0 ) )
+
+							SET m_5_count32 = 1
+							DISPLAY_BRIEF_NOW (3349)
+							POINT_ARROW_AT (arrow4, 239.50, 64.50, 2.00)
+							SET m_5_count28 = 1
+				ENDIF
+				IF ( ( NOT ( IS_POINT_ONSCREEN(239.50, 64.50, 2.00) ) )
+							AND ( m_5_count32 = 1 ) )
+
+							SET m_5_count32 = 0
+							REMOVE_ARROW (arrow4)
+				ENDIF
+				IF ( ( ( LOCATE_CHARACTER_ON_FOOT(p1, 239.50, 64.50, 2.00, 0.50, 0.50) )
+							AND ( m_5_count17 = 1 ) )
+							AND ( m_5_count21 = 0 ) )
+
+							SET m_5_count21 = 1
+							m_5_obj9 = CREATE_OBJ (239.50, 64.50, 2.00) 0 BOMB END
+							REMOVE_ARROW (arrow4)
+							++m_5_count33
+							SET m_5_count39 = 1
+							m_5_sound4 = CREATE_SOUND (239.50, 64.50, 6.00) BOMB_TICK PLAY_FOREVER END
+							FORCE_CLEANUP (m_5_sound4)
+							IF ( m_5_count33 = 1 )
+										DISPLAY_BRIEF_NOW (3339)
+							ELSE
+										IF ( m_5_count33 = 2 )
+													DISPLAY_BRIEF_NOW (3340)
+										ELSE
+													IF ( m_5_count33 = 3 )
+																DISPLAY_BRIEF_NOW (3341)
+													ELSE
+																IF ( m_5_count33 = 4 )
+																			DISPLAY_BRIEF_NOW (3342)
+																ENDIF
+													ENDIF
+										ENDIF
+							ENDIF
+				ENDIF
+				IF ( ( NOT ( CHECK_NUMBER_ALIVE_IN_GROUP(p1, 1) ) )
+							AND ( m_5_count23 = 0 ) )
+
+							DISPLAY_BRIEF_NOW (3352)
+							SET m_5_count23 = 1
+				ENDIF
+	ENDWHILE
+	POINT_ARROW_AT (arrow1, 230.50, 62.50, 6.00)
+	CLEAR_ALL_BRIEFS ()
+	DISPLAY_BRIEF_NOW (3343)
+	SET m_5_count1 = 1
+	WHILE_EXEC ( m_5_count1 = 1 )
+				IF ( LOCATE_CHARACTER_ON_FOOT(p1, 230.50, 62.50, 6.00, 1.00, 1.00) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (3344)
+							REMOVE_ARROW (arrow1)
+							SET m_5_count1 = 2
+				ENDIF
+	ENDWHILE
+	SET_DEATHARREST_STATE (p1, OFF)
+	DELETE_ITEM (m_5_obj6)
+	SET m_5_count36 = 0
+	DELETE_ITEM (m_5_obj7)
+	SET m_5_count37 = 0
+	DELETE_ITEM (m_5_obj8)
+	SET m_5_count38 = 0
+	DELETE_ITEM (m_5_obj9)
+	SET m_5_count39 = 0
+	DELETE_ITEM (m_5_sound1)
+	DELETE_ITEM (m_5_sound2)
+	DELETE_ITEM (m_5_sound3)
+	DELETE_ITEM (m_5_sound4)
+	EXPLODE_LARGE (234.20, 61.50, 5.00)
+	EXPLODE_NO_RING (234.40, 64.80, 5.00)
+	DELAY_HERE (5)
+	EXPLODE_NO_RING (235.20, 62.70, 5.00)
+	DELAY_HERE (5)
+	EXPLODE_NO_RING (235.20, 61.60, 5.00)
+	EXPLODE_NO_RING (234.50, 63.70, 5.00)
+	DELAY_HERE (5)
+	EXPLODE_LARGE (233.40, 61.30, 5.00)
+	EXPLODE_LARGE (234.10, 62.20, 5.00)
+	DELAY_HERE (5)
+	EXPLODE_LARGE (233.20, 62.50, 5.00)
+	EXPLODE_NO_RING (235.40, 64.80, 5.00)
+	DELAY_HERE (5)
+	EXPLODE_NO_RING (234.20, 63.70, 5.00)
+	DELAY_HERE (5)
+	EXPLODE_LARGE (233.20, 64.60, 5.00)
+	EXPLODE_NO_RING (235.50, 62.70, 5.00)
+	LOWER_LEVEL (233, 60) (238, 65)
+	EXEC
+	CHANGE_BLOCK TYPE (233, 60, 1) FIELD 0
+	CHANGE_BLOCK TYPE (235, 60, 1) FIELD 0
+	CHANGE_BLOCK TYPE (236, 60, 1) FIELD 0
+	CHANGE_BLOCK TYPE (238, 60, 1) FIELD 0
+	CHANGE_BLOCK TYPE (233, 62, 1) FIELD 0
+	CHANGE_BLOCK TYPE (235, 62, 1) FIELD 0
+	CHANGE_BLOCK TYPE (236, 62, 1) FIELD 0
+	CHANGE_BLOCK TYPE (238, 62, 1) FIELD 0
+	CHANGE_BLOCK TYPE (233, 63, 1) FIELD 0
+	CHANGE_BLOCK TYPE (235, 63, 1) FIELD 0
+	CHANGE_BLOCK TYPE (236, 63, 1) FIELD 0
+	CHANGE_BLOCK TYPE (238, 63, 1) FIELD 0
+	CHANGE_BLOCK TYPE (233, 65, 1) FIELD 0
+	CHANGE_BLOCK TYPE (235, 65, 1) FIELD 0
+	CHANGE_BLOCK TYPE (236, 65, 1) FIELD 0
+	CHANGE_BLOCK TYPE (238, 65, 1) FIELD 0
+	CHANGE_BLOCK LID (233, 60, 1) NOT_FLAT NOT_FLIP 0 90 361
+	CHANGE_BLOCK LID (235, 60, 1) NOT_FLAT NOT_FLIP 0 180 361
+	CHANGE_BLOCK LID (236, 60, 1) NOT_FLAT NOT_FLIP 0 90 361
+	CHANGE_BLOCK LID (238, 60, 1) NOT_FLAT NOT_FLIP 0 180 361
+	CHANGE_BLOCK LID (233, 62, 1) NOT_FLAT NOT_FLIP 0 0 361
+	CHANGE_BLOCK LID (235, 62, 1) NOT_FLAT NOT_FLIP 3 270 361
+	CHANGE_BLOCK LID (236, 62, 1) NOT_FLAT NOT_FLIP 3 0 361
+	CHANGE_BLOCK LID (238, 62, 1) NOT_FLAT NOT_FLIP 3 270 361
+	CHANGE_BLOCK LID (233, 63, 1) NOT_FLAT NOT_FLIP 0 90 361
+	CHANGE_BLOCK LID (235, 63, 1) NOT_FLAT NOT_FLIP 3 180 361
+	CHANGE_BLOCK LID (236, 63, 1) NOT_FLAT NOT_FLIP 3 90 361
+	CHANGE_BLOCK LID (238, 63, 1) NOT_FLAT NOT_FLIP 3 180 361
+	CHANGE_BLOCK LID (233, 65, 1) NOT_FLAT NOT_FLIP 3 0 361
+	CHANGE_BLOCK LID (235, 65, 1) NOT_FLAT NOT_FLIP 3 270 361
+	CHANGE_BLOCK LID (236, 65, 1) NOT_FLAT NOT_FLIP 3 0 361
+	CHANGE_BLOCK LID (238, 65, 1) NOT_FLAT FLIP 3 270 361
+	LOWER_LEVEL (233, 60) (238, 65)
+	CHANGE_BLOCK TYPE (233, 60, 1) FIELD 0
+	CHANGE_BLOCK TYPE (235, 60, 1) FIELD 0
+	CHANGE_BLOCK TYPE (236, 60, 1) FIELD 0
+	CHANGE_BLOCK TYPE (238, 60, 1) FIELD 0
+	CHANGE_BLOCK TYPE (233, 62, 1) FIELD 0
+	CHANGE_BLOCK TYPE (235, 62, 1) FIELD 0
+	CHANGE_BLOCK TYPE (236, 62, 1) FIELD 0
+	CHANGE_BLOCK TYPE (238, 62, 1) FIELD 0
+	CHANGE_BLOCK TYPE (233, 63, 1) FIELD 0
+	CHANGE_BLOCK TYPE (235, 63, 1) FIELD 0
+	CHANGE_BLOCK TYPE (236, 63, 1) FIELD 0
+	CHANGE_BLOCK TYPE (238, 63, 1) FIELD 0
+	CHANGE_BLOCK TYPE (233, 65, 1) FIELD 0
+	CHANGE_BLOCK TYPE (235, 65, 1) FIELD 0
+	CHANGE_BLOCK TYPE (236, 65, 1) FIELD 0
+	CHANGE_BLOCK TYPE (238, 65, 1) FIELD 0
+	ADD_NEW_BLOCK (234, 61, 2)
+	ADD_NEW_BLOCK (237, 61, 2)
+	ADD_NEW_BLOCK (234, 64, 2)
+	ADD_NEW_BLOCK (237, 64, 2)
+	CHANGE_BLOCK TYPE (234, 61, 2) FIELD 0
+	CHANGE_BLOCK TYPE (237, 61, 2) FIELD 0
+	CHANGE_BLOCK TYPE (234, 64, 2) FIELD 0
+	CHANGE_BLOCK TYPE (237, 64, 2) FIELD 0
+	CHANGE_BLOCK LID (233, 60, 1) NOT_FLAT NOT_FLIP 0 90 361
+	CHANGE_BLOCK LID (235, 60, 1) NOT_FLAT NOT_FLIP 0 180 361
+	CHANGE_BLOCK LID (236, 60, 1) NOT_FLAT NOT_FLIP 0 90 361
+	CHANGE_BLOCK LID (238, 60, 1) NOT_FLAT NOT_FLIP 0 180 361
+	CHANGE_BLOCK LID (233, 62, 1) NOT_FLAT NOT_FLIP 0 0 361
+	CHANGE_BLOCK LID (235, 62, 1) NOT_FLAT NOT_FLIP 3 270 361
+	CHANGE_BLOCK LID (236, 62, 1) NOT_FLAT NOT_FLIP 3 0 361
+	CHANGE_BLOCK LID (238, 62, 1) NOT_FLAT NOT_FLIP 3 270 361
+	CHANGE_BLOCK LID (233, 63, 1) NOT_FLAT NOT_FLIP 0 90 361
+	CHANGE_BLOCK LID (235, 63, 1) NOT_FLAT NOT_FLIP 3 180 361
+	CHANGE_BLOCK LID (236, 63, 1) NOT_FLAT NOT_FLIP 3 90 361
+	CHANGE_BLOCK LID (238, 63, 1) NOT_FLAT NOT_FLIP 3 180 361
+	CHANGE_BLOCK LID (233, 65, 1) NOT_FLAT NOT_FLIP 3 90 361
+	CHANGE_BLOCK LID (235, 65, 1) NOT_FLAT NOT_FLIP 3 270 361
+	CHANGE_BLOCK LID (236, 65, 1) NOT_FLAT NOT_FLIP 3 0 361
+	CHANGE_BLOCK LID (238, 65, 1) NOT_FLAT FLIP 3 90 361
+	CHANGE_BLOCK LID (233, 65, 1) NOT_FLAT NOT_FLIP 3 0 361
+	CHANGE_BLOCK LID (235, 65, 1) NOT_FLAT NOT_FLIP 3 270 361
+	CHANGE_BLOCK LID (236, 65, 1) NOT_FLAT NOT_FLIP 3 0 361
+	CHANGE_BLOCK LID (238, 65, 1) NOT_FLAT FLIP 3 270 361
+	CHANGE_BLOCK LID (234, 61, 2) NOT_FLAT NOT_FLIP 3 0 468
+	CHANGE_BLOCK LID (237, 61, 2) NOT_FLAT NOT_FLIP 3 0 468
+	CHANGE_BLOCK LID (234, 64, 2) NOT_FLAT NOT_FLIP 3 0 468
+	CHANGE_BLOCK LID (237, 64, 2) NOT_FLAT NOT_FLIP 3 0 468
+	CHANGE_BLOCK LID (234, 60, 3) NOT_FLAT NOT_FLIP 0 180 638
+	CHANGE_BLOCK LID (237, 60, 3) NOT_FLAT NOT_FLIP 0 180 638
+	CHANGE_BLOCK LID (233, 61, 3) NOT_FLAT NOT_FLIP 0 90 638
+	CHANGE_BLOCK LID (235, 61, 3) NOT_FLAT NOT_FLIP 0 270 638
+	CHANGE_BLOCK LID (236, 61, 3) NOT_FLAT NOT_FLIP 0 90 638
+	CHANGE_BLOCK LID (238, 61, 3) NOT_FLAT NOT_FLIP 0 270 638
+	CHANGE_BLOCK LID (234, 62, 3) NOT_FLAT NOT_FLIP 0 0 638
+	CHANGE_BLOCK LID (237, 62, 3) NOT_FLAT NOT_FLIP 0 0 638
+	CHANGE_BLOCK LID (234, 63, 3) NOT_FLAT NOT_FLIP 0 180 638
+	CHANGE_BLOCK LID (237, 63, 3) NOT_FLAT NOT_FLIP 0 180 638
+	CHANGE_BLOCK LID (233, 64, 3) NOT_FLAT NOT_FLIP 0 90 638
+	CHANGE_BLOCK LID (235, 64, 3) NOT_FLAT NOT_FLIP 0 270 638
+	CHANGE_BLOCK LID (236, 64, 3) NOT_FLAT NOT_FLIP 0 90 638
+	CHANGE_BLOCK LID (238, 64, 3) NOT_FLAT NOT_FLIP 0 270 638
+	CHANGE_BLOCK LID (234, 65, 3) NOT_FLAT NOT_FLIP 0 0 638
+	CHANGE_BLOCK LID (237, 65, 3) NOT_FLAT NOT_FLIP 0 0 638
+	CHANGE_BLOCK SIDE (233, 60, 3) LEFT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (234, 60, 3) BOTTOM WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (235, 60, 3) RIGHT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (236, 60, 3) LEFT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (237, 60, 3) BOTTOM WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (238, 60, 3) RIGHT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (233, 61, 3) RIGHT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (235, 61, 3) LEFT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (236, 61, 3) RIGHT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (238, 61, 3) LEFT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (233, 62, 3) LEFT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (234, 62, 3) TOP WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (235, 62, 3) RIGHT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (236, 62, 3) LEFT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (237, 62, 3) TOP WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (238, 62, 3) RIGHT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (233, 63, 3) LEFT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (234, 63, 3) BOTTOM WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (235, 63, 3) RIGHT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (236, 63, 3) LEFT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (237, 63, 3) BOTTOM WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (238, 63, 3) RIGHT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (233, 64, 3) RIGHT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (235, 64, 3) LEFT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (236, 64, 3) RIGHT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (238, 64, 3) LEFT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (233, 65, 3) LEFT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (234, 65, 3) TOP WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (235, 65, 3) RIGHT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (236, 65, 3) LEFT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (237, 65, 3) TOP WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (238, 65, 3) RIGHT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (233, 60, 2) LEFT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	ADD_NEW_BLOCK (234, 60, 2)
+	CHANGE_BLOCK SIDE (234, 60, 2) TOP WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (235, 60, 2) RIGHT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (236, 60, 2) LEFT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (237, 60, 2) TOP WALL BULLET NOT_FLAT NOT_FLIP 0 1
+	CHANGE_BLOCK SIDE (238, 60, 2) RIGHT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (233, 61, 2) LEFT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (238, 61, 2) RIGHT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (233, 62, 2) LEFT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (235, 62, 2) RIGHT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (236, 62, 2) LEFT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (238, 62, 2) RIGHT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (233, 63, 2) LEFT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (235, 63, 2) RIGHT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (236, 63, 2) LEFT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (238, 63, 2) RIGHT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (233, 64, 2) LEFT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (238, 64, 2) RIGHT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (233, 65, 2) LEFT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (235, 65, 2) RIGHT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (236, 65, 2) LEFT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	CHANGE_BLOCK SIDE (238, 65, 2) RIGHT WALL BULLET NOT_FLAT NOT_FLIP 0 638
+	ENDEXEC
+	DELAY_HERE (5)
+	EXPLODE_NO_RING (235.40, 61.30, 5.00)
+	EXPLODE_NO_RING (234.10, 62.20, 5.00)
+	DELAY_HERE (5)
+	EXPLODE_LARGE (234.20, 61.50, 4.00)
+	EXPLODE_NO_RING (234.40, 64.80, 4.00)
+	DELAY_HERE (5)
+	EXPLODE_NO_RING (235.20, 62.70, 4.00)
+	DELAY_HERE (5)
+	EXPLODE_NO_RING (235.20, 61.60, 4.00)
+	EXPLODE_NO_RING (234.50, 63.70, 4.00)
+	DELAY_HERE (5)
+	EXPLODE_LARGE (233.40, 61.30, 4.00)
+	EXPLODE_NO_RING (234.10, 62.20, 4.00)
+	DELAY_HERE (5)
+	EXPLODE_LARGE (233.20, 62.50, 3.00)
+	EXPLODE_NO_RING (235.40, 64.80, 3.00)
+	DELAY_HERE (5)
+	EXPLODE_NO_RING (234.20, 63.70, 3.00)
+	DELAY_HERE (5)
+	EXPLODE_LARGE (233.20, 64.60, 3.00)
+	EXPLODE_NO_RING (235.50, 62.70, 3.00)
+	DELAY_HERE (5)
+	EXPLODE_NO_RING (235.40, 61.30, 3.00)
+	DELAY_HERE (5)
+	EXPLODE_NO_RING (235.40, 64.80, 2.00)
+	SET_DEATHARREST_STATE (p1, ON)
+	SET m_5_count1 = 3
+	DISPLAY_BRIEF (3345)
+	SET savecount59 = 1
+	++savecount94
+	DISPLAY_MESSAGE (3100)
+	ADD_SCORE (p1, 80000)
+	ADD_MULTIPLIER (p1, 1)
+	CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (krisgang, p1, 1)
+	CLEAR_WANTED_LEVEL (p1)
+	IF ( savecount47 = 1 )
+				SET_PHONE_DEAD (obj5)
+				DISABLE_THREAD_TRIGGER (trigger5)
+	ENDIF
+RETURN
+
+
+m_5_function2:
+	REMOVE_ARROW (arrow1)
+	REMOVE_ARROW (arrow2)
+	REMOVE_ARROW (arrow3)
+	REMOVE_ARROW (arrow4)
+	SET_DEATHARREST_STATE (p1, ON)
+	IF ( m_5_count40 = 1 )
+				IF ( NOT ( HAS_CHARACTER_DIED(m_5_chr13) ) )
+							DESTROY_GROUP (p1)
+							MAKE_CHAR_DO_NOTHING (m_5_chr13)
+				ENDIF
+	ENDIF
+	IF ( m_5_count36 = 1 )
+				DELETE_ITEM (m_5_obj6)
+	ENDIF
+	IF ( m_5_count37 = 1 )
+				DELETE_ITEM (m_5_obj7)
+	ENDIF
+	IF ( m_5_count38 = 1 )
+				DELETE_ITEM (m_5_obj8)
+	ENDIF
+	IF ( m_5_count39 = 1 )
+				DELETE_ITEM (m_5_obj9)
+	ENDIF
+	IF ( savecount59 = 1 )
+				++savecount82
+				++savecount88
+				IF ( savecount82 > 6 )
+							DISPLAY_BRIEF (3671)
+							DISPLAY_MESSAGE (3670)
+				ENDIF
+	ENDIF
+	IF ( savecount17 = 1 )
+				++savecount85
+				++savecount89
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (krisgang, p1, -1)
+				CLEAR_WANTED_LEVEL (p1)
+	ENDIF
+	IF ( CHECK_DEATHARREST_EXECUTED() )
+				++savecount85
+				++savecount89
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (krisgang, p1, -1)
+				CLEAR_WANTED_LEVEL (p1)
+	ENDIF
+	MISSION_HAS_FINISHED ()
+	SET savecount78 = 0
+	SET savecount79 = 0
+RETURN
+
+MISSIONSTART
+GOSUB m_5_function1:
+GOSUB m_5_function2:
+MISSIONEND

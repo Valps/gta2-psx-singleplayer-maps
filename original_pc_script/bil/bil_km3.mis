@@ -1,0 +1,714 @@
+// Decompiled from "bil_km3.scr" Using Epic GTA2 Script Decompiler by T.M.
+
+CHAR_DATA m_8_chr1
+CHAR_DATA m_8_chr2
+CHAR_DATA m_8_chr3
+CHAR_DATA m_8_chr4
+CHAR_DATA m_8_chr5
+CHAR_DATA m_8_chr6
+CHAR_DATA m_8_chr7
+CHAR_DATA m_8_chr8
+CAR_DATA m_8_auto1
+CAR_DATA m_8_auto2
+CAR_DATA m_8_auto3
+CAR_DATA m_8_auto4
+CAR_DATA m_8_auto5
+OBJ_DATA m_8_obj1
+OBJ_DATA m_8_obj2
+OBJ_DATA m_8_obj3
+COUNTER m_8_count1 = 0
+COUNTER m_8_count2 = 0
+COUNTER m_8_count3 = 0
+COUNTER m_8_count4 = 0
+COUNTER m_8_count5 = 0
+COUNTER m_8_count6 = 0
+COUNTER m_8_count7 = 0
+COUNTER m_8_count8 = 0
+COUNTER m_8_count9 = 0
+COUNTER m_8_count10 = 0
+COUNTER m_8_count11 = 0
+COUNTER m_8_count12 = 0
+COUNTER m_8_count13 = 0
+COUNTER m_8_count14 = 0
+COUNTER m_8_count15 = 0
+COUNTER m_8_count16 = 0
+COUNTER m_8_count17 = 0
+COUNTER m_8_count18 = 0
+COUNTER m_8_count19 = 0
+COUNTER m_8_count20 = 0
+COUNTER m_8_count21 = 0
+COUNTER m_8_count22 = 0
+COUNTER m_8_count23 = 0
+COUNTER m_8_count24 = 0
+COUNTER m_8_count25 = 0
+COUNTER m_8_count26 = 0
+COUNTER m_8_count27 = 0
+COUNTER m_8_count28 = 0
+COUNTER m_8_count29 = 0
+COUNTER m_8_count30 = 0
+COUNTER m_8_count31 = 0
+COUNTER m_8_count32 = 0
+COUNTER m_8_count33 = 0
+COUNTER m_8_count34 = 0
+COUNTER m_8_count35 = 0
+COUNTER m_8_count36 = 0
+COUNTER m_8_count37 = 0
+COUNTER m_8_count38 = 0
+COUNTER m_8_count39 = 0
+COUNTER m_8_count40 = 0
+OBJ_DATA m_8_obj4
+OBJ_DATA m_8_obj5
+OBJ_DATA m_8_obj6
+OBJ_DATA m_8_obj7
+OBJ_DATA m_8_obj8
+SOUND m_8_sound1
+SOUND m_8_sound2
+SOUND m_8_sound3
+COUNTER m_8_count41 = 0
+
+m_8_function1:
+	SET savecount16 = 0
+	DISPLAY_MESSAGE (3844)
+	DISPLAY_BRIEF (3360)
+	SET savecount78 = 1
+	SET savecount79 = 1
+	m_8_chr4 = CREATE_CHAR (58.00, 252.00, 2.00) 9 100 CRIMINAL END
+	m_8_chr5 = CREATE_CHAR (57.00, 252.00, 2.00) 9 190 CRIMINAL END
+	POINT_ARROW_AT (arrow1, m_8_chr4)
+	m_8_auto2 = CREATE_CAR (64.50, 241.00, 2.00) -1 180 TANK END
+	m_8_auto3 = CREATE_CAR (56.50, 241.00, 2.00) -1 180 TANK END
+	m_8_auto4 = CREATE_CAR (59.50, 246.00, 2.00) -1 180 TANK END
+	SET_CAR_NO_COLLIDE (m_8_auto2)
+	SET_CAR_NO_COLLIDE (m_8_auto3)
+	SET_CAR_NO_COLLIDE (m_8_auto4)
+	CHANGE_CAR_LOCK (m_8_auto2, LOCKED)
+	CHANGE_CAR_LOCK (m_8_auto3, LOCKED)
+	CHANGE_CAR_LOCK (m_8_auto4, LOCKED)
+	m_8_chr1 = CREATE_CHAR (63.50, 243.50, 5.00) 8 90 CRIMINAL END
+	m_8_chr2 = CREATE_CHAR (57.50, 243.50, 5.00) 8 90 CRIMINAL END
+	m_8_chr3 = CREATE_CHAR (58.50, 248.50, 5.00) 8 90 CRIMINAL END
+	ADD_GROUP_TO_CHARACTER (m_8_chr4, 4)
+	ADD_GROUP_TO_CHARACTER (m_8_chr5, 4)
+	SET_GROUP_TYPE (m_8_chr4, CHAIN)
+	SET_GROUP_TYPE (m_8_chr5, CHAIN)
+	m_8_obj5 = CREATE_OBJ (53.50, 238.50, 2.00) 0 COLLECT_02 15 END
+	m_8_obj6 = CREATE_OBJ (66.50, 249.50, 2.00) 0 COLLECT_31 END
+	m_8_obj7 = CREATE_OBJ (65.50, 249.50, 2.00) 0 COLLECT_01 15 END
+	FORCE_CLEANUP (m_8_obj5)
+	FORCE_CLEANUP (m_8_obj6)
+	FORCE_CLEANUP (m_8_obj7)
+	ADD_PATROL_POINT (m_8_chr1, 66.50, 243.50, 5.00)
+	ADD_PATROL_POINT (m_8_chr1, 66.50, 245.50, 5.00)
+	ADD_PATROL_POINT (m_8_chr1, 63.50, 245.50, 5.00)
+	ADD_PATROL_POINT (m_8_chr1, 63.50, 243.50, 5.00)
+	ADD_PATROL_POINT (m_8_chr2, 54.50, 243.50, 5.00)
+	ADD_PATROL_POINT (m_8_chr2, 54.50, 245.50, 5.00)
+	ADD_PATROL_POINT (m_8_chr2, 57.50, 245.50, 5.00)
+	ADD_PATROL_POINT (m_8_chr2, 57.50, 243.50, 5.00)
+	ADD_PATROL_POINT (m_8_chr3, 60.50, 248.50, 5.00)
+	ADD_PATROL_POINT (m_8_chr3, 60.50, 249.50, 5.00)
+	ADD_PATROL_POINT (m_8_chr3, 58.50, 249.50, 5.00)
+	ADD_PATROL_POINT (m_8_chr3, 58.50, 248.50, 5.00)
+	SET_CHAR_THREAT_REACTION (m_8_chr1, NO_REACTION)
+	SET_CHAR_THREAT_REACTION (m_8_chr2, NO_REACTION)
+	SET_CHAR_THREAT_REACTION (m_8_chr3, NO_REACTION)
+	SET_CHAR_THREAT_REACTION (m_8_chr4, NO_REACTION)
+	SET_CHAR_THREAT_REACTION (m_8_chr5, NO_REACTION)
+	SET_CHAR_THREAT_SEARCH (m_8_chr1, LINE_OF_SIGHT_PLAYER_ONLY)
+	SET_CHAR_THREAT_SEARCH (m_8_chr2, LINE_OF_SIGHT_PLAYER_ONLY)
+	SET_CHAR_THREAT_SEARCH (m_8_chr3, LINE_OF_SIGHT_PLAYER_ONLY)
+	SET_CHAR_THREAT_SEARCH (m_8_chr4, LINE_OF_SIGHT)
+	SET_CHAR_THREAT_SEARCH (m_8_chr5, LINE_OF_SIGHT)
+	GIVE_WEAPON (m_8_chr1, PISTOL)
+	GIVE_WEAPON (m_8_chr2, PISTOL)
+	GIVE_WEAPON (m_8_chr3, PISTOL)
+	ADD_CHAR_TO_GANG (m_8_chr1, zaibgang)
+	ADD_CHAR_TO_GANG (m_8_chr2, zaibgang)
+	ADD_CHAR_TO_GANG (m_8_chr3, zaibgang)
+	m_8_obj1 = CREATE_OBJ (64.50, 242.50, 5.00) 0 POWERGEN END
+	m_8_obj2 = CREATE_OBJ (56.50, 242.50, 5.00) 0 POWERGEN END
+	m_8_obj3 = CREATE_OBJ (59.50, 247.50, 5.00) 0 POWERGEN END
+	m_8_sound1 = CREATE_SOUND (64.50, 242.50, 6.00) GENERATOR_RUMBLE PLAY_FOREVER END
+	m_8_sound2 = CREATE_SOUND (56.50, 242.50, 6.00) GENERATOR_RUMBLE PLAY_FOREVER END
+	m_8_sound3 = CREATE_SOUND (59.50, 247.50, 6.00) GENERATOR_RUMBLE PLAY_FOREVER END
+	FORCE_CLEANUP (m_8_sound1)
+	FORCE_CLEANUP (m_8_sound2)
+	FORCE_CLEANUP (m_8_sound3)
+	SET m_8_count40 = 1
+	WHILE_EXEC ( m_8_count38 = 0 )
+				IF ( IS_CHAR_IN_ZONE(p1, B19) )
+							SET m_8_count38 = 1
+							DISPLAY_BRIEF_NOW (3382)
+				ENDIF
+	ENDWHILE
+	SET_DEATHARREST_STATE (p1, OFF)
+	WHILE_EXEC ( m_8_count5 = 0 )
+				IF ( ( m_8_count28 = 3 )
+							AND ( m_8_count39 = 0 ) )
+
+							SET_DEATHARREST_STATE (p1, ON)
+							SET m_8_count39 = 1
+				ENDIF
+				IF ( ( IS_ITEM_ACCURATELY_ONSCREEN(m_8_auto2) )
+							AND ( m_8_count11 = 0 ) )
+
+							m_8_chr6 = CREATE_CHAR_INSIDE_CAR (m_8_auto2) 8 ROAD_BLOCK_TANK_MAN END
+							SET m_8_count11 = 1
+				ENDIF
+				IF ( ( IS_ITEM_ACCURATELY_ONSCREEN(m_8_auto3) )
+							AND ( m_8_count12 = 0 ) )
+
+							m_8_chr7 = CREATE_CHAR_INSIDE_CAR (m_8_auto3) 8 ROAD_BLOCK_TANK_MAN END
+							SET m_8_count12 = 1
+				ENDIF
+				IF ( ( IS_ITEM_ACCURATELY_ONSCREEN(m_8_auto4) )
+							AND ( m_8_count13 = 0 ) )
+
+							m_8_chr8 = CREATE_CHAR_INSIDE_CAR (m_8_auto4) 8 ROAD_BLOCK_TANK_MAN END
+							SET m_8_count13 = 1
+				ENDIF
+				IF ( ( ( IS_CAR_WRECKED(m_8_auto2) )
+							AND ( m_8_count19 = 0 ) )
+							AND ( m_8_count22 = 0 ) )
+
+							SET m_8_count19 = 1
+				ENDIF
+				IF ( ( ( CHECK_OBJ_MODEL(m_8_obj1, POWERGEN_DEAD) )
+							AND ( m_8_count19 = 0 ) )
+							AND ( m_8_count22 = 0 ) )
+
+							DELETE_ITEM (m_8_sound1)
+							SET m_8_count22 = 1
+				ENDIF
+				IF ( ( ( m_8_count19 = 1 )
+							AND ( m_8_count25 = 0 ) )
+							AND ( NOT ( DELAY(20) ) ) )
+
+							EXPLODE_NO_RING (64.50, 242.00, 3.00)
+							SET m_8_count25 = 1
+				ENDIF
+				IF ( ( ( m_8_count19 = 1 )
+							AND ( m_8_count25 = 1 ) )
+							AND ( NOT ( DELAY(20) ) ) )
+
+							EXPLODE_NO_RING (64.50, 242.00, 4.00)
+							SET m_8_count25 = 2
+				ENDIF
+				IF ( ( ( m_8_count19 = 1 )
+							AND ( m_8_count25 = 2 ) )
+							AND ( NOT ( DELAY(20) ) ) )
+
+							EXPLODE (m_8_obj1)
+							DELETE_ITEM (m_8_sound1)
+							SET m_8_count25 = 3
+							++m_8_count28
+							IF ( m_8_count28 = 1 )
+										DISPLAY_BRIEF_NOW (3361)
+							ENDIF
+							IF ( m_8_count28 = 2 )
+										DISPLAY_BRIEF_NOW (3362)
+							ENDIF
+							IF ( m_8_count28 = 3 )
+										DISPLAY_BRIEF_NOW (3363)
+							ENDIF
+				ENDIF
+				IF ( ( ( m_8_count22 = 1 )
+							AND ( m_8_count25 = 0 ) )
+							AND ( NOT ( DELAY(20) ) ) )
+
+							EXPLODE_NO_RING (64.50, 242.00, 4.00)
+							SET m_8_count25 = 1
+				ENDIF
+				IF ( ( ( m_8_count22 = 1 )
+							AND ( m_8_count25 = 1 ) )
+							AND ( NOT ( DELAY(20) ) ) )
+
+							EXPLODE_NO_RING (64.50, 242.00, 3.00)
+							SET m_8_count25 = 2
+				ENDIF
+				IF ( ( ( m_8_count22 = 1 )
+							AND ( m_8_count25 = 2 ) )
+							AND ( NOT ( DELAY(20) ) ) )
+
+							EXPLODE (m_8_auto2)
+							SET m_8_count25 = 3
+							++m_8_count28
+							IF ( m_8_count28 = 1 )
+										DISPLAY_BRIEF_NOW (3361)
+							ENDIF
+							IF ( m_8_count28 = 2 )
+										DISPLAY_BRIEF_NOW (3362)
+							ENDIF
+							IF ( m_8_count28 = 3 )
+										DISPLAY_BRIEF_NOW (3363)
+							ENDIF
+				ENDIF
+				IF ( ( ( IS_CAR_WRECKED(m_8_auto3) )
+							AND ( m_8_count20 = 0 ) )
+							AND ( m_8_count23 = 0 ) )
+
+							SET m_8_count20 = 1
+				ENDIF
+				IF ( ( ( CHECK_OBJ_MODEL(m_8_obj2, POWERGEN_DEAD) )
+							AND ( m_8_count20 = 0 ) )
+							AND ( m_8_count23 = 0 ) )
+
+							DELETE_ITEM (m_8_sound2)
+							SET m_8_count23 = 1
+				ENDIF
+				IF ( ( ( m_8_count20 = 1 )
+							AND ( m_8_count26 = 0 ) )
+							AND ( NOT ( DELAY(20) ) ) )
+
+							EXPLODE_NO_RING (56.50, 242.00, 3.00)
+							SET m_8_count26 = 1
+				ENDIF
+				IF ( ( ( m_8_count20 = 1 )
+							AND ( m_8_count26 = 1 ) )
+							AND ( NOT ( DELAY(20) ) ) )
+
+							EXPLODE_NO_RING (56.50, 242.00, 4.00)
+							SET m_8_count26 = 2
+				ENDIF
+				IF ( ( ( m_8_count20 = 1 )
+							AND ( m_8_count26 = 2 ) )
+							AND ( NOT ( DELAY(20) ) ) )
+
+							EXPLODE (m_8_obj2)
+							DELETE_ITEM (m_8_sound2)
+							SET m_8_count26 = 3
+							++m_8_count28
+							IF ( m_8_count28 = 1 )
+										DISPLAY_BRIEF_NOW (3361)
+							ENDIF
+							IF ( m_8_count28 = 2 )
+										DISPLAY_BRIEF_NOW (3362)
+							ENDIF
+							IF ( m_8_count28 = 3 )
+										DISPLAY_BRIEF_NOW (3363)
+							ENDIF
+				ENDIF
+				IF ( ( ( m_8_count23 = 1 )
+							AND ( m_8_count26 = 0 ) )
+							AND ( NOT ( DELAY(20) ) ) )
+
+							EXPLODE_NO_RING (56.50, 242.00, 4.00)
+							SET m_8_count26 = 1
+				ENDIF
+				IF ( ( ( m_8_count23 = 1 )
+							AND ( m_8_count26 = 1 ) )
+							AND ( NOT ( DELAY(20) ) ) )
+
+							EXPLODE_NO_RING (56.50, 242.00, 3.00)
+							SET m_8_count26 = 2
+				ENDIF
+				IF ( ( ( m_8_count23 = 1 )
+							AND ( m_8_count26 = 2 ) )
+							AND ( NOT ( DELAY(20) ) ) )
+
+							EXPLODE (m_8_auto3)
+							SET m_8_count26 = 3
+							++m_8_count28
+							IF ( m_8_count28 = 1 )
+										DISPLAY_BRIEF_NOW (3361)
+							ENDIF
+							IF ( m_8_count28 = 2 )
+										DISPLAY_BRIEF_NOW (3362)
+							ENDIF
+							IF ( m_8_count28 = 3 )
+										DISPLAY_BRIEF_NOW (3363)
+							ENDIF
+				ENDIF
+				IF ( ( ( IS_CAR_WRECKED(m_8_auto4) )
+							AND ( m_8_count21 = 0 ) )
+							AND ( m_8_count24 = 0 ) )
+
+							SET m_8_count21 = 1
+				ENDIF
+				IF ( ( ( CHECK_OBJ_MODEL(m_8_obj3, POWERGEN_DEAD) )
+							AND ( m_8_count21 = 0 ) )
+							AND ( m_8_count24 = 0 ) )
+
+							DELETE_ITEM (m_8_sound3)
+							SET m_8_count24 = 1
+				ENDIF
+				IF ( ( ( m_8_count21 = 1 )
+							AND ( m_8_count27 = 0 ) )
+							AND ( NOT ( DELAY(20) ) ) )
+
+							EXPLODE_NO_RING (59.50, 247.00, 3.00)
+							SET m_8_count27 = 1
+				ENDIF
+				IF ( ( ( m_8_count21 = 1 )
+							AND ( m_8_count27 = 1 ) )
+							AND ( NOT ( DELAY(20) ) ) )
+
+							EXPLODE_NO_RING (59.50, 247.00, 4.00)
+							SET m_8_count27 = 2
+				ENDIF
+				IF ( ( ( m_8_count21 = 1 )
+							AND ( m_8_count27 = 2 ) )
+							AND ( NOT ( DELAY(20) ) ) )
+
+							EXPLODE (m_8_obj3)
+							DELETE_ITEM (m_8_sound3)
+							SET m_8_count27 = 3
+							++m_8_count28
+							IF ( m_8_count28 = 1 )
+										DISPLAY_BRIEF_NOW (3361)
+							ENDIF
+							IF ( m_8_count28 = 2 )
+										DISPLAY_BRIEF_NOW (3362)
+							ENDIF
+							IF ( m_8_count28 = 3 )
+										DISPLAY_BRIEF_NOW (3363)
+							ENDIF
+				ENDIF
+				IF ( ( ( m_8_count24 = 1 )
+							AND ( m_8_count27 = 0 ) )
+							AND ( NOT ( DELAY(20) ) ) )
+
+							EXPLODE_NO_RING (59.50, 247.00, 4.00)
+							SET m_8_count27 = 1
+				ENDIF
+				IF ( ( ( m_8_count24 = 1 )
+							AND ( m_8_count27 = 1 ) )
+							AND ( NOT ( DELAY(20) ) ) )
+
+							EXPLODE_NO_RING (59.50, 247.00, 3.00)
+							SET m_8_count27 = 2
+				ENDIF
+				IF ( ( ( m_8_count24 = 1 )
+							AND ( m_8_count27 = 2 ) )
+							AND ( NOT ( DELAY(20) ) ) )
+
+							EXPLODE (m_8_auto4)
+							SET m_8_count27 = 3
+							++m_8_count28
+							IF ( m_8_count28 = 1 )
+										DISPLAY_BRIEF_NOW (3361)
+							ENDIF
+							IF ( m_8_count28 = 2 )
+										DISPLAY_BRIEF_NOW (3362)
+							ENDIF
+							IF ( m_8_count28 = 3 )
+										DISPLAY_BRIEF_NOW (3363)
+							ENDIF
+				ENDIF
+				IF ( ( ( HAS_CHAR_SPOTTED_PLAYER(m_8_chr1) )
+							AND ( LOCATE_CHARACTER_ANY_MEANS(p1, 65.50, 245.00, 5.00, 5.00, 4.00) ) )
+							AND ( m_8_count6 = 0 ) )
+
+							SET m_8_count6 = 1
+							SET_CHAR_THREAT_REACTION (m_8_chr1, REACT_AS_NORMAL)
+							DISPLAY_BRIEF_NOW (3364)
+				ENDIF
+				IF ( ( ( HAS_CHAR_SPOTTED_PLAYER(m_8_chr2) )
+							AND ( LOCATE_CHARACTER_ANY_MEANS(p1, 55.50, 245.00, 5.00, 5.00, 4.00) ) )
+							AND ( m_8_count7 = 0 ) )
+
+							SET m_8_count7 = 1
+							SET_CHAR_THREAT_REACTION (m_8_chr2, REACT_AS_NORMAL)
+							DISPLAY_BRIEF_NOW (3365)
+				ENDIF
+				IF ( ( ( HAS_CHAR_SPOTTED_PLAYER(m_8_chr3) )
+							AND ( LOCATE_CHARACTER_ANY_MEANS(p1, 59.00, 249.50, 5.00, 4.00, 3.00) ) )
+							AND ( m_8_count8 = 0 ) )
+
+							SET m_8_count8 = 1
+							SET_CHAR_THREAT_REACTION (m_8_chr3, REACT_AS_NORMAL)
+							DISPLAY_BRIEF_NOW (3366)
+				ENDIF
+				IF ( ( m_8_count28 = 3 )
+							AND ( m_8_count29 = 0 ) )
+
+							SET m_8_count29 = 1
+							SET_CHAR_OBJECTIVE (m_8_chr1, KILL_CHAR_ON_FOOT, p1)
+							SET_CHAR_OBJECTIVE (m_8_chr2, KILL_CHAR_ON_FOOT, p1)
+							SET_CHAR_OBJECTIVE (m_8_chr3, KILL_CHAR_ON_FOOT, p1)
+				ENDIF
+				IF ( ( ( HAS_CHAR_SPOTTED_PLAYER(m_8_chr1) )
+							AND ( m_8_count29 = 1 ) )
+							AND ( m_8_count6 = 0 ) )
+
+							SET m_8_count6 = 1
+							DISPLAY_BRIEF_NOW (3364)
+				ENDIF
+				IF ( ( ( HAS_CHAR_SPOTTED_PLAYER(m_8_chr2) )
+							AND ( m_8_count29 = 1 ) )
+							AND ( m_8_count7 = 0 ) )
+
+							SET m_8_count7 = 1
+							DISPLAY_BRIEF_NOW (3365)
+				ENDIF
+				IF ( ( ( HAS_CHAR_SPOTTED_PLAYER(m_8_chr3) )
+							AND ( m_8_count29 = 1 ) )
+							AND ( m_8_count8 = 0 ) )
+
+							SET m_8_count8 = 1
+							DISPLAY_BRIEF_NOW (3366)
+				ENDIF
+				IF ( m_8_count32 = 1 )
+							DISPLAY_BRIEF (3367)
+							m_8_obj4 = CREATE_OBJ (64.50, 237.50, 2.00) 0 COLLECT_29 END
+							m_8_obj8 = CREATE_OBJ (60.00, 235.50, 2.00) 0 COLLECT_02 15 END
+							FORCE_CLEANUP (m_8_obj4)
+							FORCE_CLEANUP (m_8_obj8)
+							m_8_auto1 = CREATE_CAR (171.00, 249.50, 3.00) -1 90 GTRUCK END
+							SET_CAR_BULLETPROOF (m_8_auto1, ON)
+							SET_CAR_FLAMEPROOF (m_8_auto1, ON)
+							SET_CAR_ROCKETPROOF (m_8_auto1, ON)
+							POINT_ARROW_AT (arrow1, m_8_auto1)
+							SET m_8_count32 = 2
+							SET_DEATHARREST_STATE (p1, ON)
+				ENDIF
+				IF ( ( ( ( HAS_CHARACTER_DIED(p1) )
+							AND ( m_8_count18 < 1 ) )
+							AND ( m_8_count28 < 3 ) )
+							AND ( m_8_count39 = 0 ) )
+
+							SET m_8_count39 = 1
+							++m_8_count18
+							SET m_8_count32 = 1
+							WHILE_EXEC ( NOT ( CHECK_CHARACTER_HEALTH(p1, 100) ) )
+										DO_NOWT
+										ENDEXEC
+							ENDWHILE
+							SET m_8_count41 = 0
+							WHILE_EXEC ( m_8_count41 < 100 )
+										++m_8_count41
+										ENDEXEC
+							ENDWHILE
+				ENDIF
+				IF ( ( m_8_count32 = 2 )
+							AND ( m_8_count17 = 0 ) )
+
+							IF ( IS_CHARACTER_IN_CAR(p1, m_8_auto1) )
+										SET m_8_count17 = 1
+										DISPLAY_BRIEF (3368)
+										POINT_ARROW_AT (arrow1, m_8_chr4)
+							ENDIF
+				ENDIF
+				IF ( ( m_8_count32 = 2 )
+							AND ( m_8_count17 = 1 ) )
+
+							IF ( NOT ( IS_CHARACTER_IN_CAR(p1, m_8_auto1) ) )
+										SET m_8_count17 = 0
+										DISPLAY_BRIEF (3369)
+										POINT_ARROW_AT (arrow1, m_8_auto1)
+							ENDIF
+				ENDIF
+				IF ( ( m_8_count32 = 2 )
+							AND ( m_8_count28 < 3 ) )
+
+							IF ( IS_CAR_WRECKED(m_8_auto1) )
+										SET m_8_count32 = 3
+										POINT_ARROW_AT (arrow1, m_8_chr4)
+										DISPLAY_BRIEF (3370)
+							ENDIF
+				ENDIF
+				IF ( ( ( m_8_count32 = 2 )
+							AND ( m_8_count28 < 3 ) )
+							AND ( LOCATE_CHARACTER_ANY_MEANS(p1, 62.00, 249.00, 2.00, 2.00, 2.00) ) )
+
+							SET m_8_count32 = 3
+							POINT_ARROW_AT (arrow1, m_8_chr4)
+							DISPLAY_BRIEF (3371)
+				ENDIF
+				IF ( ( ( LOCATE_ANOTHER_CHARACTER_ANY_MEANS(p1, m_8_chr4, 3.00, 3.00) )
+							AND ( m_8_count28 < 3 ) )
+							AND ( m_8_count33 = 0 ) )
+
+							DISPLAY_BRIEF (3372)
+							SET m_8_count33 = 1
+				ENDIF
+				IF ( ( m_8_count33 = 1 )
+							AND ( NOT ( IS_ITEM_ONSCREEN(m_8_chr4) ) ) )
+
+							SET m_8_count33 = 0
+				ENDIF
+				IF ( ( ( ( m_8_count28 = 3 )
+							AND ( IS_CHARACTER_IN_MODEL(p1, KRSNABUS) ) )
+							AND ( LOCATE_ANOTHER_CHARACTER_BY_CAR(p1, m_8_chr4, 3.00, 3.00) ) )
+							AND ( m_8_count2 = 0 ) )
+
+							STORE_CAR_CHARACTER_IS_IN (p1, m_8_auto5)
+							ORDER_CHAR_TO_BACKDOOR (m_8_chr4, m_8_auto5)
+							SET m_8_count2 = 1
+							DISPLAY_BRIEF_NOW (3373)
+				ELSE
+							IF ( ( ( ( ( m_8_count28 = 3 )
+										AND ( IS_CHARACTER_IN_ANY_CAR(p1) ) )
+										AND ( LOCATE_ANOTHER_CHARACTER_BY_CAR(p1, m_8_chr4, 3.00, 3.00) ) )
+										AND ( m_8_count15 = 0 ) )
+										AND ( m_8_count2 = 0 ) )
+
+										DISPLAY_BRIEF_NOW (3374)
+										SET m_8_count15 = 1
+							ENDIF
+				ENDIF
+				IF ( ( ( m_8_count28 = 3 )
+							AND ( NOT ( IS_ITEM_ONSCREEN(m_8_chr4) ) ) )
+							AND ( m_8_count15 = 1 ) )
+
+							SET m_8_count15 = 0
+				ENDIF
+				IF ( ( ( ( m_8_count28 = 3 )
+							AND ( LOCATE_ANOTHER_CHARACTER_ON_FOOT(p1, m_8_chr4, 2.00, 2.00) ) )
+							AND ( m_8_count16 = 0 ) )
+							AND ( m_8_count2 = 0 ) )
+
+							DISPLAY_BRIEF_NOW (3375)
+							SET m_8_count16 = 1
+				ENDIF
+				IF ( ( ( m_8_count28 = 3 )
+							AND ( NOT ( IS_ITEM_ONSCREEN(m_8_chr4) ) ) )
+							AND ( m_8_count16 = 1 ) )
+
+							SET m_8_count16 = 0
+				ENDIF
+				IF ( ( ( ( m_8_count2 = 1 )
+							AND ( m_8_count4 = 0 ) )
+							AND ( IS_GROUP_IN_CAR(m_8_chr4) ) )
+							AND ( IS_CHAR_OBJECTIVE_PASSED(m_8_chr4) ) )
+
+							DISPLAY_BRIEF_NOW (3376)
+							SET m_8_count4 = 1
+							SET m_8_count3 = 1
+							SET m_8_count35 = 1
+							KILL_ALL_PASSENGERS (m_8_auto5)
+							ORDER_CHAR_TO_BACKDOOR (m_8_chr5, m_8_auto5)
+				ENDIF
+				IF ( ( ( ( m_8_count3 = 1 )
+							AND ( m_8_count5 = 0 ) )
+							AND ( IS_GROUP_IN_CAR(m_8_chr5) ) )
+							AND ( IS_CHAR_OBJECTIVE_PASSED(m_8_chr5) ) )
+
+							DISPLAY_BRIEF_NOW (3377)
+							SET m_8_count5 = 1
+							SET m_8_count34 = 1
+							SET m_8_count36 = 1
+							KILL_ALL_PASSENGERS (m_8_auto5)
+							UPDATE_DOOR_TARGET (door2, m_8_auto5)
+							MAKE_DOOR_AUTOMATIC (door2)
+				ENDIF
+				IF ( ( ( ( m_8_count35 = 0 )
+							AND ( m_8_count37 = 0 ) )
+							AND ( HAS_CHARACTER_DIED(m_8_chr4) ) )
+							AND ( savecount16 = 0 ) )
+
+							SET m_8_count37 = 1
+							SET savecount16 = 1
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (3380)
+							DISPLAY_MESSAGE (3730)
+							RETURN
+				ENDIF
+				IF ( ( ( ( m_8_count36 = 0 )
+							AND ( m_8_count37 = 0 ) )
+							AND ( HAS_CHARACTER_DIED(m_8_chr5) ) )
+							AND ( savecount16 = 0 ) )
+
+							SET m_8_count37 = 1
+							SET savecount16 = 1
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (3380)
+							DISPLAY_MESSAGE (3730)
+							RETURN
+				ENDIF
+	ENDWHILE
+	WHILE_EXEC ( m_8_count30 = 0 )
+				IF ( ( ( m_8_count34 = 1 )
+							AND ( m_8_count14 = 1 ) )
+							AND ( NOT ( IS_CHARACTER_IN_CAR(p1, m_8_auto5) ) ) )
+
+							SET m_8_count14 = 0
+							DISPLAY_BRIEF (3379)
+							POINT_ARROW_AT (arrow1, m_8_auto5)
+				ENDIF
+				IF ( ( ( m_8_count34 = 1 )
+							AND ( m_8_count14 = 0 ) )
+							AND ( IS_CHARACTER_IN_CAR(p1, m_8_auto5) ) )
+
+							SET m_8_count14 = 1
+							DISPLAY_BRIEF (3378)
+							POINT_ARROW_AT (arrow1, 189.00, 192.00, 2.00)
+				ENDIF
+				IF ( ( ( m_8_count34 = 1 )
+							AND ( savecount16 = 0 ) )
+							AND ( IS_CAR_WRECKED(m_8_auto5) ) )
+
+							SET savecount16 = 1
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (3380)
+							DISPLAY_MESSAGE (3730)
+							RETURN
+				ENDIF
+				IF ( ( ( m_8_count34 = 1 )
+							AND ( IS_CAR_IN_BLOCK(m_8_auto5, 189.00, 193.00, 2.00, 2.00, 2.00) ) )
+							AND ( m_8_count10 = 0 ) )
+
+							PARK (m_8_auto5, door2)
+							SET m_8_count10 = 1
+				ENDIF
+				IF ( ( m_8_count10 = 1 )
+							AND ( HAS_PARK_FINISHED() ) )
+
+							SET savecount58 = 1
+							SET m_8_count30 = 1
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (3381)
+							++savecount94
+							DISPLAY_MESSAGE (3100)
+							ADD_SCORE (p1, 60000)
+							ADD_MULTIPLIER (p1, 1)
+							CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (krisgang, p1, 1)
+							CLEAR_WANTED_LEVEL (p1)
+							IF ( savecount45 = 1 )
+										SET_PHONE_DEAD (obj3)
+										DISABLE_THREAD_TRIGGER (trigger3)
+							ENDIF
+							IF ( savecount46 = 1 )
+										SET_PHONE_DEAD (obj4)
+										DISABLE_THREAD_TRIGGER (trigger4)
+							ENDIF
+							RETURN
+				ENDIF
+	ENDWHILE
+
+	m_8_function2:
+	REMOVE_ARROW (arrow1)
+	REMOVE_ARROW (arrow2)
+	REMOVE_ARROW (arrow3)
+	REMOVE_ARROW (arrow4)
+	MAKE_DOOR_MANUAL (door2)
+	SET_DEATHARREST_STATE (p1, ON)
+	IF ( savecount58 = 1 )
+				++savecount82
+				++savecount88
+				IF ( savecount82 > 6 )
+							DISPLAY_BRIEF (3671)
+							DISPLAY_MESSAGE (3670)
+				ENDIF
+	ENDIF
+	IF ( savecount16 = 1 )
+				++savecount85
+				++savecount89
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (krisgang, p1, -1)
+				CLEAR_WANTED_LEVEL (p1)
+	ENDIF
+	IF ( CHECK_DEATHARREST_EXECUTED() )
+				++savecount85
+				++savecount89
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (krisgang, p1, -1)
+				CLEAR_WANTED_LEVEL (p1)
+	ENDIF
+	MISSION_HAS_FINISHED ()
+	SET savecount78 = 0
+	SET savecount79 = 0
+RETURN
+
+MISSIONSTART
+GOSUB m_8_function1:
+GOSUB m_8_function2:
+MISSIONEND

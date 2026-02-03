@@ -1,0 +1,165 @@
+// Decompiled from "ste_zh1.scr" Using Epic GTA2 Script Decompiler by T.M.
+
+COUNTER m_18_count1 = 0
+COUNTER m_18_count2 = 0
+COUNTER m_18_count3 = 0
+COUNTER m_18_count4 = 0
+COUNTER m_18_count5 = 0
+COUNTER m_18_count6 = 0
+COUNTER m_18_count7 = 0
+COUNTER m_18_count8 = 0
+COUNTER m_18_count9 = 0
+CHAR_DATA m_18_chr1
+CHAR_DATA m_18_chr2
+CHAR_DATA m_18_chr3
+CAR_DATA m_18_auto1
+CAR_DATA m_18_auto2
+CAR_DATA m_18_auto3
+ONSCREEN_COUNTER m_18_onscreen1
+ONSCREEN_COUNTER m_18_onscreen2
+COUNTER m_18_count10 = 0
+COUNTER m_18_count11 = 0
+COUNTER m_18_count12 = 100
+OBJ_DATA m_18_obj1
+OBJ_DATA m_18_obj2
+OBJ_DATA m_18_obj3
+OBJ_DATA m_18_obj4
+OBJ_DATA m_18_obj5
+OBJ_DATA m_18_obj6
+OBJ_DATA m_18_obj7
+OBJ_DATA m_18_obj8
+OBJ_DATA m_18_obj9
+OBJ_DATA m_18_obj10
+OBJ_DATA m_18_obj11
+OBJ_DATA m_18_obj12
+COUNTER m_18_count13 = 0
+COUNTER m_18_count14 = 0
+COUNTER m_18_count15 = 0
+COUNTER m_18_count16 = 0
+CHAR_DATA m_18_chr4
+CAR_DATA m_18_auto4
+COUNTER m_18_count17 = 0
+COUNTER m_18_count18 = 0
+COUNTER m_18_count19 = 0
+COUNTER m_18_count20 = 0
+COUNTER m_18_count21 = 0
+COUNTER m_18_count22 = 0
+COUNTER m_18_count23 = 0
+COUNTER m_18_count24 = 0
+BONUS m_18_bonus1
+
+m_18_function1:
+	SET savecount18 = 0
+	DISPLAY_MESSAGE (2469)
+	SET savecount81 = 1
+	SET savecount84 = 1
+	m_18_obj1 = CREATE_OBJ (166.50, 184.50, 5.00) 0 COLLECT_30 END
+	m_18_obj2 = CREATE_OBJ (166.50, 166.50, 6.00) 0 COLLECT_30 END
+	m_18_obj3 = CREATE_OBJ (154.50, 169.50, 3.00) 0 COLLECT_30 END
+	m_18_obj4 = CREATE_OBJ (149.50, 186.50, 3.00) 0 COLLECT_30 END
+	m_18_obj5 = CREATE_OBJ (152.50, 165.50, 4.00) 0 COLLECT_31 END
+	m_18_obj6 = CREATE_OBJ (164.50, 173.50, 5.00) 0 COLLECT_31 END
+	m_18_obj7 = CREATE_OBJ (180.50, 180.50, 3.00) 0 COLLECT_31 END
+	m_18_obj8 = CREATE_OBJ (164.50, 175.50, 3.00) 0 COLLECT_34 END
+	m_18_obj9 = CREATE_OBJ (161.50, 165.50, 3.00) 0 COLLECT_39 END
+	m_18_obj10 = CREATE_OBJ (176.50, 190.50, 4.00) 0 COLLECT_03 END
+	m_18_obj11 = CREATE_OBJ (171.50, 162.50, 4.00) 0 COLLECT_36 END
+	m_18_obj12 = CREATE_OBJ (155.50, 184.50, 6.00) 0 COLLECT_35 END
+	FORCE_CLEANUP (m_18_obj1)
+	FORCE_CLEANUP (m_18_obj2)
+	FORCE_CLEANUP (m_18_obj3)
+	FORCE_CLEANUP (m_18_obj4)
+	FORCE_CLEANUP (m_18_obj5)
+	FORCE_CLEANUP (m_18_obj6)
+	FORCE_CLEANUP (m_18_obj7)
+	FORCE_CLEANUP (m_18_obj8)
+	FORCE_CLEANUP (m_18_obj9)
+	FORCE_CLEANUP (m_18_obj10)
+	FORCE_CLEANUP (m_18_obj11)
+	FORCE_CLEANUP (m_18_obj12)
+	DISPLAY_BRIEF (2940)
+	m_18_chr4 = CREATE_CHAR (207.50, 18.50, 3.00) 8 180 CRIMINAL END
+	SET_CHAR_SHOOTING_SKILL (m_18_chr4, CRACK_SHOT)
+	GIVE_WEAPON (m_18_chr4, MACHINE_GUN)
+	ADD_CHAR_TO_GANG (m_18_chr4, zaibgang)
+	ADD_GROUP_TO_CHARACTER (m_18_chr4, 6)
+	SET_CHAR_OBJECTIVE (m_18_chr4, WAIT_ON_FOOT)
+	SET_CHAR_THREAT_REACTION (m_18_chr4, NO_REACTION)
+	MAKE_NEW_LEADER_OF_GROUP (m_18_chr4, p1)
+	POINT_ARROW_AT (arrow1, 160.50, 171.50, 3.00)
+	WHILE_EXEC ( m_18_count1 = 0 )
+				IF ( ( IS_CHAR_IN_ZONE(p1, s07) )
+							AND ( m_18_count3 = 0 ) )
+
+							DISPLAY_BRIEF (2944)
+							m_18_bonus1 = START_BONUS_CHECK (s07, 65535, 100, 0, CHAR, NOT_EXCLUSIVE, BY_ANY_FOOT_WEAPON, NONE, sciegang)
+							SET m_18_count3 = 1
+							SET m_18_count10 = 100
+							SET m_18_count15 = 1
+							ADD_ONSCREEN_COUNTER (m_18_onscreen1, m_18_count10)
+							REMOVE_ARROW (arrow1)
+				ENDIF
+				IF ( m_18_count15 = 1 )
+							STORE_BONUS_COUNT (m_18_bonus1, m_18_count13)
+				ENDIF
+				IF ( m_18_count15 = 1 )
+							SET m_18_count10 = (m_18_count12 - m_18_count13)
+				ENDIF
+				IF ( ( IS_CHAR_IN_ZONE(p1, s07) )
+							AND ( m_18_count2 = 0 ) )
+
+							SET m_18_count2 = 1
+							REMOVE_ARROW (arrow1)
+				ENDIF
+				IF ( ( NOT ( IS_CHAR_IN_ZONE(p1, s07) ) )
+							AND ( m_18_count2 = 1 ) )
+
+							DISPLAY_BRIEF (2945)
+							POINT_ARROW_AT (arrow1, 160.50, 171.50, 3.00)
+							SET m_18_count2 = 0
+				ENDIF
+				IF ( ( m_18_count3 = 1 )
+							AND ( HAS_BONUS_PASSED(m_18_bonus1) ) )
+
+							SET m_18_count1 = 1
+				ENDIF
+	ENDWHILE
+	CLEAR_ALL_BRIEFS ()
+	DISPLAY_BRIEF (2947)
+	ADD_SCORE (p1, 70000)
+	SET savecount60 = 1
+	DISPLAY_MESSAGE (2999)
+	CLEAR_WANTED_LEVEL (p1)
+	ADD_MULTIPLIER (p1, 1)
+	CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (zaibgang, p1, 1)
+RETURN
+
+
+m_18_function2:
+	IF ( NOT ( HAS_CHARACTER_DIED(m_18_chr4) ) )
+				DESTROY_GROUP (m_18_chr4)
+	ENDIF
+	SET savecount81 = 0
+	SET savecount84 = 0
+	REMOVE_ARROW (arrow1)
+	CLEAR_ONSCREEN_COUNTER (m_18_onscreen1)
+	CLEAR_ONSCREEN_COUNTER (m_18_onscreen2)
+	IF ( savecount60 = 1 )
+				++savecount86
+				++savecount91
+	ENDIF
+	IF ( CHECK_DEATHARREST_EXECUTED() )
+				++savecount89
+				++savecount92
+				CLEAR_TIMER (m_18_onscreen1)
+				CLEAR_TIMER (m_18_onscreen2)
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (zaibgang, p1, -1)
+				CLEAR_WANTED_LEVEL (p1)
+	ENDIF
+	MISSION_HAS_FINISHED ()
+RETURN
+
+MISSIONSTART
+GOSUB m_18_function1:
+GOSUB m_18_function2:
+MISSIONEND

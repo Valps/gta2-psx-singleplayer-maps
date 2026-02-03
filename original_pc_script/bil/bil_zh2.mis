@@ -1,0 +1,302 @@
+// Decompiled from "bil_zh2.scr" Using Epic GTA2 Script Decompiler by T.M.
+
+CAR_DATA m_19_auto1
+CAR_DATA m_19_auto2
+CAR_DATA m_19_auto3
+CAR_DATA m_19_auto4
+CAR_DATA m_19_auto5
+CAR_DATA m_19_auto6
+CAR_DATA m_19_auto7
+CAR_DATA m_19_auto8
+CAR_DATA m_19_auto9
+CAR_DATA m_19_auto10
+CHAR_DATA m_19_chr1
+CHAR_DATA m_19_chr2
+CHAR_DATA m_19_chr3
+CHAR_DATA m_19_chr4
+CHAR_DATA m_19_chr5
+CHAR_DATA m_19_chr6
+CHAR_DATA m_19_chr7
+CHAR_DATA m_19_chr8
+CHAR_DATA m_19_chr9
+COUNTER m_19_count1 = 0
+COUNTER m_19_count2 = 0
+COUNTER m_19_count3 = 0
+COUNTER m_19_count4 = 0
+COUNTER m_19_count5 = 0
+COUNTER m_19_count6 = 0
+COUNTER m_19_count7 = 0
+COUNTER m_19_count8 = 0
+COUNTER m_19_count9 = 0
+COUNTER m_19_count10 = 0
+COUNTER m_19_count11 = 0
+COUNTER m_19_count12 = 0
+COUNTER m_19_count13 = 0
+COUNTER m_19_count14 = 0
+COUNTER m_19_count15 = 0
+OBJ_DATA m_19_obj1
+OBJ_DATA m_19_obj2
+OBJ_DATA m_19_obj3
+OBJ_DATA m_19_obj4
+LIGHT m_19_light1
+LIGHT m_19_light2
+LIGHT m_19_light3
+SOUND m_19_sound1
+SOUND m_19_sound2
+SOUND m_19_sound3
+
+m_19_function1:
+	ALTER_WANTED_LEVEL (p1, 6)
+	m_19_light1 = CREATE_LIGHT (157.50, 246.50, 3.00) 7.90 255 (255, 0, 0) 30 90 0
+	m_19_light2 = CREATE_LIGHT (147.50, 248.50, 3.00) 7.90 255 (255, 0, 0) 30 90 0
+	m_19_light3 = CREATE_LIGHT (146.50, 241.50, 3.00) 7.90 255 (255, 0, 0) 30 90 0
+	DELAY_HERE (90)
+	m_19_sound1 = CREATE_SOUND (157.50, 246.50, 3.00) PRISON_ALARM PLAY_FOREVER END
+	m_19_sound2 = CREATE_SOUND (147.50, 248.50, 3.00) PRISON_ALARM PLAY_FOREVER END
+	m_19_sound3 = CREATE_SOUND (146.50, 241.50, 3.00) PRISON_ALARM PLAY_FOREVER END
+	FORCE_CLEANUP (m_19_sound1)
+	FORCE_CLEANUP (m_19_sound2)
+	FORCE_CLEANUP (m_19_sound3)
+	SET m_19_count11 = 1
+RETURN
+
+
+m_19_function2:
+	SET savecount21 = 0
+	SET savecount78 = 1
+	SET savecount81 = 1
+	m_19_auto1 = CREATE_CAR (158.00, 246.00, 2.00) 0 270 TANK END
+	UPDATE_DOOR_TARGET (door6, m_19_auto1)
+	MAKE_DOOR_AUTOMATIC (door6)
+	DISPLAY_MESSAGE (3853)
+	DISPLAY_BRIEF (4040)
+	DISPLAY_BRIEF (4041)
+	POINT_ARROW_AT (arrow1, m_19_auto1)
+	m_19_obj1 = CREATE_OBJ (145.50, 245.50, 2.00) 0 COLLECT_30 END
+	FORCE_CLEANUP (m_19_obj1)
+	m_19_obj2 = CREATE_OBJ (121.00, 245.00, 2.00) 0 COLLECT_01 END
+	FORCE_CLEANUP (m_19_obj2)
+	m_19_obj3 = CREATE_OBJ (130.00, 245.00, 2.00) 0 COLLECT_02 END
+	FORCE_CLEANUP (m_19_obj3)
+	m_19_obj4 = CREATE_OBJ (136.00, 249.50, 2.00) 0 COLLECT_31 END
+	FORCE_CLEANUP (m_19_obj4)
+	m_19_auto5 = CREATE_CAR (123.50, 244.50, 2.00) 0 90 JEEP END
+	m_19_auto6 = CREATE_CAR (123.50, 245.50, 2.00) 0 90 JEEP END
+	m_19_auto7 = CREATE_CAR (123.50, 246.50, 2.00) 0 90 JEEP END
+	m_19_auto8 = CREATE_CAR (123.50, 247.50, 2.00) 0 90 JEEP END
+	m_19_auto9 = CREATE_CAR (135.50, 248.50, 2.00) 0 180 JEEP END
+	m_19_auto10 = CREATE_CAR (136.50, 248.50, 2.00) 0 180 JEEP END
+	m_19_auto2 = CREATE_CAR (135.50, 242.50, 2.00) -1 270 TANK END
+	m_19_auto3 = CREATE_CAR (141.50, 242.50, 2.00) -1 0 TANK END
+	m_19_auto4 = CREATE_CAR (148.50, 245.50, 2.00) -1 270 TANK END
+	SET_CAR_NO_COLLIDE (m_19_auto2)
+	SET_CAR_NO_COLLIDE (m_19_auto3)
+	SET_CAR_NO_COLLIDE (m_19_auto4)
+	CHANGE_CAR_LOCK (m_19_auto2, LOCKED)
+	CHANGE_CAR_LOCK (m_19_auto3, LOCKED)
+	CHANGE_CAR_LOCK (m_19_auto4, LOCKED)
+	m_19_chr1 = CREATE_CHAR (139.50, 247.00, 2.00) 4 180 CRIMINAL END
+	SET_CHAR_THREAT_REACTION (m_19_chr1, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_SEARCH (m_19_chr1, LINE_OF_SIGHT_PLAYER_ONLY)
+	GIVE_WEAPON (m_19_chr1, MACHINE_GUN)
+	ADD_CHAR_TO_GANG (m_19_chr1, islagang)
+	SET_CHAR_OBJECTIVE (m_19_chr1, WAIT_ON_FOOT)
+	m_19_chr2 = CREATE_CHAR (140.50, 247.00, 2.00) 4 180 CRIMINAL END
+	SET_CHAR_THREAT_REACTION (m_19_chr2, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_SEARCH (m_19_chr2, LINE_OF_SIGHT_PLAYER_ONLY)
+	GIVE_WEAPON (m_19_chr2, MACHINE_GUN)
+	ADD_CHAR_TO_GANG (m_19_chr2, islagang)
+	SET_CHAR_OBJECTIVE (m_19_chr2, WAIT_ON_FOOT)
+	m_19_chr3 = CREATE_CHAR (144.50, 239.50, 2.00) 4 180 CRIMINAL END
+	ADD_PATROL_POINT (m_19_chr3, 147.50, 239.50, 2.00)
+	ADD_PATROL_POINT (m_19_chr3, 146.50, 244.50, 2.00)
+	ADD_PATROL_POINT (m_19_chr3, 144.50, 244.50, 2.00)
+	ADD_PATROL_POINT (m_19_chr3, 144.50, 239.50, 2.00)
+	SET_CHAR_THREAT_REACTION (m_19_chr3, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_SEARCH (m_19_chr3, LINE_OF_SIGHT_PLAYER_ONLY)
+	GIVE_WEAPON (m_19_chr3, MACHINE_GUN)
+	ADD_CHAR_TO_GANG (m_19_chr3, islagang)
+	m_19_chr4 = CREATE_CHAR (146.50, 249.50, 2.00) 4 180 CRIMINAL END
+	ADD_PATROL_POINT (m_19_chr4, 143.50, 249.50, 2.00)
+	ADD_PATROL_POINT (m_19_chr4, 143.50, 247.50, 2.00)
+	ADD_PATROL_POINT (m_19_chr4, 146.50, 246.50, 2.00)
+	ADD_PATROL_POINT (m_19_chr4, 146.50, 249.50, 2.00)
+	SET_CHAR_THREAT_REACTION (m_19_chr4, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_SEARCH (m_19_chr4, LINE_OF_SIGHT_PLAYER_ONLY)
+	GIVE_WEAPON (m_19_chr4, MACHINE_GUN)
+	ADD_CHAR_TO_GANG (m_19_chr4, islagang)
+	m_19_chr5 = CREATE_CHAR (155.50, 242.50, 2.00) 4 180 CRIMINAL END
+	ADD_PATROL_POINT (m_19_chr5, 152.50, 242.50, 2.00)
+	ADD_PATROL_POINT (m_19_chr5, 152.50, 245.50, 2.00)
+	ADD_PATROL_POINT (m_19_chr5, 155.50, 245.50, 2.00)
+	ADD_PATROL_POINT (m_19_chr5, 155.50, 242.50, 2.00)
+	SET_CHAR_THREAT_REACTION (m_19_chr5, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_SEARCH (m_19_chr5, LINE_OF_SIGHT_PLAYER_ONLY)
+	GIVE_WEAPON (m_19_chr5, MACHINE_GUN)
+	ADD_CHAR_TO_GANG (m_19_chr5, islagang)
+	m_19_chr6 = CREATE_CHAR (152.50, 246.50, 2.00) 4 180 CRIMINAL END
+	ADD_PATROL_POINT (m_19_chr6, 155.50, 246.50, 2.00)
+	ADD_PATROL_POINT (m_19_chr6, 156.50, 250.50, 2.00)
+	ADD_PATROL_POINT (m_19_chr6, 153.50, 250.50, 2.00)
+	ADD_PATROL_POINT (m_19_chr6, 152.50, 246.50, 2.00)
+	SET_CHAR_THREAT_REACTION (m_19_chr6, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_SEARCH (m_19_chr6, LINE_OF_SIGHT_PLAYER_ONLY)
+	GIVE_WEAPON (m_19_chr6, MACHINE_GUN)
+	ADD_CHAR_TO_GANG (m_19_chr6, islagang)
+	WHILE_EXEC ( m_19_count4 = 0 )
+				IF ( ( IS_ITEM_ACCURATELY_ONSCREEN(m_19_auto2) )
+							AND ( m_19_count12 = 0 ) )
+
+							m_19_chr7 = CREATE_CHAR_INSIDE_CAR (m_19_auto2) 4 ROAD_BLOCK_TANK_MAN END
+							ADD_CHAR_TO_GANG (m_19_chr7, islagang)
+							SET m_19_count12 = 1
+				ENDIF
+				IF ( ( IS_ITEM_ACCURATELY_ONSCREEN(m_19_auto3) )
+							AND ( m_19_count13 = 0 ) )
+
+							m_19_chr8 = CREATE_CHAR_INSIDE_CAR (m_19_auto3) 4 ROAD_BLOCK_TANK_MAN END
+							ADD_CHAR_TO_GANG (m_19_chr8, islagang)
+							SET m_19_count13 = 1
+				ENDIF
+				IF ( ( IS_ITEM_ACCURATELY_ONSCREEN(m_19_auto4) )
+							AND ( m_19_count14 = 0 ) )
+
+							m_19_chr9 = CREATE_CHAR_INSIDE_CAR (m_19_auto4) 4 ROAD_BLOCK_TANK_MAN END
+							ADD_CHAR_TO_GANG (m_19_chr9, islagang)
+							SET m_19_count14 = 1
+				ENDIF
+				IF ( ( HAS_CHAR_SPOTTED_PLAYER(m_19_chr1) )
+							AND ( m_19_count5 = 0 ) )
+
+							SET m_19_count5 = 1
+							DISPLAY_BRIEF_NOW (4046)
+				ENDIF
+				IF ( ( HAS_CHAR_SPOTTED_PLAYER(m_19_chr2) )
+							AND ( m_19_count6 = 0 ) )
+
+							SET m_19_count6 = 1
+							DISPLAY_BRIEF_NOW (4047)
+				ENDIF
+				IF ( ( HAS_CHAR_SPOTTED_PLAYER(m_19_chr3) )
+							AND ( m_19_count7 = 0 ) )
+
+							SET m_19_count7 = 1
+							DISPLAY_BRIEF_NOW (4048)
+				ENDIF
+				IF ( ( HAS_CHAR_SPOTTED_PLAYER(m_19_chr4) )
+							AND ( m_19_count8 = 0 ) )
+
+							SET m_19_count8 = 1
+							DISPLAY_BRIEF_NOW (4049)
+				ENDIF
+				IF ( ( HAS_CHAR_SPOTTED_PLAYER(m_19_chr5) )
+							AND ( m_19_count9 = 0 ) )
+
+							SET m_19_count9 = 1
+							DISPLAY_BRIEF_NOW (4050)
+				ENDIF
+				IF ( ( HAS_CHAR_SPOTTED_PLAYER(m_19_chr6) )
+							AND ( m_19_count10 = 0 ) )
+
+							SET m_19_count10 = 1
+							DISPLAY_BRIEF_NOW (4051)
+				ENDIF
+				IF ( ( IS_CHARACTER_IN_CAR(p1, m_19_auto1) )
+							AND ( m_19_count2 = 0 ) )
+
+							SET m_19_count2 = 1
+							DISPLAY_BRIEF_NOW (4042)
+							POINT_ARROW_AT (arrow1, 13.00, 200.00, 2.00)
+							IF ( m_19_count15 = 0 )
+										GOSUB m_19_function1:
+										SET m_19_count15 = 1
+							ENDIF
+				ENDIF
+				IF ( ( NOT ( IS_CHARACTER_IN_CAR(p1, m_19_auto1) ) )
+							AND ( m_19_count2 = 1 ) )
+
+							SET m_19_count2 = 0
+							DISPLAY_BRIEF_NOW (4043)
+							POINT_ARROW_AT (arrow1, m_19_auto1)
+				ENDIF
+				IF ( ( IS_CAR_WRECKED(m_19_auto1) )
+							AND ( savecount21 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (4044)
+							DISPLAY_MESSAGE (3730)
+							SET savecount21 = 1
+							RETURN
+				ENDIF
+				IF ( ( IS_CAR_IN_BLOCK(m_19_auto1, 13.00, 199.00, 2.00, 2.00, 2.00) )
+							AND ( m_19_count3 = 0 ) )
+
+							PARK (m_19_auto1, door6)
+							SET m_19_count3 = 1
+							REMOVE_ARROW (arrow1)
+				ENDIF
+				IF ( ( m_19_count3 = 1 )
+							AND ( HAS_PARK_FINISHED() ) )
+
+							SET m_19_count2 = 2
+							SET m_19_count3 = 1
+							SET m_19_count4 = 1
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (4045)
+							SET savecount63 = 1
+							++savecount94
+							DISPLAY_MESSAGE (3100)
+							ADD_SCORE (p1, 80000)
+							ADD_MULTIPLIER (p1, 1)
+							CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (zaibgang, p1, 1)
+							CLEAR_WANTED_LEVEL (p1)
+							SET_PHONE_DEAD (obj15)
+							DISABLE_THREAD_TRIGGER (trigger10)
+							IF ( savecount57 = 1 )
+										SET_PHONE_DEAD (obj15)
+										DISABLE_THREAD_TRIGGER (trigger10)
+							ENDIF
+							RETURN
+				ENDIF
+	ENDWHILE
+
+	m_19_function3:
+	REMOVE_ARROW (arrow1)
+	REMOVE_ARROW (arrow2)
+	REMOVE_ARROW (arrow3)
+	REMOVE_ARROW (arrow4)
+	MAKE_DOOR_MANUAL (door6)
+	IF ( m_19_count11 = 1 )
+				DELETE_ITEM (m_19_light1)
+				DELETE_ITEM (m_19_light2)
+				DELETE_ITEM (m_19_light3)
+	ENDIF
+	IF ( savecount63 = 1 )
+				++savecount83
+				++savecount88
+				IF ( savecount83 > 6 )
+							DISPLAY_BRIEF (3675)
+							DISPLAY_MESSAGE (3674)
+				ENDIF
+	ENDIF
+	IF ( savecount21 = 1 )
+				++savecount86
+				++savecount89
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (zaibgang, p1, -1)
+				CLEAR_WANTED_LEVEL (p1)
+	ENDIF
+	IF ( CHECK_DEATHARREST_EXECUTED() )
+				++savecount86
+				++savecount89
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (zaibgang, p1, -1)
+				CLEAR_WANTED_LEVEL (p1)
+	ENDIF
+	MISSION_HAS_FINISHED ()
+	SET savecount78 = 0
+	SET savecount81 = 0
+RETURN
+
+MISSIONSTART
+GOSUB m_19_function2:
+GOSUB m_19_function3:
+MISSIONEND

@@ -1,0 +1,281 @@
+// Decompiled from "ste_re1.scr" Using Epic GTA2 Script Decompiler by T.M.
+
+CAR_DATA m_2_auto1
+COUNTER m_2_count1 = 0
+COUNTER m_2_count2 = 0
+COUNTER m_2_count3 = 0
+COUNTER m_2_count4 = 0
+CHAR_DATA m_2_chr1
+COUNTER m_2_count5 = 0
+COUNTER m_2_count6 = 0
+OBJ_DATA m_2_obj1
+
+m_2_function1:
+	SET savecount9 = 0
+	DISPLAY_MESSAGE (2671)
+	DISPLAY_BRIEF (2001)
+	m_2_auto1 = CREATE_GANG_CAR (24.00, 41.50, 2.00) 3 90 PICKUP END
+	POINT_ARROW_AT (arrow1, m_2_auto1)
+	SET savecount83 = 1
+	SET savecount81 = 1
+	IF ( savecount96 = 0 )
+				WHILE_EXEC ( m_2_count3 = 0 )
+							IF ( ( IS_CAR_WRECKED(m_2_auto1) )
+										AND ( savecount9 = 0 ) )
+
+										CLEAR_ALL_BRIEFS ()
+										DISPLAY_BRIEF_NOW (2002)
+										SET savecount9 = 1
+										DISPLAY_MESSAGE (2998)
+										RETURN
+							ENDIF
+							IF ( ( IS_CHARACTER_IN_CAR(p1, m_2_auto1) )
+										AND ( m_2_count5 = 0 ) )
+
+										GIVE_WEAPON (p1, CAR_BOMB)
+										SET m_2_count5 = 1
+										SET m_2_count6 = 1
+							ENDIF
+							IF ( ( ( IS_CHARACTER_IN_CAR(p1, m_2_auto1) )
+										AND ( NOT ( IS_CAR_IN_BLOCK(m_2_auto1, 48.50, 20.50, 2.00, 3.00, 1.00) ) ) )
+										AND ( m_2_count1 = 0 ) )
+
+										SET m_2_count1 = 1
+										DISPLAY_BRIEF_NOW (2003)
+										POINT_ARROW_AT (arrow1, 48.50, 20.50, 2.00)
+							ENDIF
+							IF ( ( ( NOT ( IS_CHARACTER_IN_CAR(p1, m_2_auto1) ) )
+										AND ( NOT ( IS_CAR_IN_BLOCK(m_2_auto1, 48.50, 20.50, 2.00, 3.00, 1.00) ) ) )
+										AND ( m_2_count1 = 1 ) )
+
+										SET m_2_count1 = 0
+										DISPLAY_BRIEF_NOW (2007)
+										POINT_ARROW_AT (arrow1, m_2_auto1)
+							ENDIF
+							IF ( ( ( IS_CAR_IN_BLOCK(m_2_auto1, 48.50, 20.50, 2.00, 3.00, 1.00) )
+										AND ( IS_CHARACTER_IN_CAR(p1, m_2_auto1) ) )
+										AND ( m_2_count2 = 0 ) )
+
+										REMOVE_ARROW (arrow1)
+										SET m_2_count2 = 1
+										IF ( m_2_count4 = 0 )
+													DISPLAY_BRIEF_NOW (2005)
+													SET m_2_count4 = 1
+										ENDIF
+							ENDIF
+							IF ( ( ( NOT ( IS_CAR_IN_BLOCK(m_2_auto1, 48.50, 20.50, 2.00, 3.00, 1.00) ) )
+										AND ( IS_CHARACTER_IN_CAR(p1, m_2_auto1) ) )
+										AND ( m_2_count2 = 1 ) )
+
+										POINT_ARROW_AT (arrow1, 48.50, 20.50, 2.00)
+										DISPLAY_BRIEF_NOW (2004)
+										SET m_2_count2 = 0
+							ENDIF
+							IF ( ( IS_CARBOMB_ACTIVE(m_2_auto1) )
+										AND ( m_2_count2 = 1 ) )
+
+										DISPLAY_BRIEF_NOW (2006)
+										SET m_2_count3 = 1
+										SET m_2_count2 = 2
+										REMOVE_ARROW (arrow1)
+							ENDIF
+							IF ( ( ( IS_CAR_IN_BLOCK(m_2_auto1, 48.50, 20.50, 2.00, 3.00, 1.00) )
+										AND ( NOT ( IS_CHARACTER_IN_CAR(p1, m_2_auto1) ) ) )
+										AND ( m_2_count2 = 1 ) )
+
+										POINT_ARROW_AT (arrow1, m_2_auto1)
+										DISPLAY_BRIEF_NOW (2008)
+										SET m_2_count2 = 0
+							ENDIF
+				ENDWHILE
+	ENDIF
+	IF ( savecount96 = 0 )
+				WHILE_EXEC ( m_2_count3 = 1 )
+							IF ( ( ( IS_CAR_WRECKED(m_2_auto1) )
+										AND ( NOT ( CHECK_CAR_WRECKED_IN_AREA(m_2_auto1, 48.50, 20.50, 2.00, 3.00, 1.00) ) ) )
+										AND ( savecount9 = 0 ) )
+
+										CLEAR_ALL_BRIEFS ()
+										DISPLAY_BRIEF_NOW (2010)
+										SET savecount9 = 1
+										DISPLAY_MESSAGE (2998)
+										RETURN
+							ENDIF
+							IF ( ( IS_CAR_WRECKED(m_2_auto1) )
+										AND ( CHECK_CAR_WRECKED_IN_AREA(m_2_auto1, 48.50, 20.50, 2.00, 3.00, 1.00) ) )
+
+										SET m_2_count3 = 2
+							ENDIF
+				ENDWHILE
+				SET m_2_count6 = 0
+				EXEC
+				EXPLODE (47.00, 19.00, 4.00)
+				EXPLODE (48.00, 19.30, 4.00)
+				DELAY_HERE (1)
+				EXPLODE (49.00, 19.60, 4.00)
+				DELAY_HERE (1)
+				EXPLODE (51.00, 19.50, 4.00)
+				EXPLODE (47.20, 19.00, 4.00)
+				DELAY_HERE (1)
+				EXPLODE (48.40, 19.30, 4.00)
+				EXPLODE (49.10, 19.20, 4.00)
+				DELAY_HERE (2)
+				REMOVE_BLOCK (47, 19, 2, DO_DROP)
+				REMOVE_BLOCK (48, 19, 2, DO_DROP)
+				REMOVE_BLOCK (49, 19, 2, DO_DROP)
+				REMOVE_BLOCK (51, 19, 2, DO_DROP)
+				ENDEXEC
+				m_2_obj1 = CREATE_OBJ (47.50, 19.50, 2.00) 0 COLLECT_06 END
+				m_2_chr1 = CREATE_CHAR (48.50, 19.50, 2.00) 5 180 DUMMY END
+				EXPLODE (m_2_chr1)
+	ENDIF
+	SET savecount96 = 1
+	SET m_2_count1 = 0
+	SET m_2_count2 = 0
+	SET m_2_count3 = 0
+	SET m_2_count4 = 0
+	SET m_2_count5 = 0
+	DISPLAY_BRIEF_NOW (2012)
+	m_2_auto1 = CREATE_GANG_CAR (24.00, 44.50, 2.00) 3 90 PICKUP END
+	POINT_ARROW_AT (arrow1, m_2_auto1)
+	SET savecount83 = 1
+	SET savecount81 = 1
+	WHILE_EXEC ( m_2_count3 = 0 )
+				IF ( ( IS_CAR_WRECKED(m_2_auto1) )
+							AND ( savecount9 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (2013)
+							SET savecount9 = 1
+							DISPLAY_MESSAGE (2998)
+							RETURN
+				ENDIF
+				IF ( ( IS_CHARACTER_IN_CAR(p1, m_2_auto1) )
+							AND ( m_2_count5 = 0 ) )
+
+							GIVE_WEAPON (p1, CAR_BOMB)
+							SET m_2_count5 = 1
+							SET m_2_count6 = 1
+				ENDIF
+				IF ( ( ( IS_CHARACTER_IN_CAR(p1, m_2_auto1) )
+							AND ( NOT ( IS_CAR_IN_BLOCK(m_2_auto1, 111.50, 77.50, 2.00, 3.00, 1.00) ) ) )
+							AND ( m_2_count1 = 0 ) )
+
+							SET m_2_count1 = 1
+							DISPLAY_BRIEF_NOW (2014)
+							POINT_ARROW_AT (arrow1, 110.50, 77.50, 2.00)
+				ENDIF
+				IF ( ( ( NOT ( IS_CHARACTER_IN_CAR(p1, m_2_auto1) ) )
+							AND ( NOT ( IS_CAR_IN_BLOCK(m_2_auto1, 111.50, 77.50, 2.00, 3.00, 1.00) ) ) )
+							AND ( m_2_count1 = 1 ) )
+
+							SET m_2_count1 = 0
+							DISPLAY_BRIEF_NOW (2015)
+							POINT_ARROW_AT (arrow1, m_2_auto1)
+				ENDIF
+				IF ( ( ( IS_CAR_IN_BLOCK(m_2_auto1, 111.50, 77.50, 2.00, 3.00, 1.00) )
+							AND ( IS_CHARACTER_IN_CAR(p1, m_2_auto1) ) )
+							AND ( m_2_count2 = 0 ) )
+
+							REMOVE_ARROW (arrow1)
+							SET m_2_count2 = 1
+							IF ( m_2_count4 = 0 )
+										DISPLAY_BRIEF_NOW (2016)
+										SET m_2_count4 = 1
+							ENDIF
+				ENDIF
+				IF ( ( ( NOT ( IS_CAR_IN_BLOCK(m_2_auto1, 111.50, 77.50, 2.00, 3.00, 1.00) ) )
+							AND ( IS_CHARACTER_IN_CAR(p1, m_2_auto1) ) )
+							AND ( m_2_count2 = 1 ) )
+
+							POINT_ARROW_AT (arrow1, 111.50, 77.50, 2.00)
+							DISPLAY_BRIEF_NOW (2017)
+							SET m_2_count2 = 0
+				ENDIF
+				IF ( ( IS_CARBOMB_ACTIVE(m_2_auto1) )
+							AND ( m_2_count2 = 1 ) )
+
+							DISPLAY_BRIEF_NOW (2018)
+							SET m_2_count3 = 1
+							SET m_2_count2 = 2
+							REMOVE_ARROW (arrow1)
+				ENDIF
+				IF ( ( ( IS_CAR_IN_BLOCK(m_2_auto1, 111.50, 77.50, 2.00, 3.00, 1.00) )
+							AND ( NOT ( IS_CHARACTER_IN_CAR(p1, m_2_auto1) ) ) )
+							AND ( m_2_count2 = 1 ) )
+
+							POINT_ARROW_AT (arrow1, m_2_auto1)
+							DISPLAY_BRIEF_NOW (2019)
+							SET m_2_count2 = 0
+				ENDIF
+	ENDWHILE
+	WHILE_EXEC ( m_2_count3 = 1 )
+				IF ( ( ( IS_CAR_WRECKED(m_2_auto1) )
+							AND ( NOT ( CHECK_CAR_WRECKED_IN_AREA(m_2_auto1, 111.50, 77.50, 2.00, 3.00, 1.00) ) ) )
+							AND ( savecount9 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (2020)
+							SET savecount9 = 1
+							DISPLAY_MESSAGE (2998)
+							RETURN
+				ENDIF
+				IF ( ( IS_CAR_WRECKED(m_2_auto1) )
+							AND ( CHECK_CAR_WRECKED_IN_AREA(m_2_auto1, 111.50, 77.50, 2.00, 3.00, 1.00) ) )
+
+							SET m_2_count3 = 2
+				ENDIF
+	ENDWHILE
+	SET m_2_count6 = 0
+	EXEC
+	EXPLODE (111.50, 75.50, 4.00)
+	EXPLODE (111.50, 76.50, 4.00)
+	DELAY_HERE (1)
+	EXPLODE (111.50, 77.50, 4.00)
+	DELAY_HERE (1)
+	EXPLODE (111.50, 78.50, 4.00)
+	EXPLODE (111.50, 77.50, 4.00)
+	DELAY_HERE (1)
+	EXPLODE (111.50, 75.50, 4.00)
+	EXPLODE (111.50, 76.50, 4.00)
+	DELAY_HERE (2)
+	REMOVE_BLOCK (111, 75, 2, DO_DROP)
+	REMOVE_BLOCK (111, 76, 2, DO_DROP)
+	REMOVE_BLOCK (111, 77, 2, DO_DROP)
+	REMOVE_BLOCK (111, 78, 2, DO_DROP)
+	ENDEXEC
+	CLEAR_ALL_BRIEFS ()
+	DISPLAY_BRIEF_NOW (2021)
+	DELAY_HERE (2)
+	ADD_SCORE (p1, 30000)
+	SET savecount51 = 1
+	DISPLAY_MESSAGE (2999)
+	CLEAR_WANTED_LEVEL (p1)
+	ADD_MULTIPLIER (p1, 1)
+	CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (redngang, p1, 1)
+	SET_PHONE_DEAD (obj6)
+	DISABLE_THREAD_TRIGGER (trigger11)
+RETURN
+
+
+m_2_function2:
+	SET savecount81 = 0
+	SET savecount83 = 0
+	REMOVE_ARROW (arrow1)
+	IF ( savecount51 = 1 )
+				++savecount87
+				++savecount91
+	ENDIF
+	IF ( CHECK_DEATHARREST_EXECUTED() )
+				++savecount90
+				++savecount92
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (redngang, p1, -1)
+				CLEAR_WANTED_LEVEL (p1)
+	ENDIF
+	MISSION_HAS_FINISHED ()
+RETURN
+
+MISSIONSTART
+GOSUB m_2_function1:
+GOSUB m_2_function2:
+MISSIONEND

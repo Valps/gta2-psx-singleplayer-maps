@@ -1,0 +1,305 @@
+// Decompiled from "ste_se2.scr" Using Epic GTA2 Script Decompiler by T.M.
+
+COUNTER m_10_count1 = 0
+COUNTER m_10_count2 = 0
+COUNTER m_10_count3 = 0
+COUNTER m_10_count4 = 0
+COUNTER m_10_count5 = 0
+COUNTER m_10_count6 = 0
+COUNTER m_10_count7 = 0
+COUNTER m_10_count8 = 0
+COUNTER m_10_count9 = 0
+COUNTER m_10_count10 = 0
+COUNTER m_10_count11 = 0
+COUNTER m_10_count12 = 0
+COUNTER m_10_count13 = 0
+COUNTER m_10_count14 = 0
+SOUND m_10_sound1
+CHAR_DATA m_10_chr1
+CAR_DATA m_10_auto1
+CHAR_DATA m_10_chr2
+CHAR_DATA m_10_chr3
+
+m_10_function1:
+	SET savecount5 = 0
+	DISPLAY_MESSAGE (2958)
+	SET savecount81 = 1
+	SET savecount82 = 1
+	m_10_chr2 = CREATE_CHAR (16.50, 71.50, 2.00) 5 180 CRIMINAL END
+	GIVE_WEAPON (m_10_chr2, MACHINE_GUN)
+	SET_CHAR_THREAT_REACTION (m_10_chr2, NO_REACTION)
+	SET_CHAR_OBJECTIVE (m_10_chr2, WAIT_ON_FOOT)
+	ADD_CHAR_TO_GANG (m_10_chr2, redngang)
+	ADD_GROUP_TO_CHARACTER (m_10_chr2, 5)
+	DISPLAY_BRIEF (2300)
+	SET m_10_count1 = 0
+	SET m_10_count2 = 0
+	SET m_10_count3 = 0
+	SET m_10_count4 = 0
+	SET m_10_count5 = 0
+	SET m_10_count6 = 0
+	SET m_10_count7 = 1
+	m_10_auto1 = CREATE_CAR (227.50, 214.50, 2.00) 6 180 BUS END
+	POINT_ARROW_AT (arrow1, m_10_auto1)
+	WHILE_EXEC ( m_10_count14 = 0 )
+				IF ( m_10_count13 = 0 )
+							IF ( m_10_count7 = 1 )
+										IF ( NOT ( CHECK_NUMBER_ALIVE_IN_GROUP(m_10_chr2, 2) ) )
+													CLEAR_ALL_BRIEFS ()
+													DISPLAY_BRIEF (2314)
+													SET savecount5 = 1
+													DISPLAY_MESSAGE (2998)
+													RETURN
+										ENDIF
+							ENDIF
+				ENDIF
+				IF ( ( IS_CHARACTER_IN_CAR(p1, m_10_auto1) )
+							AND ( m_10_count6 = 0 ) )
+
+							POINT_ARROW_AT (arrow1, m_10_chr2)
+							SET m_10_count9 = 0
+							IF ( m_10_count8 = 0 )
+										DISPLAY_BRIEF (2301)
+										SET m_10_count8 = 1
+							ENDIF
+				ENDIF
+				IF ( ( ( m_10_count13 = 0 )
+							AND ( IS_CAR_WRECKED(m_10_auto1) ) )
+							AND ( savecount5 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (2302)
+							SET savecount5 = 1
+							DISPLAY_MESSAGE (2998)
+							RETURN
+				ENDIF
+				IF ( ( ( IS_CHARACTER_IN_CAR(p1, m_10_auto1) )
+							AND ( m_10_count6 = 1 ) )
+							AND ( m_10_count13 = 0 ) )
+
+							POINT_ARROW_AT (arrow1, 215.50, 226.50, 2.00)
+							SET m_10_count9 = 0
+				ENDIF
+				IF ( ( ( ( m_10_count8 = 1 )
+							AND ( NOT ( IS_CHARACTER_IN_CAR(p1, m_10_auto1) ) ) )
+							AND ( m_10_count9 = 0 ) )
+							AND ( m_10_count13 = 0 ) )
+
+							POINT_ARROW_AT (arrow1, m_10_auto1)
+							DISPLAY_BRIEF_NOW (2303)
+							SET m_10_count9 = 1
+				ENDIF
+				IF ( ( ( LOCATE_CHARACTER_BY_CAR(p1, 16.50, 71.50, 2.00, 8.00, 4.00) )
+							AND ( IS_CHARACTER_IN_CAR(p1, m_10_auto1) ) )
+							AND ( m_10_count2 = 0 ) )
+
+							DISPLAY_BRIEF (2278)
+							SET m_10_count2 = 1
+				ENDIF
+				IF ( IS_CHARACTER_IN_CAR(p1, m_10_auto1) )
+							IF ( ( ( IS_CHAR_PRESSING_HORN(p1) )
+										AND ( m_10_count1 = 0 ) )
+										AND ( m_10_count2 = 1 ) )
+
+										DISPLAY_BRIEF_NOW (2304)
+										SET_CHAR_OBJECTIVE (m_10_chr2, ENTER_CAR_AS_PASSENGER, m_10_auto1)
+										SET m_10_count1 = 1
+										SET m_10_count2 = 2
+							ENDIF
+				ENDIF
+				IF ( ( m_10_count10 = 0 )
+							AND ( IS_GROUP_IN_CAR(m_10_chr2) ) )
+
+							SET m_10_count7 = 0
+							KILL_ALL_PASSENGERS (m_10_auto1)
+							m_10_chr2 = CREATE_CHAR (9.50, 43.50, 2.00) 5 180 CRIMINAL END
+							GIVE_WEAPON (m_10_chr2, MACHINE_GUN)
+							SET_CHAR_THREAT_REACTION (m_10_chr2, NO_REACTION)
+							SET_CHAR_OBJECTIVE (m_10_chr2, WAIT_ON_FOOT)
+							ADD_CHAR_TO_GANG (m_10_chr2, redngang)
+							ADD_GROUP_TO_CHARACTER (m_10_chr2, 5)
+							SET m_10_count7 = 1
+							POINT_ARROW_AT (arrow1, m_10_chr2)
+							DISPLAY_BRIEF (2305)
+							SET m_10_count10 = 1
+				ENDIF
+				IF ( ( ( ( m_10_count10 = 1 )
+							AND ( LOCATE_CHARACTER_BY_CAR(p1, 9.50, 43.50, 2.00, 8.00, 4.00) ) )
+							AND ( IS_CHARACTER_IN_CAR(p1, m_10_auto1) ) )
+							AND ( m_10_count3 = 0 ) )
+
+							SET m_10_count1 = 0
+							DISPLAY_BRIEF (2278)
+							SET m_10_count3 = 1
+				ENDIF
+				IF ( IS_CHARACTER_IN_CAR(p1, m_10_auto1) )
+							IF ( ( ( m_10_count10 = 1 )
+										AND ( IS_CHAR_PRESSING_HORN(p1) ) )
+										AND ( m_10_count1 = 0 ) )
+
+										DISPLAY_BRIEF_NOW (2306)
+										SET_CHAR_OBJECTIVE (m_10_chr2, ENTER_CAR_AS_PASSENGER, m_10_auto1)
+										SET m_10_count1 = 1
+										SET m_10_count3 = 2
+							ENDIF
+				ENDIF
+				IF ( ( ( m_10_count10 = 1 )
+							AND ( m_10_count11 = 0 ) )
+							AND ( IS_GROUP_IN_CAR(m_10_chr2) ) )
+
+							KILL_ALL_PASSENGERS (m_10_auto1)
+							SET m_10_count10 = 2
+							SET m_10_count7 = 0
+							m_10_chr2 = CREATE_CHAR (197.50, 25.50, 3.00) 8 180 CRIMINAL END
+							GIVE_WEAPON (m_10_chr2, MACHINE_GUN)
+							SET_CHAR_THREAT_REACTION (m_10_chr2, NO_REACTION)
+							SET_CHAR_OBJECTIVE (m_10_chr2, WAIT_ON_FOOT)
+							ADD_CHAR_TO_GANG (m_10_chr2, zaibgang)
+							ADD_GROUP_TO_CHARACTER (m_10_chr2, 5)
+							SET m_10_count7 = 1
+							POINT_ARROW_AT (arrow1, m_10_chr2)
+							DISPLAY_BRIEF (2307)
+							SET m_10_count11 = 1
+				ENDIF
+				IF ( ( ( ( m_10_count11 = 1 )
+							AND ( LOCATE_CHARACTER_BY_CAR(p1, 197.50, 25.50, 3.00, 8.00, 4.00) ) )
+							AND ( IS_CHARACTER_IN_CAR(p1, m_10_auto1) ) )
+							AND ( m_10_count4 = 0 ) )
+
+							SET m_10_count1 = 0
+							DISPLAY_BRIEF (2278)
+							SET m_10_count4 = 1
+				ENDIF
+				IF ( ( ( IS_CHAR_PRESSING_HORN(p1) )
+							AND ( m_10_count1 = 0 ) )
+							AND ( m_10_count11 = 1 ) )
+
+							DISPLAY_BRIEF_NOW (2308)
+							SET_CHAR_OBJECTIVE (m_10_chr2, ENTER_CAR_AS_PASSENGER, m_10_auto1)
+							SET m_10_count1 = 1
+							SET m_10_count4 = 2
+				ENDIF
+				IF ( ( ( m_10_count12 = 0 )
+							AND ( m_10_count11 = 1 ) )
+							AND ( IS_GROUP_IN_CAR(m_10_chr2) ) )
+
+							SET m_10_count11 = 2
+							KILL_ALL_PASSENGERS (m_10_auto1)
+							m_10_chr2 = CREATE_CHAR (228.50, 34.50, 3.00) 8 180 CRIMINAL END
+							GIVE_WEAPON (m_10_chr2, MACHINE_GUN)
+							SET_CHAR_THREAT_REACTION (m_10_chr2, NO_REACTION)
+							SET_CHAR_OBJECTIVE (m_10_chr2, WAIT_ON_FOOT)
+							ADD_CHAR_TO_GANG (m_10_chr2, zaibgang)
+							ADD_GROUP_TO_CHARACTER (m_10_chr2, 5)
+							POINT_ARROW_AT (arrow1, m_10_chr2)
+							DISPLAY_BRIEF (2309)
+							SET m_10_count12 = 1
+							SET m_10_count1 = 0
+				ENDIF
+				IF ( ( ( ( m_10_count12 = 1 )
+							AND ( LOCATE_CHARACTER_BY_CAR(p1, 228.50, 34.50, 3.00, 8.00, 4.00) ) )
+							AND ( IS_CHARACTER_IN_CAR(p1, m_10_auto1) ) )
+							AND ( m_10_count5 = 0 ) )
+
+							SET m_10_count1 = 0
+							DISPLAY_BRIEF (2278)
+							SET m_10_count5 = 1
+				ENDIF
+				IF ( IS_CHARACTER_IN_CAR(p1, m_10_auto1) )
+							IF ( ( ( IS_CHAR_PRESSING_HORN(p1) )
+										AND ( m_10_count1 = 0 ) )
+										AND ( m_10_count5 = 1 ) )
+
+										DISPLAY_BRIEF_NOW (2310)
+										SET_CHAR_OBJECTIVE (m_10_chr2, ENTER_CAR_AS_PASSENGER, m_10_auto1)
+										SET m_10_count1 = 1
+										SET m_10_count5 = 2
+							ENDIF
+				ENDIF
+				IF ( ( ( m_10_count6 = 0 )
+							AND ( m_10_count12 = 1 ) )
+							AND ( IS_GROUP_IN_CAR(m_10_chr2) ) )
+
+							SET m_10_count6 = 1
+							SET m_10_count12 = 2
+							SET m_10_count7 = 0
+							KILL_ALL_PASSENGERS (m_10_auto1)
+							DISPLAY_BRIEF (2311)
+				ENDIF
+				IF ( ( ( LOCATE_CHARACTER_BY_CAR(p1, 215.50, 226.50, 2.00, 8.00, 3.00) )
+							AND ( m_10_count13 = 0 ) )
+							AND ( m_10_count6 = 1 ) )
+
+							DISPLAY_BRIEF (2312)
+							REMOVE_ARROW (arrow1)
+							SET m_10_count13 = 1
+				ENDIF
+				IF ( ( m_10_count13 = 1 )
+							AND ( IS_CHARACTER_IN_CAR(p1, m_10_auto1) ) )
+
+							IF ( ( NOT ( LOCATE_CHARACTER_BY_CAR(p1, 215.50, 226.50, 2.00, 8.00, 3.00) ) )
+										AND ( m_10_count6 = 1 ) )
+
+										SET m_10_count13 = 0
+										POINT_ARROW_AT (arrow1, 215.50, 226.50, 2.00)
+							ENDIF
+				ENDIF
+				IF ( ( m_10_count13 = 1 )
+							AND ( NOT ( IS_CHARACTER_IN_CAR(p1, m_10_auto1) ) ) )
+
+							CHANGE_CAR_LOCK (m_10_auto1, LOCKED)
+							m_10_sound1 = CREATE_SOUND (215.50, 226.50, 2.00) GANG_LOCKED_IN_BUS PLAY_FOREVER END
+							m_10_chr3 = CREATE_CHAR (220.50, 230.50, 2.00) 7 180 CRIMINAL END
+							GIVE_WEAPON (m_10_chr3, PISTOL)
+							SET_CHAR_THREAT_REACTION (m_10_chr3, NO_REACTION)
+							SET_CHAR_OBJECTIVE (m_10_chr3, DESTROY_CAR, m_10_auto1)
+							ADD_CHAR_TO_GANG (m_10_chr3, sciegang)
+							ADD_GROUP_TO_CHARACTER (m_10_chr3, 3)
+							SET m_10_count6 = 2
+							SET m_10_count13 = 2
+				ENDIF
+				IF ( ( m_10_count13 = 2 )
+							AND ( IS_CAR_WRECKED(m_10_auto1) ) )
+
+							CLEAR_ALL_BRIEFS ()
+							SET_CHAR_OBJECTIVE (m_10_chr3, NO_OBJ)
+							ADD_SCORE (p1, 30000)
+							SET savecount47 = 1
+							SET m_10_count14 = 1
+							DELETE_ITEM (m_10_sound1)
+							DISPLAY_BRIEF (2315)
+							DISPLAY_MESSAGE (2999)
+							CLEAR_WANTED_LEVEL (p1)
+							ADD_MULTIPLIER (p1, 1)
+							CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (sciegang, p1, 1)
+							SET_PHONE_DEAD (obj2)
+							DISABLE_THREAD_TRIGGER (trigger2)
+				ENDIF
+	ENDWHILE
+RETURN
+
+
+m_10_function2:
+	IF ( m_10_count13 = 2 )
+				DELETE_ITEM (m_10_sound1)
+	ENDIF
+	SET savecount81 = 0
+	SET savecount82 = 0
+	REMOVE_ARROW (arrow1)
+	IF ( savecount47 = 1 )
+				++savecount85
+				++savecount91
+	ENDIF
+	IF ( CHECK_DEATHARREST_EXECUTED() )
+				++savecount88
+				++savecount92
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (sciegang, p1, -1)
+				CLEAR_WANTED_LEVEL (p1)
+	ENDIF
+	MISSION_HAS_FINISHED ()
+RETURN
+
+MISSIONSTART
+GOSUB m_10_function1:
+GOSUB m_10_function2:
+MISSIONEND

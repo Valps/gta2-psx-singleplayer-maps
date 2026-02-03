@@ -1,0 +1,196 @@
+// Decompiled from "wil_ze2.scr" Using Epic GTA2 Script Decompiler by T.M.
+
+CHAR_DATA m_18_chr1
+CHAR_DATA m_18_chr2
+CHAR_DATA m_18_chr3
+CHAR_DATA m_18_chr4
+OBJ_DATA m_18_obj1
+TIMER_DATA m_18_timer1
+COUNTER m_18_count1 = 5399
+COUNTER m_18_count2 = 0
+COUNTER m_18_count3 = 0
+COUNTER m_18_count4 = 0
+COUNTER m_18_count5 = 0
+COUNTER m_18_count6 = 0
+
+m_18_function1:
+	SET count2 = 1
+	SET count5 = 1
+	SET savecount18 = 0
+	DISPLAY_MESSAGE (1983)
+	DISPLAY_BRIEF (1161)
+	m_18_obj1 = CREATE_OBJ (242.50, 39.50, 2.00) 90 BRIEFCASE END
+	POINT_ARROW_AT (arrow1, m_18_obj1)
+	WHILE_EXEC ( NOT ( LOCATE_CHARACTER_ON_FOOT(p1, 242.50, 39.50, 2.00, 0.50, 0.50) ) )
+				DO_NOWT
+	ENDWHILE
+	REMOVE_ARROW (arrow1)
+	DELETE_ITEM (m_18_obj1)
+	DISPLAY_BRIEF (1162)
+	m_18_chr1 = CREATE_CHAR (226.50, 82.50, 255.00) 8 0 CRIMINAL END
+	SET_CHAR_OBJECTIVE (m_18_chr1, WAIT_ON_FOOT)
+	SET_CHAR_THREAT_REACTION (m_18_chr1, NO_REACTION)
+	POINT_ARROW_AT (arrow1, m_18_chr1)
+	DISPLAY_TIMER (m_18_timer1, 180)
+	SET m_18_count6 = 1
+	WHILE_EXEC ( NOT ( LOCATE_ANOTHER_CHARACTER_ON_FOOT(p1, m_18_chr1, 1.00, 1.00) ) )
+				--m_18_count1
+				IF ( m_18_count1 = 0 )
+							DISPLAY_BRIEF (1163)
+							DISPLAY_MESSAGE (1125)
+							SET count6 = 1
+							SET savecount18 = 1
+							SET m_18_count6 = 0
+							RETURN
+				ENDIF
+				IF ( HAS_CHARACTER_DIED(m_18_chr1) )
+							DISPLAY_BRIEF (1164)
+							DISPLAY_MESSAGE (1125)
+							SET count6 = 1
+							SET savecount18 = 1
+							SET m_18_count2 = 1
+							RETURN
+				ENDIF
+	ENDWHILE
+	IF ( m_18_count2 = 0 )
+				SET_CHAR_OBJECTIVE (m_18_chr1, NO_OBJ)
+	ENDIF
+	EXEC
+	REMOVE_ARROW (arrow1)
+	DISPLAY_BRIEF (1165)
+	m_18_chr2 = CREATE_CHAR (245.50, 132.50, 255.00) 8 0 CRIMINAL END
+	SET_CHAR_OBJECTIVE (m_18_chr2, WAIT_ON_FOOT)
+	SET_CHAR_THREAT_REACTION (m_18_chr2, NO_REACTION)
+	POINT_ARROW_AT (arrow1, m_18_chr2)
+	--m_18_count1
+	ENDEXEC
+	WHILE_EXEC ( NOT ( LOCATE_ANOTHER_CHARACTER_ON_FOOT(p1, m_18_chr2, 1.00, 1.00) ) )
+				--m_18_count1
+				IF ( m_18_count1 = 0 )
+							DISPLAY_BRIEF (1163)
+							DISPLAY_MESSAGE (1125)
+							SET count6 = 1
+							SET savecount18 = 1
+							SET m_18_count6 = 0
+							RETURN
+				ENDIF
+				IF ( HAS_CHARACTER_DIED(m_18_chr2) )
+							DISPLAY_BRIEF (1166)
+							DISPLAY_MESSAGE (1125)
+							SET count6 = 1
+							SET savecount18 = 1
+							SET m_18_count3 = 1
+							RETURN
+				ENDIF
+	ENDWHILE
+	IF ( m_18_count3 = 0 )
+				SET_CHAR_OBJECTIVE (m_18_chr2, NO_OBJ)
+	ENDIF
+	EXEC
+	REMOVE_ARROW (arrow1)
+	DISPLAY_BRIEF (1167)
+	m_18_chr3 = CREATE_CHAR (214.50, 211.50, 255.00) 8 0 CRIMINAL END
+	SET_CHAR_OBJECTIVE (m_18_chr3, WAIT_ON_FOOT)
+	SET_CHAR_THREAT_REACTION (m_18_chr3, NO_REACTION)
+	POINT_ARROW_AT (arrow1, m_18_chr3)
+	--m_18_count1
+	ENDEXEC
+	WHILE_EXEC ( NOT ( LOCATE_ANOTHER_CHARACTER_ON_FOOT(p1, m_18_chr3, 1.00, 1.00) ) )
+				--m_18_count1
+				IF ( m_18_count1 = 0 )
+							DISPLAY_BRIEF (1163)
+							DISPLAY_MESSAGE (1125)
+							SET count6 = 1
+							SET savecount18 = 1
+							SET m_18_count6 = 0
+							RETURN
+				ENDIF
+				IF ( HAS_CHARACTER_DIED(m_18_chr3) )
+							DISPLAY_BRIEF (1168)
+							DISPLAY_MESSAGE (1125)
+							SET count6 = 1
+							SET savecount18 = 1
+							SET m_18_count4 = 1
+							RETURN
+				ENDIF
+	ENDWHILE
+	IF ( m_18_count4 = 0 )
+				SET_CHAR_OBJECTIVE (m_18_chr3, NO_OBJ)
+	ENDIF
+	EXEC
+	REMOVE_ARROW (arrow1)
+	DISPLAY_BRIEF (1169)
+	m_18_chr4 = CREATE_CHAR (164.50, 125.50, 2.00) 8 0 CRIMINAL END
+	SET_CHAR_OBJECTIVE (m_18_chr4, WAIT_ON_FOOT)
+	SET_CHAR_THREAT_REACTION (m_18_chr4, NO_REACTION)
+	POINT_ARROW_AT (arrow1, m_18_chr4)
+	--m_18_count1
+	ENDEXEC
+	WHILE_EXEC ( NOT ( LOCATE_ANOTHER_CHARACTER_ON_FOOT(p1, m_18_chr4, 1.00, 1.00) ) )
+				--m_18_count1
+				IF ( m_18_count1 = 0 )
+							DISPLAY_BRIEF (1163)
+							DISPLAY_MESSAGE (1125)
+							SET count6 = 1
+							SET savecount18 = 1
+							SET m_18_count6 = 0
+							RETURN
+				ENDIF
+				IF ( HAS_CHARACTER_DIED(m_18_chr4) )
+							DISPLAY_BRIEF (1170)
+							DISPLAY_MESSAGE (1125)
+							SET count6 = 1
+							SET savecount18 = 1
+							SET m_18_count5 = 1
+							RETURN
+				ENDIF
+	ENDWHILE
+	REMOVE_ARROW (arrow1)
+	IF ( m_18_count5 = 0 )
+				SET_CHAR_OBJECTIVE (m_18_chr4, NO_OBJ)
+	ENDIF
+	IF ( count6 = 0 )
+				CLEAR_ALL_BRIEFS ()
+				DISPLAY_BRIEF_NOW (1171)
+				DISPLAY_MESSAGE (1124)
+				ADD_SCORE (p1, 20000)
+				ADD_MULTIPLIER (p1, 1)
+				CLEAR_WANTED_LEVEL (p1)
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (zaibatsugang, p1, 1)
+				SET savecount68 = 1
+				IF ( savecount68 = 1 )
+							SET_PHONE_DEAD (obj79)
+							SET savecount151 = 1
+				ENDIF
+	ENDIF
+RETURN
+
+
+m_18_function2:
+	REMOVE_ARROW (arrow1)
+	IF ( m_18_count6 = 1 )
+				CLEAR_TIMER (m_18_timer1)
+	ENDIF
+	SET count6 = 0
+	CLEAR_WANTED_LEVEL (p1)
+	MISSION_HAS_FINISHED ()
+	IF ( savecount68 = 1 )
+				++savecount124
+				++savecount127
+	ENDIF
+	IF ( ( savecount18 = 1 )
+				OR ( CHECK_DEATHARREST_EXECUTED() ) )
+
+				++savecount125
+				++savecount130
+				CLEAR_WANTED_LEVEL (p1)
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (zaibatsugang, p1, -1)
+	ENDIF
+	SET count2 = 0
+	SET count5 = 0
+RETURN
+
+MISSIONSTART
+GOSUB m_18_function1:
+GOSUB m_18_function2:
+MISSIONEND

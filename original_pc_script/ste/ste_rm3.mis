@@ -1,0 +1,195 @@
+// Decompiled from "ste_rm3.scr" Using Epic GTA2 Script Decompiler by T.M.
+
+CAR_DATA m_8_auto1
+CAR_DATA m_8_auto2
+CAR_DATA m_8_auto3
+CAR_DATA m_8_auto4
+CAR_DATA m_8_auto5
+CHAR_DATA m_8_chr1
+CHAR_DATA m_8_chr2
+CHAR_DATA m_8_chr3
+CHAR_DATA m_8_chr4
+CHAR_DATA m_8_chr5
+CHAR_DATA m_8_chr6
+CHAR_DATA m_8_chr7
+CHAR_DATA m_8_chr8
+CHAR_DATA m_8_chr9
+CHAR_DATA m_8_chr10
+CHAR_DATA m_8_chr11
+CHAR_DATA m_8_chr12
+CHAR_DATA m_8_chr13
+CHAR_DATA m_8_chr14
+OBJ_DATA m_8_obj1
+OBJ_DATA m_8_obj2
+OBJ_DATA m_8_obj3
+COUNTER m_8_count1 = 0
+COUNTER m_8_count2 = 0
+COUNTER m_8_count3 = 0
+COUNTER m_8_count4 = 0
+COUNTER m_8_count5 = 0
+COUNTER m_8_count6 = 0
+COUNTER m_8_count7 = 0
+COUNTER m_8_count8 = 0
+COUNTER m_8_count9 = 0
+SOUND m_8_sound1
+OBJ_DATA m_8_obj4
+
+m_8_function1:
+	SET savecount21 = 0
+	DISPLAY_MESSAGE (2954)
+	MAKE_DOOR_AUTOMATIC (door2)
+	m_8_obj1 = CREATE_OBJ (228.50, 114.50, 2.00) 0 COLLECT_05 END
+	m_8_obj2 = CREATE_OBJ (238.50, 114.50, 2.00) 0 COLLECT_34 END
+	m_8_obj3 = CREATE_OBJ (227.50, 89.50, 2.00) 0 COLLECT_32 END
+	FORCE_CLEANUP (m_8_obj1)
+	FORCE_CLEANUP (m_8_obj2)
+	FORCE_CLEANUP (m_8_obj3)
+	SET savecount81 = 1
+	SET savecount83 = 1
+	m_8_obj4 = CREATE_OBJ (234.50, 117.50, 2.00) 0 POWERGEN END
+	m_8_sound1 = CREATE_SOUND (234.50, 117.50, 2.00) GENERATOR_RUMBLE PLAY_FOREVER END
+	m_8_auto1 = CREATE_CAR (231.50, 90.50, 2.00) 0 90 TANK END
+	m_8_auto2 = CREATE_CAR (236.50, 95.50, 2.00) 0 90 JEEP END
+	m_8_auto3 = CREATE_CAR (236.50, 97.50, 2.00) 0 90 JEEP END
+	m_8_auto4 = CREATE_CAR (236.50, 98.50, 2.00) 0 90 JEEP END
+	m_8_auto5 = CREATE_CAR (236.50, 100.50, 2.00) 0 90 JEEP END
+	UPDATE_DOOR_TARGET (door2, m_8_auto1)
+	m_8_chr1 = CREATE_CHAR (234.50, 115.50, 255.00) 4 180 DUMMY END
+	ADD_PATROL_POINT (m_8_chr1, 237.50, 115.50, 2.00)
+	ADD_PATROL_POINT (m_8_chr1, 234.50, 115.50, 2.00)
+	SET_CHAR_THREAT_REACTION (m_8_chr1, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_SEARCH (m_8_chr1, AREA_PLAYER_ONLY)
+	GIVE_WEAPON (m_8_chr1, MACHINE_GUN)
+	m_8_chr2 = CREATE_CHAR (234.50, 109.50, 255.00) 4 180 DUMMY END
+	ADD_PATROL_POINT (m_8_chr2, 234.50, 106.50, 2.00)
+	ADD_PATROL_POINT (m_8_chr2, 234.50, 109.50, 2.00)
+	SET_CHAR_THREAT_REACTION (m_8_chr2, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_SEARCH (m_8_chr2, AREA_PLAYER_ONLY)
+	GIVE_WEAPON (m_8_chr2, MACHINE_GUN)
+	m_8_chr3 = CREATE_CHAR (228.50, 110.50, 255.00) 4 180 DUMMY END
+	ADD_PATROL_POINT (m_8_chr3, 227.50, 114.50, 2.00)
+	ADD_PATROL_POINT (m_8_chr3, 228.50, 110.50, 2.00)
+	SET_CHAR_THREAT_REACTION (m_8_chr3, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_SEARCH (m_8_chr3, AREA_PLAYER_ONLY)
+	GIVE_WEAPON (m_8_chr3, MACHINE_GUN)
+	m_8_chr4 = CREATE_CHAR (228.50, 94.50, 255.00) 4 180 DUMMY END
+	ADD_PATROL_POINT (m_8_chr4, 230.50, 99.50, 2.00)
+	ADD_PATROL_POINT (m_8_chr4, 228.50, 94.50, 2.00)
+	SET_CHAR_THREAT_REACTION (m_8_chr4, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_SEARCH (m_8_chr4, AREA_PLAYER_ONLY)
+	GIVE_WEAPON (m_8_chr4, MACHINE_GUN)
+	m_8_chr5 = CREATE_CHAR (232.50, 93.50, 255.00) 4 180 DUMMY END
+	ADD_PATROL_POINT (m_8_chr5, 239.50, 93.50, 2.00)
+	ADD_PATROL_POINT (m_8_chr5, 232.50, 93.50, 2.00)
+	SET_CHAR_THREAT_REACTION (m_8_chr5, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_SEARCH (m_8_chr5, AREA_PLAYER_ONLY)
+	GIVE_WEAPON (m_8_chr5, MACHINE_GUN)
+	m_8_chr6 = CREATE_CHAR (233.50, 88.50, 255.00) 4 180 DUMMY END
+	ADD_PATROL_POINT (m_8_chr6, 235.50, 91.50, 2.00)
+	ADD_PATROL_POINT (m_8_chr6, 233.50, 88.50, 2.00)
+	SET_CHAR_THREAT_REACTION (m_8_chr6, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_SEARCH (m_8_chr6, AREA_PLAYER_ONLY)
+	GIVE_WEAPON (m_8_chr6, MACHINE_GUN)
+	DISPLAY_BRIEF (2151)
+	DISPLAY_BRIEF (2152)
+	POINT_ARROW_AT (arrow1, m_8_auto1)
+	WHILE_EXEC ( m_8_count1 = 0 )
+				IF ( ( CHECK_OBJ_MODEL(m_8_obj4, POWERGEN_DEAD) )
+							AND ( m_8_count9 = 0 ) )
+
+							OPEN_DOOR (door8)
+							DELETE_ITEM (m_8_sound1)
+							SET m_8_count9 = 1
+				ENDIF
+				IF ( ( IS_CHARACTER_IN_CAR(p1, m_8_auto1) )
+							AND ( m_8_count3 = 0 ) )
+
+							SET m_8_count3 = 1
+							DISPLAY_BRIEF_NOW (2153)
+							POINT_ARROW_AT (arrow1, 53.00, 66.00, 2.00)
+				ENDIF
+				IF ( ( NOT ( IS_CHARACTER_IN_CAR(p1, m_8_auto1) ) )
+							AND ( m_8_count3 = 1 ) )
+
+							SET m_8_count3 = 0
+							DISPLAY_BRIEF_NOW (2154)
+							POINT_ARROW_AT (arrow1, m_8_auto1)
+				ENDIF
+				IF ( ( IS_CAR_WRECKED(m_8_auto1) )
+							AND ( savecount21 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (2155)
+							SET savecount21 = 1
+							DISPLAY_MESSAGE (2998)
+							RETURN
+				ENDIF
+				IF ( ( IS_CAR_IN_BLOCK(m_8_auto1, 54.00, 66.00, 2.00, 2.00, 2.00) )
+							AND ( m_8_count4 = 0 ) )
+
+							PARK (m_8_auto1, door2)
+							SET m_8_count4 = 1
+							REMOVE_ARROW (arrow1)
+				ENDIF
+				IF ( ( m_8_count4 = 1 )
+							AND ( HAS_PARK_FINISHED() ) )
+
+							SET m_8_count3 = 2
+							SET m_8_count4 = 1
+							SET m_8_count5 = 1
+							SET m_8_count1 = 1
+				ENDIF
+				IF ( ( ( IS_CAR_IN_BLOCK(m_8_auto1, 235.50, 117.50, 2.00, 1.00, 1.00) )
+							OR ( IS_CAR_IN_BLOCK(m_8_auto1, 236.50, 117.50, 2.00, 1.00, 1.00) ) )
+							AND ( m_8_count2 = 0 ) )
+
+							IF ( m_8_count3 = 1 )
+										SET m_8_count2 = 1
+										CHANGE_POLICE_LEVEL (6)
+										ALTER_WANTED_LEVEL (p1, 6)
+							ENDIF
+				ENDIF
+	ENDWHILE
+	CLEAR_ALL_BRIEFS ()
+	DISPLAY_BRIEF (2156)
+	ADD_SCORE (p1, 50000)
+	SET savecount63 = 1
+	DISPLAY_MESSAGE (2999)
+	CLEAR_WANTED_LEVEL (p1)
+	ADD_MULTIPLIER (p1, 1)
+	CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (redngang, p1, 1)
+	IF ( savecount53 = 1 )
+				SET_PHONE_DEAD (obj8)
+				DISABLE_THREAD_TRIGGER (trigger13)
+	ENDIF
+	IF ( savecount54 = 1 )
+				SET_PHONE_DEAD (obj9)
+				DISABLE_THREAD_TRIGGER (trigger14)
+	ENDIF
+RETURN
+
+
+m_8_function2:
+	CLOSE_DOOR (door8)
+	CHANGE_POLICE_LEVEL (5)
+	MAKE_DOOR_MANUAL (door2)
+	SET savecount81 = 0
+	SET savecount83 = 0
+	REMOVE_ARROW (arrow1)
+	IF ( savecount63 = 1 )
+				++savecount87
+				++savecount91
+	ENDIF
+	IF ( CHECK_DEATHARREST_EXECUTED() )
+				++savecount90
+				++savecount92
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (redngang, p1, -1)
+				CLEAR_WANTED_LEVEL (p1)
+	ENDIF
+	MISSION_HAS_FINISHED ()
+RETURN
+
+MISSIONSTART
+GOSUB m_8_function1:
+GOSUB m_8_function2:
+MISSIONEND

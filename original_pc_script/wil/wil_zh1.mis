@@ -1,0 +1,115 @@
+// Decompiled from "wil_zh1.scr" Using Epic GTA2 Script Decompiler by T.M.
+
+CAR_DATA m_19_auto1
+CAR_DATA m_19_auto2
+CHAR_DATA m_19_chr1
+CHAR_DATA m_19_chr2
+OBJ_DATA m_19_obj1
+COUNTER m_19_count1 = 0
+COUNTER m_19_count2 = 0
+COUNTER m_19_count3 = 0
+COUNTER m_19_count4 = 10799
+TIMER_DATA m_19_timer1
+
+m_19_function1:
+	SET count2 = 1
+	SET count5 = 1
+	SET savecount23 = 0
+	DISPLAY_MESSAGE (1987)
+	DISPLAY_BRIEF (1701)
+	POINT_ARROW_AT (arrow1, m_19_auto1)
+	POINT_ARROW_AT (arrow2, m_19_auto2)
+	DISPLAY_TIMER (m_19_timer1, 360)
+	WHILE_EXEC ( NOT ( m_19_count1 = 2 ) )
+				--m_19_count4
+				IF ( ( IS_CAR_WRECKED(m_19_auto1) )
+							AND ( NOT ( m_19_count2 = 1 ) ) )
+
+							DISPLAY_BRIEF_NOW (1703)
+							REMOVE_ARROW (arrow1)
+							++m_19_count1
+							SET m_19_count2 = 1
+							--m_19_count4
+				ENDIF
+				IF ( ( IS_CAR_WRECKED(m_19_auto2) )
+							AND ( NOT ( m_19_count3 = 1 ) ) )
+
+							DISPLAY_BRIEF_NOW (1703)
+							REMOVE_ARROW (arrow2)
+							++m_19_count1
+							SET m_19_count3 = 1
+							--m_19_count4
+				ENDIF
+				IF ( m_19_count4 = 0 )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (1705)
+							DISPLAY_MESSAGE (1125)
+							SET count6 = 1
+							SET savecount23 = 1
+							--m_19_count4
+							RETURN
+				ENDIF
+	ENDWHILE
+	IF ( ( count6 = 0 )
+				AND ( NOT ( m_19_count4 = 0 ) ) )
+
+				CLEAR_ALL_BRIEFS ()
+				DISPLAY_BRIEF (1702)
+				DISPLAY_MESSAGE (1124)
+				ADD_SCORE (p1, 60000)
+				ADD_MULTIPLIER (p1, 1)
+				CLEAR_WANTED_LEVEL (p1)
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (zaibatsugang, p1, 1)
+				SET savecount73 = 1
+	ENDIF
+RETURN
+
+
+m_19_function2:
+	SET count6 = 0
+	REMOVE_ARROW (arrow1)
+	REMOVE_ARROW (arrow2)
+	CLEAR_TIMER (m_19_timer1)
+	CLEAR_WANTED_LEVEL (p1)
+	MISSION_HAS_FINISHED ()
+	IF ( savecount73 = 1 )
+				++savecount124
+				++savecount127
+	ENDIF
+	IF ( ( savecount23 = 1 )
+				OR ( CHECK_DEATHARREST_EXECUTED() ) )
+
+				++savecount125
+				++savecount130
+				CLEAR_WANTED_LEVEL (p1)
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (zaibatsugang, p1, -1)
+	ENDIF
+	SET count2 = 0
+	SET count5 = 0
+RETURN
+
+MISSIONSTART
+EXEC
+m_19_auto1 = CREATE_GANG_CAR (124.50, 104.50, 2.00) 15 0 MIURA END
+SET_CAR_BULLETPROOF (m_19_auto1, ON)
+SET_CAR_ROCKETPROOF (m_19_auto1, ON)
+SET_CAR_FLAMEPROOF (m_19_auto1, ON)
+m_19_auto2 = CREATE_GANG_CAR (124.50, 100.50, 2.00) 15 0 MIURA END
+SET_CAR_BULLETPROOF (m_19_auto2, ON)
+SET_CAR_ROCKETPROOF (m_19_auto2, ON)
+SET_CAR_FLAMEPROOF (m_19_auto2, ON)
+m_19_chr1 = CREATE_CHAR_INSIDE_CAR (m_19_auto1) 13 CRIMINAL END
+SET_CHAR_DRIVE_AGGRESSION (m_19_chr1, ON)
+SET_CHAR_THREAT_REACTION (m_19_chr1, NO_REACTION)
+SET_CHAR_THREAT_SEARCH (m_19_chr1, NO_THREATS)
+m_19_chr2 = CREATE_CHAR_INSIDE_CAR (m_19_auto2) 13 CRIMINAL END
+SET_CHAR_DRIVE_AGGRESSION (m_19_chr2, ON)
+SET_CHAR_THREAT_SEARCH (m_19_chr2, NO_THREATS)
+SET_CHAR_THREAT_REACTION (m_19_chr2, NO_REACTION)
+GIVE_WEAPON (m_19_chr2, PISTOL)
+CHANGE_CAR_LOCK (m_19_auto1, LOCKED)
+CHANGE_CAR_LOCK (m_19_auto2, LOCKED)
+ENDEXEC
+GOSUB m_19_function1:
+GOSUB m_19_function2:
+MISSIONEND

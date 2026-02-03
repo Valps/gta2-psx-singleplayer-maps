@@ -1,0 +1,435 @@
+// Decompiled from "ste_rh2.scr" Using Epic GTA2 Script Decompiler by T.M.
+
+CAR_DATA m_5_auto1
+CAR_DATA m_5_auto2
+CAR_DATA m_5_auto3
+CAR_DATA m_5_auto4
+CAR_DATA m_5_auto5
+CAR_DATA m_5_auto6
+CAR_DATA m_5_auto7
+CAR_DATA m_5_auto8
+CHAR_DATA m_5_chr1
+CHAR_DATA m_5_chr2
+CHAR_DATA m_5_chr3
+CHAR_DATA m_5_chr4
+CHAR_DATA m_5_chr5
+CHAR_DATA m_5_chr6
+CHAR_DATA m_5_chr7
+CHAR_DATA m_5_chr8
+CHAR_DATA m_5_chr9
+CHAR_DATA m_5_chr10
+CHAR_DATA m_5_chr11
+CHAR_DATA m_5_chr12
+CHAR_DATA m_5_chr13
+OBJ_DATA m_5_obj1
+OBJ_DATA m_5_obj2
+LIGHT m_5_light1
+LIGHT m_5_light2
+LIGHT m_5_light3
+LIGHT m_5_light4
+LIGHT m_5_light5
+LIGHT m_5_light6
+SOUND m_5_sound1
+SOUND m_5_sound2
+SOUND m_5_sound3
+SOUND m_5_sound4
+SOUND m_5_sound5
+SOUND m_5_sound6
+SOUND m_5_sound7
+SOUND m_5_sound8
+SOUND m_5_sound9
+SOUND m_5_sound10
+SOUND m_5_sound11
+SOUND m_5_sound12
+SOUND m_5_sound13
+SOUND m_5_sound14
+COUNTER m_5_count1 = 0
+COUNTER m_5_count2 = 0
+COUNTER m_5_count3 = 0
+COUNTER m_5_count4 = 0
+COUNTER m_5_count5 = 0
+COUNTER m_5_count6 = 0
+COUNTER m_5_count7 = 0
+COUNTER m_5_count8 = 0
+COUNTER m_5_count9 = 0
+COUNTER m_5_count10 = 0
+COUNTER m_5_count11 = 0
+COUNTER m_5_count12 = 0
+COUNTER m_5_count13 = 0
+COUNTER m_5_count14 = 0
+COUNTER m_5_count15 = 0
+COUNTER m_5_count16 = 0
+COUNTER m_5_count17 = 0
+COUNTER m_5_count18 = 0
+COUNTER m_5_count19 = 0
+COUNTER m_5_count20 = 0
+COUNTER m_5_count21 = 0
+ONSCREEN_COUNTER m_5_onscreen1
+ONSCREEN_COUNTER m_5_onscreen2
+COUNTER m_5_count22 = 0
+COUNTER m_5_count23 = 0
+COUNTER m_5_count24 = 8
+COUNTER m_5_count25 = 0
+COUNTER m_5_count26 = 0
+COUNTER m_5_count27 = 0
+
+m_5_function1:
+	SET savecount22 = 0
+	DISPLAY_MESSAGE (2956)
+	SET savecount81 = 1
+	SET savecount83 = 1
+	DISPLAY_BRIEF (2211)
+	DISPLAY_BRIEF (2212)
+	DISPLAY_BRIEF (2213)
+	m_5_auto1 = CREATE_CAR (211.50, 190.50, 2.00) 0 200 MERC END
+	SET_CAR_NO_COLLIDE (m_5_auto1)
+	m_5_auto6 = CREATE_CAR (37.50, 236.00, 2.00) 0 175 EDSELFBI END
+	CHANGE_CAR_LOCK (m_5_auto6, LOCKED)
+	SET_CAR_BULLETPROOF (m_5_auto6, ON)
+	m_5_auto7 = CREATE_CAR (35.50, 236.00, 2.00) 10 5 EDSELFBI END
+	CHANGE_CAR_LOCK (m_5_auto7, LOCKED)
+	SET_CAR_BULLETPROOF (m_5_auto7, ON)
+	m_5_auto8 = CREATE_CAR (32.50, 236.00, 2.00) 0 185 EDSELFBI END
+	CHANGE_CAR_LOCK (m_5_auto8, LOCKED)
+	SET_CAR_BULLETPROOF (m_5_auto8, ON)
+	POINT_ARROW_AT (arrow1, m_5_auto1)
+	m_5_obj1 = CREATE_OBJ (33.50, 227.50, 5.00) 0 POWERGEN END
+	m_5_obj2 = CREATE_OBJ (39.50, 227.50, 5.00) 0 POWERGEN END
+	WHILE_EXEC ( m_5_count3 = 0 )
+				IF ( ( IS_CHARACTER_IN_CAR(p1, m_5_auto1) )
+							AND ( m_5_count2 = 0 ) )
+
+							SET m_5_count2 = 1
+							SET_ALL_CONTROLS_STATUS (p1, OFF)
+							CHANGE_CAR_LOCK (m_5_auto1, LOCKED)
+							REMOVE_ARROW (arrow1)
+							DISPLAY_BRIEF (2214)
+				ENDIF
+				IF ( ( IS_CAR_WRECKED(m_5_auto1) )
+							AND ( savecount22 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (2229)
+							SET savecount22 = 1
+							DISPLAY_MESSAGE (2998)
+							RETURN
+				ENDIF
+				IF ( m_5_count2 = 1 )
+							m_5_auto2 = CREATE_CAR (205.50, 188.50, 2.00) 0 70 COPCAR END
+							m_5_auto3 = CREATE_CAR (217.50, 188.50, 2.00) 0 285 COPCAR END
+							m_5_auto4 = CREATE_CAR (217.50, 192.50, 2.00) 0 250 COPCAR END
+							m_5_auto5 = CREATE_CAR (205.50, 192.50, 2.00) 0 110 COPCAR END
+							m_5_chr10 = CREATE_CHAR_INSIDE_CAR (m_5_auto2) 0 DUMMY END
+							m_5_chr11 = CREATE_CHAR_INSIDE_CAR (m_5_auto3) 0 DUMMY END
+							m_5_chr12 = CREATE_CHAR_INSIDE_CAR (m_5_auto4) 0 DUMMY END
+							m_5_chr13 = CREATE_CHAR_INSIDE_CAR (m_5_auto5) 0 DUMMY END
+							SET_CAR_EMERG_LIGHTS (m_5_auto2, ON)
+							SET_CAR_EMERG_LIGHTS (m_5_auto3, ON)
+							SET_CAR_EMERG_LIGHTS (m_5_auto4, ON)
+							SET_CAR_EMERG_LIGHTS (m_5_auto5, ON)
+							SET_CHAR_OBJECTIVE (m_5_chr10, FOLLOW_CAR_IN_CAR, m_5_auto1)
+							SET_CHAR_OBJECTIVE (m_5_chr11, FOLLOW_CAR_IN_CAR, m_5_auto1)
+							SET_CHAR_OBJECTIVE (m_5_chr12, FOLLOW_CAR_IN_CAR, m_5_auto1)
+							SET_CHAR_OBJECTIVE (m_5_chr13, FOLLOW_CAR_IN_CAR, m_5_auto1)
+							SET m_5_count2 = 2
+				ENDIF
+				IF ( m_5_count2 = 2 )
+							IF ( ( ( ( IS_ITEM_ONSCREEN(m_5_auto2) )
+										OR ( IS_ITEM_ONSCREEN(m_5_auto3) ) )
+										OR ( IS_ITEM_ONSCREEN(m_5_auto4) ) )
+										OR ( IS_ITEM_ONSCREEN(m_5_auto5) ) )
+
+										DISPLAY_MESSAGE (2215)
+										SET_AMBIENT_LEVEL (0.00, 100)
+										SET m_5_count3 = 1
+							ENDIF
+				ENDIF
+	ENDWHILE
+	DELAY_HERE (200)
+	MAKE_CHAR_DO_NOTHING (m_5_chr10)
+	MAKE_CHAR_DO_NOTHING (m_5_chr11)
+	MAKE_CHAR_DO_NOTHING (m_5_chr12)
+	MAKE_CHAR_DO_NOTHING (m_5_chr13)
+	EXEC
+	IF ( IS_CHARACTER_IN_CAR(p1, m_5_auto1) )
+				WARP_FROM_CAR_TO_POINT (p1, 35.00, 238.00, 2.00, 180)
+				SET_CHAR_GRAPHIC_TYPE (p1, GANG_GRAPHIC, 22)
+	ELSE
+				SET_ALL_CONTROLS_STATUS (p1, ON)
+	ENDIF
+	ENDEXEC
+	REMOVE_WEAPONS (p1)
+	CLEAR_WANTED_LEVEL (p1)
+	m_5_sound1 = CREATE_SOUND (33.50, 227.50, 5.00) GENERATOR_RUMBLE PLAY_FOREVER END
+	m_5_sound2 = CREATE_SOUND (39.50, 227.50, 5.00) GENERATOR_RUMBLE PLAY_FOREVER END
+	WHILE_EXEC ( NOT ( IS_POINT_ONSCREEN(35.00, 238.00, 2.00) ) )
+				DO_NOWT
+	ENDWHILE
+	DISPLAY_MESSAGE (2232)
+	DELETE_ITEM (m_5_chr10)
+	DELETE_ITEM (m_5_chr11)
+	DELETE_ITEM (m_5_chr12)
+	DELETE_ITEM (m_5_chr13)
+	m_5_chr1 = CREATE_CHAR (10.50, 227.50, 2.00) 0 180 CRIMINAL_TYPE1 END
+	m_5_chr2 = CREATE_CHAR (22.50, 226.50, 2.00) 0 180 CRIMINAL_TYPE1 END
+	m_5_chr3 = CREATE_CHAR (29.50, 227.50, 2.00) 0 180 CRIMINAL_TYPE1 END
+	m_5_chr4 = CREATE_CHAR (41.50, 237.50, 2.00) 0 180 CRIMINAL_TYPE1 END
+	m_5_chr5 = CREATE_CHAR (37.50, 241.50, 2.00) 0 180 CRIMINAL_TYPE1 END
+	m_5_chr6 = CREATE_CHAR (29.50, 242.50, 2.00) 0 180 CRIMINAL_TYPE1 END
+	m_5_chr7 = CREATE_CHAR (24.50, 244.50, 2.00) 0 180 CRIMINAL_TYPE1 END
+	m_5_chr8 = CREATE_CHAR (19.50, 244.50, 2.00) 0 180 CRIMINAL_TYPE1 END
+	SET_CHAR_GRAPHIC_TYPE (m_5_chr1, EMERG_GRAPHIC, 0)
+	SET_CHAR_GRAPHIC_TYPE (m_5_chr2, EMERG_GRAPHIC, 0)
+	SET_CHAR_GRAPHIC_TYPE (m_5_chr3, EMERG_GRAPHIC, 0)
+	SET_CHAR_GRAPHIC_TYPE (m_5_chr4, EMERG_GRAPHIC, 0)
+	SET_CHAR_GRAPHIC_TYPE (m_5_chr5, EMERG_GRAPHIC, 0)
+	SET_CHAR_GRAPHIC_TYPE (m_5_chr6, EMERG_GRAPHIC, 0)
+	SET_CHAR_GRAPHIC_TYPE (m_5_chr7, EMERG_GRAPHIC, 0)
+	SET_CHAR_GRAPHIC_TYPE (m_5_chr8, EMERG_GRAPHIC, 0)
+	SET_CHAR_OBJECTIVE (m_5_chr1, NO_OBJ)
+	SET_CHAR_OBJECTIVE (m_5_chr2, NO_OBJ)
+	SET_CHAR_OBJECTIVE (m_5_chr3, NO_OBJ)
+	SET_CHAR_OBJECTIVE (m_5_chr4, NO_OBJ)
+	SET_CHAR_OBJECTIVE (m_5_chr5, NO_OBJ)
+	SET_CHAR_OBJECTIVE (m_5_chr6, NO_OBJ)
+	SET_CHAR_OBJECTIVE (m_5_chr7, NO_OBJ)
+	SET_CHAR_OBJECTIVE (m_5_chr8, NO_OBJ)
+	SET_CHAR_THREAT_SEARCH (m_5_chr1, LINE_OF_SIGHT)
+	SET_CHAR_THREAT_SEARCH (m_5_chr2, LINE_OF_SIGHT)
+	SET_CHAR_THREAT_SEARCH (m_5_chr3, LINE_OF_SIGHT)
+	SET_CHAR_THREAT_SEARCH (m_5_chr4, LINE_OF_SIGHT)
+	SET_CHAR_THREAT_SEARCH (m_5_chr5, LINE_OF_SIGHT)
+	SET_CHAR_THREAT_SEARCH (m_5_chr6, LINE_OF_SIGHT)
+	SET_CHAR_THREAT_SEARCH (m_5_chr7, LINE_OF_SIGHT)
+	SET_CHAR_THREAT_SEARCH (m_5_chr8, LINE_OF_SIGHT)
+	SET_CHAR_THREAT_REACTION (m_5_chr1, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_REACTION (m_5_chr2, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_REACTION (m_5_chr3, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_REACTION (m_5_chr4, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_REACTION (m_5_chr5, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_REACTION (m_5_chr6, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_REACTION (m_5_chr7, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_REACTION (m_5_chr8, REACT_AS_NORMAL)
+	GIVE_WEAPON (m_5_chr1, MACHINE_GUN)
+	GIVE_WEAPON (m_5_chr2, MACHINE_GUN)
+	GIVE_WEAPON (m_5_chr3, MACHINE_GUN)
+	GIVE_WEAPON (m_5_chr4, MACHINE_GUN)
+	GIVE_WEAPON (m_5_chr5, MACHINE_GUN)
+	GIVE_WEAPON (m_5_chr6, MACHINE_GUN)
+	GIVE_WEAPON (m_5_chr7, MACHINE_GUN)
+	GIVE_WEAPON (m_5_chr8, MACHINE_GUN)
+	m_5_chr9 = CREATE_CHAR (8.50, 242.50, 2.00) 22 180 DUMMY END
+	SET_CHAR_OBJECTIVE (m_5_chr9, NO_OBJ)
+	SET_AMBIENT_LEVEL (0.20, 100)
+	SET_ALL_CONTROLS_STATUS (p1, ON)
+	DISPLAY_BRIEF (2216)
+	POINT_ARROW_AT (arrow1, m_5_chr9)
+	WHILE_EXEC ( m_5_count4 = 0 )
+				IF ( m_5_count14 = 0 )
+							IF ( LOCATE_ANOTHER_CHARACTER_ON_FOOT(p1, m_5_chr9, 1.00, 1.00) )
+										DISPLAY_BRIEF (2217)
+										SET m_5_count14 = 1
+										POINT_ARROW_AT (arrow1, 22.50, 249.50, 2.00)
+							ENDIF
+				ENDIF
+				IF ( ( ( LOCATE_CHARACTER_ON_FOOT(p1, 22.50, 249.50, 2.00, 0.50, 0.50) )
+							AND ( m_5_count14 = 1 ) )
+							AND ( m_5_count19 = 0 ) )
+
+							DISPLAY_BRIEF (2218)
+							SET_CHAR_GRAPHIC_TYPE (p1, EMERG_GRAPHIC, 0)
+							REMOVE_ARROW (arrow1)
+							GIVE_WEAPON (p1, MACHINE_GUN)
+							DELETE_ITEM (m_5_chr9)
+							bonus7 = START_BONUS_CHECK (almagang, 65535, 8, 0, CHAR, NOT_EXCLUSIVE, BY_ANY_WEAPON, NONE, NO_OCCUPATION, 0)
+							SET m_5_count23 = 8
+							SET m_5_count19 = 1
+							ADD_ONSCREEN_COUNTER (m_5_onscreen2, m_5_count23)
+				ENDIF
+				IF ( ( IS_CHAR_FIRING_ONSCREEN(p1) )
+							AND ( m_5_count16 = 0 ) )
+
+							MAKE_ALL_CHARS_MUGGERS (ON)
+							DISPLAY_BRIEF (2219)
+							SET m_5_count16 = 1
+							m_5_sound9 = CREATE_SOUND (29.00, 241.00, 1.00) PRISON_RIOT PLAY_FOREVER END
+							m_5_sound10 = CREATE_SOUND (38.00, 232.00, 1.00) PRISON_RIOT PLAY_FOREVER END
+							m_5_sound11 = CREATE_SOUND (21.00, 226.00, 1.00) PRISON_RIOT PLAY_FOREVER END
+							m_5_sound12 = CREATE_SOUND (7.00, 235.00, 1.00) PRISON_RIOT PLAY_FOREVER END
+							m_5_sound13 = CREATE_SOUND (19.00, 238.00, 1.00) PRISON_RIOT PLAY_FOREVER END
+							m_5_sound14 = CREATE_SOUND (20.00, 250.00, 1.00) PRISON_RIOT PLAY_FOREVER END
+							m_5_light1 = CREATE_LIGHT (29.00, 241.00, 1.00) 7.99 255 (255, 0, 0) 30 100 5
+							m_5_light2 = CREATE_LIGHT (38.00, 232.00, 1.00) 7.99 255 (255, 0, 0) 30 100 5
+							m_5_light3 = CREATE_LIGHT (21.00, 226.00, 1.00) 7.99 255 (255, 0, 0) 30 100 5
+							m_5_light4 = CREATE_LIGHT (7.00, 235.00, 1.00) 7.99 255 (255, 0, 0) 30 100 5
+							m_5_light5 = CREATE_LIGHT (19.00, 238.00, 1.00) 7.99 255 (255, 0, 0) 30 100 5
+							m_5_light6 = CREATE_LIGHT (20.00, 250.00, 1.00) 7.99 255 (255, 0, 0) 30 100 5
+							m_5_sound3 = CREATE_SOUND (29.00, 241.00, 1.00) PRISON_ALARM PLAY_FOREVER END
+							m_5_sound4 = CREATE_SOUND (38.00, 232.00, 1.00) PRISON_ALARM PLAY_FOREVER END
+							m_5_sound5 = CREATE_SOUND (21.00, 226.00, 1.00) PRISON_ALARM PLAY_FOREVER END
+							m_5_sound6 = CREATE_SOUND (7.00, 235.00, 1.00) PRISON_ALARM PLAY_FOREVER END
+							m_5_sound7 = CREATE_SOUND (19.00, 238.00, 1.00) PRISON_ALARM PLAY_FOREVER END
+							m_5_sound8 = CREATE_SOUND (20.00, 250.00, 1.00) PRISON_ALARM PLAY_FOREVER END
+							SET m_5_count21 = 1
+				ENDIF
+				IF ( m_5_count19 = 1 )
+							STORE_BONUS_COUNT (bonus7, m_5_count26)
+				ENDIF
+				IF ( m_5_count19 = 1 )
+							SET m_5_count23 = (m_5_count24 - m_5_count26)
+				ENDIF
+				IF ( m_5_count19 = 1 )
+							IF ( HAS_BONUS_PASSED(bonus7) )
+										DISPLAY_BRIEF_NOW (2220)
+										POINT_ARROW_AT (arrow1, m_5_obj1)
+										POINT_ARROW_AT (arrow3, m_5_obj2)
+										CLEAR_ONSCREEN_COUNTER (m_5_onscreen2)
+										SET m_5_count20 = 1
+										SET m_5_count19 = 2
+							ENDIF
+				ENDIF
+				IF ( ( ( LOCATE_CHARACTER_ANY_MEANS(p1, 33.50, 227.50, 5.00, 1.50, 1.50) )
+							AND ( m_5_count17 = 0 ) )
+							AND ( m_5_count20 = 1 ) )
+
+							DISPLAY_TIMER (timer1, 10)
+							REMOVE_ARROW (arrow1)
+							SET m_5_count6 = 250
+							SET m_5_count8 = 1
+							SET m_5_count17 = 1
+				ENDIF
+				IF ( m_5_count8 = 1 )
+							--m_5_count6
+				ENDIF
+				IF ( ( m_5_count8 = 1 )
+							AND ( m_5_count6 = 0 ) )
+
+							EXPLODE (m_5_obj1)
+							++m_5_count10
+							DELETE_ITEM (m_5_sound1)
+				ENDIF
+				IF ( ( ( LOCATE_CHARACTER_ANY_MEANS(p1, 39.50, 227.50, 5.00, 1.50, 1.50) )
+							AND ( m_5_count18 = 0 ) )
+							AND ( m_5_count20 = 1 ) )
+
+							DISPLAY_TIMER (timer1, 10)
+							REMOVE_ARROW (arrow3)
+							SET m_5_count7 = 250
+							SET m_5_count9 = 1
+							SET m_5_count18 = 1
+				ENDIF
+				IF ( m_5_count9 = 1 )
+							--m_5_count7
+				ENDIF
+				IF ( ( m_5_count9 = 1 )
+							AND ( m_5_count7 = 0 ) )
+
+							EXPLODE (m_5_obj2)
+							++m_5_count10
+							DELETE_ITEM (m_5_sound2)
+				ENDIF
+				IF ( m_5_count10 = 2 )
+							OPEN_DOOR (door5)
+							OPEN_DOOR (door6)
+							CHANGE_CAR_LOCK (m_5_auto6, UNLOCKED)
+							CHANGE_CAR_LOCK (m_5_auto7, UNLOCKED)
+							CHANGE_CAR_LOCK (m_5_auto8, UNLOCKED)
+							DISPLAY_BRIEF (2224)
+							SET m_5_count15 = 1
+							SET m_5_count10 = 3
+				ENDIF
+				IF ( ( NOT ( IS_CHAR_IN_GANGZONE(p1, almagang) ) )
+							AND ( m_5_count27 = 0 ) )
+
+							SET_AMBIENT_LEVEL (0.30, 0)
+							DISPLAY_BRIEF (2225)
+							SET m_5_count27 = 1
+							ALTER_WANTED_LEVEL (p1, 3)
+							POINT_ARROW_AT (arrow1, 39.50, 79.50, 2.00)
+							MAKE_ALL_CHARS_MUGGERS (OFF)
+				ENDIF
+				IF ( LOCATE_CHARACTER_ANY_MEANS(p1, 39.50, 79.50, 2.00, 1.00, 1.00) )
+							CLEAR_ALL_BRIEFS ()
+							ADD_SCORE (p1, 70000)
+							SET_CHAR_GRAPHIC_TYPE (p1, GANG_GRAPHIC, 25)
+							DISPLAY_BRIEF (2228)
+							SET savecount64 = 1
+							DISPLAY_MESSAGE (2999)
+							CLEAR_WANTED_LEVEL (p1)
+							ADD_MULTIPLIER (p1, 1)
+							CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (redngang, p1, 1)
+							SET_PHONE_DEAD (obj10)
+							DISABLE_THREAD_TRIGGER (trigger15)
+							RETURN
+				ENDIF
+	ENDWHILE
+RETURN
+
+
+m_5_function2:
+	SET_CHAR_GRAPHIC_TYPE (p1, GANG_GRAPHIC, 25)
+	SET savecount81 = 0
+	SET savecount83 = 0
+	REMOVE_ARROW (arrow1)
+	REMOVE_ARROW (arrow3)
+	CLEAR_ONSCREEN_COUNTER (m_5_onscreen2)
+	SET_ALL_CONTROLS_STATUS (p1, ON)
+	SET_AMBIENT_LEVEL (0.30, 0)
+	IF ( savecount64 = 1 )
+				++savecount87
+				++savecount91
+				IF ( m_5_count21 = 1 )
+							DELETE_ITEM (m_5_sound3)
+							DELETE_ITEM (m_5_sound4)
+							DELETE_ITEM (m_5_sound5)
+							DELETE_ITEM (m_5_sound6)
+							DELETE_ITEM (m_5_sound7)
+							DELETE_ITEM (m_5_sound8)
+							DELETE_ITEM (m_5_sound9)
+							DELETE_ITEM (m_5_sound10)
+							DELETE_ITEM (m_5_sound11)
+							DELETE_ITEM (m_5_sound12)
+							DELETE_ITEM (m_5_sound13)
+							DELETE_ITEM (m_5_sound14)
+							DELETE_ITEM (m_5_light1)
+							DELETE_ITEM (m_5_light2)
+							DELETE_ITEM (m_5_light3)
+							DELETE_ITEM (m_5_light4)
+							DELETE_ITEM (m_5_light5)
+							DELETE_ITEM (m_5_light6)
+				ENDIF
+	ENDIF
+	IF ( CHECK_DEATHARREST_EXECUTED() )
+				++savecount90
+				++savecount92
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (redngang, p1, -1)
+				CLEAR_WANTED_LEVEL (p1)
+				MAKE_ALL_CHARS_MUGGERS (OFF)
+				IF ( m_5_count21 = 1 )
+							DELETE_ITEM (m_5_sound3)
+							DELETE_ITEM (m_5_sound4)
+							DELETE_ITEM (m_5_sound5)
+							DELETE_ITEM (m_5_sound6)
+							DELETE_ITEM (m_5_sound7)
+							DELETE_ITEM (m_5_sound8)
+							DELETE_ITEM (m_5_sound9)
+							DELETE_ITEM (m_5_sound10)
+							DELETE_ITEM (m_5_sound11)
+							DELETE_ITEM (m_5_sound12)
+							DELETE_ITEM (m_5_sound13)
+							DELETE_ITEM (m_5_sound14)
+							DELETE_ITEM (m_5_light1)
+							DELETE_ITEM (m_5_light2)
+							DELETE_ITEM (m_5_light3)
+							DELETE_ITEM (m_5_light4)
+							DELETE_ITEM (m_5_light5)
+							DELETE_ITEM (m_5_light6)
+				ENDIF
+	ENDIF
+	MISSION_HAS_FINISHED ()
+RETURN
+
+MISSIONSTART
+GOSUB m_5_function1:
+GOSUB m_5_function2:
+MISSIONEND
