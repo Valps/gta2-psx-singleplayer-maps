@@ -1,0 +1,193 @@
+// Decompiled from "WIL_LM1.scr" Using Epic GTA2 Script Decompiler by T.M.
+
+COUNTER m_6_count1 = 0
+COUNTER m_6_count2 = 0
+COUNTER m_6_count3 = 0
+COUNTER m_6_count4 = 0
+COUNTER m_6_count5 = 0
+COUNTER m_6_count6 = 0
+COUNTER m_6_count7 = 0
+CHAR_DATA m_6_chr1
+CHAR_DATA m_6_chr2
+CHAR_DATA m_6_chr3
+OBJ_DATA m_6_obj1
+CAR_DATA m_6_auto1
+CAR_DATA m_6_auto2
+CAR_DATA m_6_auto3
+
+m_6_function1:
+	SET count4 = 1
+	SET count2 = 1
+	SET savecount12 = 0
+	DISPLAY_MESSAGE (597)
+	DISPLAY_BRIEF (364)
+	POINT_ARROW_AT (arrow1, 128.50, 195.50, 2.00)
+	m_6_obj1 = CREATE_OBJ (128.50, 195.50, 2.00) 0 COLLECT_31 END
+	WHILE_EXEC ( NOT ( LOCATE_CHARACTER_ANY_MEANS(p1, 128.50, 195.50, 2.00, 2.00, 2.00) ) )
+				DO_NOWT
+	ENDWHILE
+	REMOVE_ARROW (arrow1)
+	DISPLAY_BRIEF (365)
+	m_6_auto1 = CREATE_GANG_CAR (149.50, 192.50, 2.00) 2 0 VTYPE END
+	m_6_auto2 = CREATE_GANG_CAR (168.50, 212.50, 2.00) 2 0 VTYPE END
+	m_6_auto3 = CREATE_GANG_CAR (126.50, 213.50, 2.00) 2 0 VTYPE END
+	m_6_chr1 = CREATE_CHAR_INSIDE_CAR (m_6_auto1) 8 CRIMINAL END
+	m_6_chr2 = CREATE_CHAR_INSIDE_CAR (m_6_auto2) 8 CRIMINAL END
+	m_6_chr3 = CREATE_CHAR_INSIDE_CAR (m_6_auto3) 8 CRIMINAL END
+	SET_FAVOURITE_MODEL (m_6_chr1, VTYPE)
+	SET_FAVOURITE_MODEL (m_6_chr2, VTYPE)
+	SET_FAVOURITE_MODEL (m_6_chr3, VTYPE)
+	SET_CHAR_THREAT_SEARCH (m_6_chr1, AREA)
+	SET_CHAR_THREAT_SEARCH (m_6_chr2, AREA)
+	SET_CHAR_THREAT_SEARCH (m_6_chr3, AREA)
+	SET_CHAR_THREAT_REACTION (m_6_chr1, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_REACTION (m_6_chr2, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_REACTION (m_6_chr3, REACT_AS_NORMAL)
+	GIVE_WEAPON (m_6_chr1, MACHINE_GUN)
+	GIVE_WEAPON (m_6_chr2, MACHINE_GUN)
+	GIVE_WEAPON (m_6_chr3, PISTOL)
+	SET_CHAR_OBJECTIVE (m_6_chr1, KILL_CHAR_ANY_MEANS, p1)
+	SET_CHAR_OBJECTIVE (m_6_chr2, KILL_CHAR_ANY_MEANS, p1)
+	SET_CHAR_OBJECTIVE (m_6_chr3, KILL_CHAR_ANY_MEANS, p1)
+	ADD_CHAR_TO_GANG (m_6_chr1, zaibatsugang)
+	ADD_CHAR_TO_GANG (m_6_chr2, zaibatsugang)
+	ADD_CHAR_TO_GANG (m_6_chr3, zaibatsugang)
+	WHILE_EXEC ( NOT ( m_6_count1 = 3 ) )
+				IF ( ( m_6_count5 = 0 )
+							AND ( HAS_CHARACTER_DIED(m_6_chr1) ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (367)
+							++m_6_count1
+							ADD_SCORE (p1, 500)
+							REMOVE_ARROW (arrow2)
+							SET m_6_count5 = 1
+				ENDIF
+				IF ( ( m_6_count6 = 0 )
+							AND ( HAS_CHARACTER_DIED(m_6_chr2) ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (367)
+							++m_6_count1
+							ADD_SCORE (p1, 500)
+							REMOVE_ARROW (arrow3)
+							SET m_6_count6 = 1
+				ENDIF
+				IF ( ( m_6_count7 = 0 )
+							AND ( HAS_CHARACTER_DIED(m_6_chr3) ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (367)
+							++m_6_count1
+							ADD_SCORE (p1, 500)
+							REMOVE_ARROW (arrow4)
+							SET m_6_count7 = 1
+				ENDIF
+				IF ( ( m_6_count5 = 0 )
+							AND ( IS_ITEM_ONSCREEN(m_6_chr1) ) )
+
+							POINT_ARROW_AT (arrow2, m_6_chr1)
+							SET m_6_count2 = 1
+							IF ( IS_CHARACTER_IN_ANY_CAR(p1) )
+										SET_CHAR_MAX_DRIVESPEED (m_6_chr1, 0.40)
+							ELSE
+										SET_CHAR_MAX_DRIVESPEED (m_6_chr1, 0.00)
+							ENDIF
+				ENDIF
+				IF ( ( m_6_count6 = 0 )
+							AND ( IS_ITEM_ONSCREEN(m_6_chr2) ) )
+
+							POINT_ARROW_AT (arrow3, m_6_chr2)
+							SET m_6_count3 = 1
+							IF ( IS_CHARACTER_IN_ANY_CAR(p1) )
+										SET_CHAR_MAX_DRIVESPEED (m_6_chr2, 0.40)
+							ELSE
+										SET_CHAR_MAX_DRIVESPEED (m_6_chr2, 0.00)
+							ENDIF
+				ENDIF
+				IF ( ( m_6_count7 = 0 )
+							AND ( IS_ITEM_ONSCREEN(m_6_chr3) ) )
+
+							POINT_ARROW_AT (arrow4, m_6_chr3)
+							SET m_6_count4 = 1
+							IF ( IS_CHARACTER_IN_ANY_CAR(p1) )
+										SET_CHAR_MAX_DRIVESPEED (m_6_chr3, 0.40)
+							ELSE
+										SET_CHAR_MAX_DRIVESPEED (m_6_chr3, 0.00)
+							ENDIF
+				ENDIF
+				IF ( ( NOT ( IS_ITEM_ONSCREEN(m_6_chr1) ) )
+							AND ( m_6_count2 = 1 ) )
+
+							REMOVE_ARROW (arrow2)
+							SET m_6_count2 = 0
+				ENDIF
+				IF ( ( NOT ( IS_ITEM_ONSCREEN(m_6_chr2) ) )
+							AND ( m_6_count3 = 1 ) )
+
+							REMOVE_ARROW (arrow3)
+							SET m_6_count3 = 0
+				ENDIF
+				IF ( ( NOT ( IS_ITEM_ONSCREEN(m_6_chr3) ) )
+							AND ( m_6_count4 = 1 ) )
+
+							REMOVE_ARROW (arrow4)
+							SET m_6_count4 = 0
+				ENDIF
+	ENDWHILE
+	IF ( count6 = 0 )
+				CLEAR_ALL_BRIEFS ()
+				DISPLAY_BRIEF_NOW (368)
+				DISPLAY_MESSAGE (121)
+				ADD_SCORE (p1, 40000)
+				ADD_MULTIPLIER (p1, 1)
+				CLEAR_WANTED_LEVEL (p1)
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (looniegang, p1, 1)
+				SET savecount62 = 1
+				IF ( ( savecount62 = 1 )
+							AND ( savecount64 = 1 ) )
+
+							SET_PHONE_DEAD (obj8)
+							SET savecount147 = 1
+				ENDIF
+	ENDIF
+RETURN
+
+
+m_6_function2:
+	REMOVE_ARROW (arrow1)
+	REMOVE_ARROW (arrow2)
+	REMOVE_ARROW (arrow3)
+	REMOVE_ARROW (arrow4)
+	SET count6 = 0
+	CLEAR_WANTED_LEVEL (p1)
+	IF ( m_6_count5 = 0 )
+				MAKE_CHAR_DO_NOTHING (m_6_chr1)
+	ENDIF
+	IF ( m_6_count6 = 0 )
+				MAKE_CHAR_DO_NOTHING (m_6_chr2)
+	ENDIF
+	IF ( m_6_count7 = 0 )
+				MAKE_CHAR_DO_NOTHING (m_6_chr3)
+	ENDIF
+	MISSION_HAS_FINISHED ()
+	IF ( savecount62 = 1 )
+				++savecount124
+				++savecount128
+	ENDIF
+	IF ( ( savecount12 = 1 )
+				OR ( CHECK_DEATHARREST_EXECUTED() ) )
+
+				++savecount131
+				++savecount125
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (looniegang, p1, -1)
+				CLEAR_WANTED_LEVEL (p1)
+	ENDIF
+	SET count2 = 0
+	SET count4 = 0
+RETURN
+
+MISSIONSTART
+GOSUB m_6_function1:
+GOSUB m_6_function2:
+MISSIONEND

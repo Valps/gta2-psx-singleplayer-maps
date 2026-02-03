@@ -1,0 +1,5 @@
+[MapFiles]
+GMPFile = psx_ste.gmp
+STYFile = psx_ste.sty
+SCRFile =  psx_ste.scr
+Description = PSX Residential Singleplayer

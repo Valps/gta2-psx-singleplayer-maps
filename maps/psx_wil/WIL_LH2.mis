@@ -1,0 +1,518 @@
+// Decompiled from "WIL_LH2.scr" Using Epic GTA2 Script Decompiler by T.M.
+
+CHAR_DATA m_5_chr1
+CHAR_DATA m_5_chr2
+CHAR_DATA m_5_chr3
+CHAR_DATA m_5_chr4
+CHAR_DATA m_5_chr5
+CHAR_DATA m_5_chr6
+COUNTER m_5_count1 = 0
+COUNTER m_5_count2 = 0
+COUNTER m_5_count3 = 0
+COUNTER m_5_count4 = 0
+COUNTER m_5_count5 = 0
+COUNTER m_5_count6 = 0
+COUNTER m_5_count7 = 0
+COUNTER m_5_count8 = 0
+COUNTER m_5_count9 = 0
+COUNTER m_5_count10 = 0
+COUNTER m_5_count11 = 0
+COUNTER m_5_count12 = 0
+COUNTER m_5_count13 = 0
+COUNTER m_5_count14 = 0
+COUNTER m_5_count15 = 0
+COUNTER m_5_count16 = 0
+COUNTER m_5_count17 = 0
+COUNTER m_5_count18 = 0
+COUNTER m_5_count19 = 0
+COUNTER m_5_count20 = 0
+COUNTER m_5_count21 = 0
+COUNTER m_5_count22 = 0
+COUNTER m_5_count23 = 0
+COUNTER m_5_count24 = 0
+COUNTER m_5_count25 = 0
+COUNTER m_5_count26 = 0
+COUNTER m_5_count27 = 0
+
+m_5_function1:
+	SET count2 = 1
+	SET count4 = 1
+	SET savecount16 = 0
+	DISPLAY_MESSAGE (601)
+	m_5_chr1 = CREATE_CHAR (69.50, 195.50, 2.00) 13 0 CRIMINAL END
+	m_5_chr2 = CREATE_CHAR (39.50, 140.50, 2.00) 13 0 CRIMINAL END
+	m_5_chr3 = CREATE_CHAR (11.50, 182.50, 2.00) 13 0 CRIMINAL END
+	SET_CHAR_THREAT_REACTION (m_5_chr1, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_SEARCH (m_5_chr1, LINE_OF_SIGHT_PLAYER_ONLY)
+	ADD_CHAR_TO_GANG (m_5_chr1, yakuzagang)
+	SET_CHAR_THREAT_REACTION (m_5_chr2, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_SEARCH (m_5_chr2, LINE_OF_SIGHT_PLAYER_ONLY)
+	ADD_CHAR_TO_GANG (m_5_chr2, yakuzagang)
+	SET_CHAR_THREAT_REACTION (m_5_chr3, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_SEARCH (m_5_chr3, LINE_OF_SIGHT_PLAYER_ONLY)
+	ADD_CHAR_TO_GANG (m_5_chr3, yakuzagang)
+	DISPLAY_BRIEF (333)
+	WHILE_EXEC ( NOT ( m_5_count5 = 3 ) )
+				IF ( ( m_5_count9 = 0 )
+							AND ( IS_ITEM_ONSCREEN(m_5_chr1) ) )
+
+							SET_CHAR_OBJECTIVE (m_5_chr1, GOTO_AREA_ON_FOOT, 17.50, 200.50, 2.00)
+				ENDIF
+				IF ( ( m_5_count10 = 0 )
+							AND ( IS_ITEM_ONSCREEN(m_5_chr2) ) )
+
+							SET_CHAR_OBJECTIVE (m_5_chr2, GOTO_AREA_ON_FOOT, 16.50, 200.50, 2.00)
+				ENDIF
+				IF ( ( m_5_count11 = 0 )
+							AND ( IS_ITEM_ONSCREEN(m_5_chr3) ) )
+
+							SET_CHAR_OBJECTIVE (m_5_chr3, GOTO_AREA_ON_FOOT, 16.50, 199.50, 2.00)
+				ENDIF
+				IF ( ( m_5_count9 = 0 )
+							AND ( LOCATE_CHARACTER_ON_FOOT(m_5_chr1, 17.50, 200.50, 2.00, 1.00, 1.00) ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (351)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount16 = 1
+							RETURN
+				ENDIF
+				IF ( ( m_5_count10 = 0 )
+							AND ( LOCATE_CHARACTER_ON_FOOT(m_5_chr2, 16.50, 200.50, 2.00, 1.00, 1.00) ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (352)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount16 = 1
+							RETURN
+				ENDIF
+				IF ( ( m_5_count11 = 0 )
+							AND ( LOCATE_CHARACTER_ON_FOOT(m_5_chr3, 16.50, 199.50, 2.00, 1.00, 1.00) ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (353)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount16 = 1
+							RETURN
+				ENDIF
+				IF ( ( ( m_5_count22 = 0 )
+							AND ( IS_CHARACTER_IN_MODEL(p1, VTYPE) ) )
+							AND ( m_5_count1 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (335)
+							POINT_ARROW_AT (arrow1, 68.50, 198.50, 2.00)
+							SET m_5_count1 = 1
+							SET m_5_count21 = 0
+							SET m_5_count22 = 1
+				ENDIF
+				IF ( ( ( m_5_count21 = 0 )
+							AND ( NOT ( IS_CHARACTER_IN_MODEL(p1, VTYPE) ) ) )
+							AND ( m_5_count1 = 1 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (336)
+							REMOVE_ARROW (arrow1)
+							SET m_5_count1 = 0
+							SET m_5_count21 = 1
+							SET m_5_count22 = 0
+				ENDIF
+				IF ( ( ( IS_CHAR_IN_GANGZONE(p1, yakuzagang) )
+							AND ( m_5_count15 = 0 ) )
+							AND ( m_5_count1 = 1 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (338)
+							REMOVE_ARROW (arrow1)
+							SET m_5_count8 = 1
+							SET m_5_count15 = 1
+							SET m_5_count24 = 0
+				ENDIF
+				IF ( ( NOT ( IS_CHAR_IN_GANGZONE(p1, yakuzagang) ) )
+							AND ( m_5_count15 = 1 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (339)
+							POINT_ARROW_AT (arrow1, 68.50, 198.50, 2.00)
+							SET m_5_count8 = 0
+							SET m_5_count15 = 0
+							SET m_5_count1 = 1
+				ENDIF
+				IF ( ( ( m_5_count24 = 0 )
+							AND ( IS_CHAR_IN_GANGZONE(p1, yakuzagang) ) )
+							AND ( m_5_count1 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (336)
+							REMOVE_ARROW (arrow1)
+							SET m_5_count1 = 0
+							SET m_5_count24 = 1
+							SET m_5_count15 = 0
+				ENDIF
+				IF ( NOT ( IS_CHAR_IN_GANGZONE(p1, yakuzagang) ) )
+							REMOVE_ARROW (arrow2)
+							SET m_5_count18 = 0
+							REMOVE_ARROW (arrow3)
+							SET m_5_count19 = 0
+							REMOVE_ARROW (arrow4)
+							SET m_5_count20 = 0
+							SET m_5_count8 = 0
+							SET m_5_count15 = 0
+				ENDIF
+				IF ( ( IS_CHAR_IN_GANGZONE(p1, yakuzagang) )
+							AND ( m_5_count1 = 0 ) )
+
+							REMOVE_ARROW (arrow2)
+							SET m_5_count18 = 0
+							REMOVE_ARROW (arrow3)
+							SET m_5_count19 = 0
+							REMOVE_ARROW (arrow4)
+							SET m_5_count20 = 0
+				ENDIF
+				IF ( ( ( ( m_5_count9 = 0 )
+							AND ( NOT ( HAS_CHARACTER_DIED(m_5_chr1) ) ) )
+							AND ( m_5_count8 = 1 ) )
+							AND ( m_5_count1 = 1 ) )
+
+							POINT_ARROW_AT (arrow2, m_5_chr1)
+							SET m_5_count18 = 1
+				ENDIF
+				IF ( ( ( ( m_5_count10 = 0 )
+							AND ( NOT ( HAS_CHARACTER_DIED(m_5_chr2) ) ) )
+							AND ( m_5_count8 = 1 ) )
+							AND ( m_5_count1 = 1 ) )
+
+							POINT_ARROW_AT (arrow3, m_5_chr2)
+							SET m_5_count19 = 1
+				ENDIF
+				IF ( ( ( ( m_5_count11 = 0 )
+							AND ( NOT ( HAS_CHARACTER_DIED(m_5_chr3) ) ) )
+							AND ( m_5_count8 = 1 ) )
+							AND ( m_5_count1 = 1 ) )
+
+							POINT_ARROW_AT (arrow4, m_5_chr3)
+							SET m_5_count20 = 1
+				ENDIF
+				IF ( ( HAS_CHARACTER_DIED(m_5_chr1) )
+							AND ( m_5_count9 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (340)
+							REMOVE_ARROW (arrow2)
+							SET m_5_count18 = 0
+							++m_5_count5
+							SET m_5_count9 = 1
+				ENDIF
+				IF ( ( HAS_CHARACTER_DIED(m_5_chr2) )
+							AND ( m_5_count10 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (341)
+							REMOVE_ARROW (arrow3)
+							SET m_5_count19 = 0
+							++m_5_count5
+							SET m_5_count10 = 1
+				ENDIF
+				IF ( ( HAS_CHARACTER_DIED(m_5_chr3) )
+							AND ( m_5_count11 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (342)
+							REMOVE_ARROW (arrow4)
+							SET m_5_count20 = 0
+							++m_5_count5
+							SET m_5_count11 = 1
+				ENDIF
+				IF ( ( m_5_count9 = 1 )
+							AND ( m_5_count1 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (11)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount16 = 1
+							RETURN
+				ENDIF
+				IF ( ( m_5_count10 = 1 )
+							AND ( m_5_count1 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (11)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount16 = 1
+							RETURN
+				ENDIF
+				IF ( ( m_5_count11 = 1 )
+							AND ( m_5_count1 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (11)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount16 = 1
+							RETURN
+				ENDIF
+	ENDWHILE
+	m_5_chr4 = CREATE_CHAR (250.50, 100.50, 4.00) 8 0 CRIMINAL END
+	m_5_chr5 = CREATE_CHAR (183.50, 34.50, 2.00) 8 0 CRIMINAL END
+	m_5_chr6 = CREATE_CHAR (214.50, 94.50, 3.00) 8 0 CRIMINAL END
+	SET_CHAR_THREAT_REACTION (m_5_chr4, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_SEARCH (m_5_chr4, LINE_OF_SIGHT_PLAYER_ONLY)
+	ADD_CHAR_TO_GANG (m_5_chr4, zaibatsugang)
+	SET_CHAR_THREAT_REACTION (m_5_chr5, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_SEARCH (m_5_chr5, LINE_OF_SIGHT_PLAYER_ONLY)
+	ADD_CHAR_TO_GANG (m_5_chr5, zaibatsugang)
+	SET_CHAR_THREAT_REACTION (m_5_chr6, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_SEARCH (m_5_chr6, LINE_OF_SIGHT_PLAYER_ONLY)
+	ADD_CHAR_TO_GANG (m_5_chr6, zaibatsugang)
+	DISPLAY_BRIEF (343)
+	WHILE_EXEC ( NOT ( m_5_count6 = 3 ) )
+				IF ( ( m_5_count12 = 0 )
+							AND ( IS_ITEM_ONSCREEN(m_5_chr4) ) )
+
+							SET_CHAR_OBJECTIVE (m_5_chr4, GOTO_AREA_ON_FOOT, 236.50, 73.50, 4.00)
+				ENDIF
+				IF ( ( m_5_count13 = 0 )
+							AND ( IS_ITEM_ONSCREEN(m_5_chr5) ) )
+
+							SET_CHAR_OBJECTIVE (m_5_chr5, GOTO_AREA_ON_FOOT, 236.50, 74.50, 4.00)
+				ENDIF
+				IF ( ( m_5_count14 = 0 )
+							AND ( IS_ITEM_ONSCREEN(m_5_chr6) ) )
+
+							SET_CHAR_OBJECTIVE (m_5_chr6, GOTO_AREA_ON_FOOT, 237.50, 73.50, 4.00)
+				ENDIF
+				IF ( ( m_5_count12 = 0 )
+							AND ( LOCATE_CHARACTER_ON_FOOT(m_5_chr4, 236.50, 73.50, 4.00, 1.00, 1.00) ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (354)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount16 = 1
+							RETURN
+				ENDIF
+				IF ( ( m_5_count13 = 0 )
+							AND ( LOCATE_CHARACTER_ON_FOOT(m_5_chr5, 236.50, 74.50, 4.00, 1.00, 1.00) ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (355)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount16 = 1
+							RETURN
+				ENDIF
+				IF ( ( m_5_count14 = 0 )
+							AND ( LOCATE_CHARACTER_ON_FOOT(m_5_chr6, 237.50, 73.50, 4.00, 1.00, 1.00) ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (356)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount16 = 1
+							RETURN
+				ENDIF
+				IF ( ( ( m_5_count25 = 0 )
+							AND ( IS_CHARACTER_IN_MODEL(p1, MIURA) ) )
+							AND ( m_5_count2 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (345)
+							POINT_ARROW_AT (arrow1, 223.50, 82.50, 3.00)
+							SET m_5_count2 = 1
+							SET m_5_count26 = 0
+							SET m_5_count25 = 1
+				ENDIF
+				IF ( ( ( m_5_count21 = 0 )
+							AND ( NOT ( IS_CHARACTER_IN_MODEL(p1, MIURA) ) ) )
+							AND ( m_5_count2 = 1 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (344)
+							REMOVE_ARROW (arrow1)
+							SET m_5_count2 = 0
+							SET m_5_count26 = 1
+							SET m_5_count25 = 0
+				ENDIF
+				IF ( ( ( IS_CHAR_IN_GANGZONE(p1, zaibatsugang) )
+							AND ( m_5_count16 = 0 ) )
+							AND ( m_5_count2 = 1 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (346)
+							REMOVE_ARROW (arrow1)
+							SET m_5_count7 = 1
+							SET m_5_count16 = 1
+							SET m_5_count27 = 0
+				ENDIF
+				IF ( ( NOT ( IS_CHAR_IN_GANGZONE(p1, zaibatsugang) ) )
+							AND ( m_5_count16 = 1 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (347)
+							POINT_ARROW_AT (arrow1, 223.50, 82.50, 3.00)
+							SET m_5_count7 = 0
+							SET m_5_count16 = 0
+							SET m_5_count2 = 1
+				ENDIF
+				IF ( ( ( m_5_count27 = 0 )
+							AND ( IS_CHAR_IN_GANGZONE(p1, zaibatsugang) ) )
+							AND ( m_5_count2 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (344)
+							REMOVE_ARROW (arrow1)
+							SET m_5_count2 = 0
+							SET m_5_count27 = 1
+							SET m_5_count16 = 0
+				ENDIF
+				IF ( NOT ( IS_CHAR_IN_GANGZONE(p1, zaibatsugang) ) )
+							REMOVE_ARROW (arrow2)
+							SET m_5_count18 = 0
+							REMOVE_ARROW (arrow3)
+							SET m_5_count19 = 0
+							REMOVE_ARROW (arrow4)
+							SET m_5_count20 = 0
+							SET m_5_count7 = 0
+				ENDIF
+				IF ( ( IS_CHAR_IN_GANGZONE(p1, zaibatsugang) )
+							AND ( m_5_count2 = 0 ) )
+
+							REMOVE_ARROW (arrow2)
+							SET m_5_count18 = 0
+							REMOVE_ARROW (arrow3)
+							SET m_5_count19 = 0
+							REMOVE_ARROW (arrow4)
+							SET m_5_count20 = 0
+				ENDIF
+				IF ( ( ( ( m_5_count12 = 0 )
+							AND ( NOT ( HAS_CHARACTER_DIED(m_5_chr4) ) ) )
+							AND ( m_5_count7 = 1 ) )
+							AND ( m_5_count2 = 1 ) )
+
+							POINT_ARROW_AT (arrow2, m_5_chr4)
+							SET m_5_count18 = 1
+				ENDIF
+				IF ( ( ( ( m_5_count13 = 0 )
+							AND ( NOT ( HAS_CHARACTER_DIED(m_5_chr5) ) ) )
+							AND ( m_5_count7 = 1 ) )
+							AND ( m_5_count2 = 1 ) )
+
+							POINT_ARROW_AT (arrow3, m_5_chr5)
+							SET m_5_count19 = 1
+				ENDIF
+				IF ( ( ( ( m_5_count14 = 0 )
+							AND ( NOT ( HAS_CHARACTER_DIED(m_5_chr6) ) ) )
+							AND ( m_5_count7 = 1 ) )
+							AND ( m_5_count2 = 1 ) )
+
+							POINT_ARROW_AT (arrow4, m_5_chr6)
+							SET m_5_count20 = 1
+				ENDIF
+				IF ( ( HAS_CHARACTER_DIED(m_5_chr4) )
+							AND ( m_5_count12 = 0 ) )
+
+							DISPLAY_BRIEF (348)
+							REMOVE_ARROW (arrow2)
+							SET m_5_count18 = 0
+							++m_5_count6
+							SET m_5_count12 = 1
+				ENDIF
+				IF ( ( HAS_CHARACTER_DIED(m_5_chr5) )
+							AND ( m_5_count13 = 0 ) )
+
+							DISPLAY_BRIEF (349)
+							REMOVE_ARROW (arrow3)
+							SET m_5_count19 = 0
+							++m_5_count6
+							SET m_5_count13 = 1
+				ENDIF
+				IF ( ( HAS_CHARACTER_DIED(m_5_chr6) )
+							AND ( m_5_count14 = 0 ) )
+
+							DISPLAY_BRIEF (350)
+							REMOVE_ARROW (arrow4)
+							SET m_5_count20 = 0
+							++m_5_count6
+							SET m_5_count14 = 1
+				ENDIF
+				IF ( ( m_5_count12 = 1 )
+							AND ( m_5_count2 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (12)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount16 = 1
+							RETURN
+				ENDIF
+				IF ( ( m_5_count13 = 1 )
+							AND ( m_5_count2 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (12)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount16 = 1
+							RETURN
+				ENDIF
+				IF ( ( m_5_count14 = 1 )
+							AND ( m_5_count2 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (12)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount16 = 1
+							RETURN
+				ENDIF
+	ENDWHILE
+	IF ( count6 = 0 )
+				CLEAR_ALL_BRIEFS ()
+				DISPLAY_BRIEF_NOW (334)
+				DISPLAY_MESSAGE (121)
+				ADD_SCORE (p1, 60000)
+				ADD_MULTIPLIER (p1, 1)
+				CLEAR_WANTED_LEVEL (p1)
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (looniegang, p1, 1)
+				SET savecount66 = 1
+				IF ( savecount66 = 1 )
+							SET_PHONE_DEAD (obj10)
+							SET savecount149 = 1
+				ENDIF
+	ENDIF
+RETURN
+
+
+m_5_function2:
+	SET count6 = 0
+	REMOVE_ARROW (arrow1)
+	REMOVE_ARROW (arrow2)
+	REMOVE_ARROW (arrow3)
+	REMOVE_ARROW (arrow4)
+	CLEAR_WANTED_LEVEL (p1)
+	MISSION_HAS_FINISHED ()
+	IF ( savecount66 = 1 )
+				++savecount124
+				++savecount128
+	ENDIF
+	IF ( ( savecount16 = 1 )
+				OR ( CHECK_DEATHARREST_EXECUTED() ) )
+
+				++savecount131
+				++savecount125
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (looniegang, p1, -1)
+				CLEAR_WANTED_LEVEL (p1)
+	ENDIF
+	SET count2 = 0
+	SET count4 = 0
+RETURN
+
+MISSIONSTART
+GOSUB m_5_function1:
+GOSUB m_5_function2:
+MISSIONEND

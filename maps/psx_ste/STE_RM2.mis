@@ -1,0 +1,403 @@
+// Decompiled from "STE_RM2.scr" Using Epic GTA2 Script Decompiler by T.M.
+
+CAR_DATA m_7_auto1
+CAR_DATA m_7_auto2
+CAR_DATA m_7_auto3
+CAR_DATA m_7_auto4
+CHAR_DATA m_7_chr1
+COUNTER m_7_count1 = 0
+COUNTER m_7_count2 = 0
+COUNTER m_7_count3 = 0
+COUNTER m_7_count4 = 0
+COUNTER m_7_count5 = 0
+COUNTER m_7_count6 = 0
+COUNTER m_7_count7 = 0
+COUNTER m_7_count8 = 0
+COUNTER m_7_count9 = 0
+COUNTER m_7_count10 = 0
+COUNTER m_7_count11 = 0
+COUNTER m_7_count12 = 0
+COUNTER m_7_count13 = 0
+COUNTER m_7_count14 = 0
+COUNTER m_7_count15 = 0
+COUNTER m_7_count16 = 0
+COUNTER m_7_count17 = 0
+COUNTER m_7_count18 = 0
+COUNTER m_7_count19 = 0
+COUNTER m_7_count20 = 0
+COUNTER m_7_count21 = 0
+COUNTER m_7_count22 = 0
+COUNTER m_7_count23 = 0
+COUNTER m_7_count24 = 0
+
+m_7_function1:
+	SET savecount13 = 0
+	DISPLAY_MESSAGE (316)
+	SET savecount82 = 1
+	SET savecount84 = 1
+	DISPLAY_BRIEF (60)
+	m_7_auto1 = CREATE_CAR (165.50, 95.50, 2.00) 9 270 MERC END
+	m_7_auto2 = CREATE_CAR (11.50, 30.50, 2.00) 0 90 TRUKTRNS END
+	POINT_ARROW_AT (arrow1, m_7_auto1)
+	MAKE_CAR_A_DUMMY (m_7_auto1)
+	WHILE_EXEC ( m_7_count5 = 0 )
+				WHILE_EXEC ( m_7_count6 = 0 )
+							IF ( ( IS_CAR_WRECKED(m_7_auto1) )
+										AND ( savecount13 = 0 ) )
+
+										CLEAR_ALL_BRIEFS ()
+										DISPLAY_BRIEF_NOW (62)
+										SET savecount13 = 1
+										DISPLAY_MESSAGE (414)
+										RETURN
+							ENDIF
+							IF ( ( IS_CAR_WRECKED(m_7_auto2) )
+										AND ( savecount13 = 0 ) )
+
+										CLEAR_ALL_BRIEFS ()
+										DISPLAY_BRIEF_NOW (69)
+										SET savecount13 = 1
+										DISPLAY_MESSAGE (414)
+										RETURN
+							ENDIF
+							IF ( ( ( IS_CHARACTER_IN_CAR(p1, m_7_auto1) )
+										AND ( m_7_count20 = 0 ) )
+										AND ( m_7_count4 = 1 ) )
+
+										SET m_7_count20 = 1
+										DISPLAY_BRIEF_NOW (63)
+										POINT_ARROW_AT (arrow1, 55.50, 48.50, 3.00)
+							ELSE
+										IF ( ( ( IS_CHARACTER_IN_CAR(p1, m_7_auto1) )
+													AND ( m_7_count18 = 0 ) )
+													AND ( m_7_count4 = 0 ) )
+
+													SET m_7_count18 = 1
+													DISPLAY_BRIEF_NOW (64)
+													POINT_ARROW_AT (arrow1, 94.50, 29.50, 2.00)
+										ENDIF
+							ENDIF
+							IF ( ( ( NOT ( IS_CHARACTER_IN_CAR(p1, m_7_auto1) ) )
+										AND ( m_7_count20 = 1 ) )
+										AND ( m_7_count4 = 1 ) )
+
+										SET m_7_count20 = 0
+										DISPLAY_BRIEF_NOW (65)
+										POINT_ARROW_AT (arrow1, m_7_auto1)
+							ELSE
+										IF ( ( ( NOT ( IS_CHARACTER_IN_CAR(p1, m_7_auto1) ) )
+													AND ( m_7_count18 = 1 ) )
+													AND ( m_7_count4 = 0 ) )
+
+													SET m_7_count18 = 0
+													DISPLAY_BRIEF_NOW (66)
+													POINT_ARROW_AT (arrow1, m_7_auto1)
+										ENDIF
+							ENDIF
+							IF ( ( HAS_CAR_GOT_WEAPON(m_7_auto1, CAR_BOMB) )
+										AND ( m_7_count4 = 0 ) )
+
+										SET m_7_count4 = 1
+							ENDIF
+							IF ( m_7_count4 = 1 )
+										IF ( IS_CAR_IN_BLOCK(m_7_auto1, 55.50, 48.50, 2.00, 7.00, 7.00) )
+													REMOVE_ARROW (arrow1)
+													DISPLAY_BRIEF (73)
+													SET m_7_count6 = 1
+										ENDIF
+							ENDIF
+							ENDEXEC
+				ENDWHILE
+				SET_RECYCLE_MODEL_WANTED (TRUKCAB1)
+				WHILE_EXEC ( m_7_count6 = 1 )
+							IF ( m_7_count23 = 1 )
+										IF ( NOT ( IS_CAR_IN_BLOCK(m_7_auto1, 55.50, 48.50, 2.00, 7.00, 7.00) ) )
+													DISPLAY_BRIEF_NOW (67)
+													POINT_ARROW_AT (arrow1, 55.50, 48.50, 3.00)
+													SET m_7_count6 = 0
+										ENDIF
+										IF ( ( IS_CAR_WRECKED(m_7_auto1) )
+													AND ( savecount13 = 0 ) )
+
+													CLEAR_ALL_BRIEFS ()
+													DISPLAY_BRIEF_NOW (62)
+													SET savecount13 = 1
+													DISPLAY_MESSAGE (414)
+													RETURN
+										ENDIF
+										IF ( ( IS_CAR_WRECKED(m_7_auto2) )
+													AND ( savecount13 = 0 ) )
+
+													CLEAR_ALL_BRIEFS ()
+													DISPLAY_BRIEF_NOW (69)
+													SET savecount13 = 1
+													DISPLAY_MESSAGE (414)
+													RETURN
+										ENDIF
+										IF ( NOT ( IS_TRAILER_ATTACHED(m_7_auto3, m_7_auto2) ) )
+													DISPLAY_BRIEF_NOW (70)
+													POINT_ARROW_AT (arrow1, m_7_auto2)
+													SET m_7_count23 = 0
+										ENDIF
+										IF ( ( IS_CHARACTER_IN_CAR(p1, m_7_auto3) )
+													AND ( m_7_count12 = 0 ) )
+
+													SET m_7_count12 = 1
+													DISPLAY_BRIEF_NOW (71)
+													POINT_ARROW_AT (arrow1, 55.50, 48.50, 2.00)
+										ENDIF
+										IF ( ( NOT ( IS_CHARACTER_IN_CAR(p1, m_7_auto3) ) )
+													AND ( m_7_count12 = 1 ) )
+
+													SET m_7_count12 = 0
+													DISPLAY_BRIEF_NOW (74)
+													POINT_ARROW_AT (arrow1, m_7_auto3)
+										ENDIF
+										IF ( ( IS_CAR_IN_BLOCK(m_7_auto3, 55.50, 48.50, 2.00, 7.00, 7.00) )
+													AND ( m_7_count13 = 0 ) )
+
+													SET m_7_count13 = 1
+													REMOVE_ARROW (arrow1)
+													DISPLAY_BRIEF_NOW (75)
+										ENDIF
+										IF ( ( NOT ( IS_CAR_IN_BLOCK(m_7_auto3, 55.50, 48.50, 2.00, 7.00, 7.00) ) )
+													AND ( m_7_count13 = 1 ) )
+
+													SET m_7_count13 = 0
+													POINT_ARROW_AT (arrow1, 55.50, 48.50, 2.00)
+													DISPLAY_BRIEF_NOW (76)
+										ENDIF
+										IF ( IS_CAR_ON_TRAILER(m_7_auto1, m_7_auto2) )
+													SET m_7_count5 = 1
+													SET m_7_count6 = 2
+													DISABLE_CRANE (crane4)
+										ENDIF
+							ELSE
+										IF ( m_7_count23 = 0 )
+													IF ( NOT ( IS_CAR_IN_BLOCK(m_7_auto1, 55.50, 48.50, 2.00, 7.00, 7.00) ) )
+																DISPLAY_BRIEF_NOW (80)
+																POINT_ARROW_AT (arrow1, 55.50, 48.50, 3.00)
+																SET m_7_count6 = 0
+													ENDIF
+													IF ( ( IS_CAR_WRECKED(m_7_auto1) )
+																AND ( savecount13 = 0 ) )
+
+																CLEAR_ALL_BRIEFS ()
+																DISPLAY_BRIEF_NOW (81)
+																SET savecount13 = 1
+																DISPLAY_MESSAGE (414)
+																RETURN
+													ENDIF
+													IF ( ( IS_CAR_WRECKED(m_7_auto2) )
+																AND ( savecount13 = 0 ) )
+
+																CLEAR_ALL_BRIEFS ()
+																DISPLAY_BRIEF_NOW (69)
+																SET savecount13 = 1
+																DISPLAY_MESSAGE (414)
+																RETURN
+													ENDIF
+													IF ( m_7_count11 = 1 )
+																IF ( IS_TRAILER_ATTACHED(m_7_auto3, m_7_auto2) )
+																			DISPLAY_BRIEF_NOW (77)
+																			SET m_7_count23 = 1
+																			POINT_ARROW_AT (arrow1, 55.50, 48.50, 2.00)
+																ENDIF
+													ENDIF
+													IF ( ( IS_CHARACTER_IN_MODEL(p1, TRUKCAB1) )
+																OR ( IS_CHARACTER_IN_MODEL(p1, TRUKCAB2) ) )
+
+																IF ( m_7_count11 = 0 )
+																			SET m_7_count11 = 1
+																			STORE_CAR_CHARACTER_IS_IN (p1, m_7_auto3)
+																			DISPLAY_BRIEF_NOW (78)
+																			POINT_ARROW_AT (arrow1, m_7_auto2)
+																ENDIF
+													ENDIF
+													IF ( m_7_count11 = 1 )
+																IF ( NOT ( IS_CHARACTER_IN_CAR(p1, m_7_auto3) ) )
+																			SET m_7_count11 = 0
+																			DISPLAY_BRIEF_NOW (82)
+																			REMOVE_ARROW (arrow1)
+																ENDIF
+													ENDIF
+										ENDIF
+							ENDIF
+							ENDEXEC
+				ENDWHILE
+	ENDWHILE
+	DISPLAY_BRIEF_NOW (77)
+	POINT_ARROW_AT (arrow1, 234.50, 151.50, 3.00)
+	SET m_7_count12 = 1
+	SET m_7_count15 = 1
+	SET_RECYCLE_MODEL_WANTED (NONE)
+	WHILE_EXEC ( m_7_count16 = 0 )
+				IF ( m_7_count22 = 0 )
+							IF ( ( IS_CAR_WRECKED(m_7_auto2) )
+										AND ( savecount13 = 0 ) )
+
+										CLEAR_ALL_BRIEFS ()
+										DISPLAY_BRIEF_NOW (79)
+										SET savecount13 = 1
+										DISPLAY_MESSAGE (414)
+										RETURN
+							ENDIF
+							IF ( ( IS_CAR_WRECKED(m_7_auto3) )
+										AND ( m_7_count11 = 2 ) )
+
+										CLEAR_ALL_BRIEFS ()
+										DISPLAY_BRIEF_NOW (79)
+										SET m_7_count11 = 1
+							ENDIF
+							IF ( NOT ( IS_TRAILER_ATTACHED(m_7_auto3, m_7_auto2) ) )
+										DISPLAY_BRIEF_NOW (70)
+										POINT_ARROW_AT (arrow1, m_7_auto2)
+										SET m_7_count22 = 1
+							ENDIF
+							IF ( ( ( IS_CHARACTER_IN_CAR(p1, m_7_auto3) )
+										AND ( m_7_count15 = 0 ) )
+										AND ( m_7_count19 = 0 ) )
+
+										SET m_7_count15 = 1
+										DISPLAY_BRIEF_NOW (77)
+										POINT_ARROW_AT (arrow1, 234.50, 151.50, 3.00)
+							ENDIF
+							IF ( ( NOT ( IS_CHARACTER_IN_CAR(p1, m_7_auto3) ) )
+										AND ( m_7_count15 = 1 ) )
+
+										SET m_7_count15 = 0
+										DISPLAY_BRIEF_NOW (83)
+										POINT_ARROW_AT (arrow1, m_7_auto3)
+							ENDIF
+							IF ( ( IS_CAR_IN_BLOCK(m_7_auto3, 234.50, 151.50, 3.00, 7.00, 7.00) )
+										AND ( m_7_count19 = 0 ) )
+
+										SET m_7_count19 = 1
+										REMOVE_ARROW (arrow1)
+										DISPLAY_BRIEF_NOW (84)
+							ENDIF
+							IF ( ( NOT ( IS_CAR_IN_BLOCK(m_7_auto3, 234.50, 151.50, 3.00, 7.00, 7.00) ) )
+										AND ( m_7_count19 = 1 ) )
+
+										SET m_7_count19 = 0
+										POINT_ARROW_AT (arrow1, 234.50, 151.50, 3.00)
+										DISPLAY_BRIEF_NOW (85)
+							ENDIF
+							IF ( NOT ( IS_CAR_ON_TRAILER(m_7_auto1, m_7_auto2) ) )
+										SET m_7_count16 = 1
+							ENDIF
+				ELSE
+							IF ( m_7_count22 = 1 )
+										IF ( ( IS_CAR_WRECKED(m_7_auto2) )
+													AND ( savecount13 = 0 ) )
+
+													CLEAR_ALL_BRIEFS ()
+													DISPLAY_BRIEF_NOW (79)
+													SET savecount13 = 1
+													DISPLAY_MESSAGE (414)
+													RETURN
+										ENDIF
+										IF ( IS_TRAILER_ATTACHED(m_7_auto3, m_7_auto2) )
+													DISPLAY_BRIEF_NOW (77)
+													SET m_7_count22 = 0
+													POINT_ARROW_AT (arrow1, 234.50, 151.50, 3.00)
+										ENDIF
+										IF ( ( IS_CHARACTER_IN_MODEL(p1, TRUKCAB1) )
+													OR ( IS_CHARACTER_IN_MODEL(p1, TRUKCAB2) ) )
+
+													IF ( m_7_count12 = 0 )
+																SET m_7_count12 = 1
+																STORE_CAR_CHARACTER_IS_IN (p1, m_7_auto3)
+																DISPLAY_BRIEF_NOW (86)
+																POINT_ARROW_AT (arrow1, m_7_auto2)
+													ENDIF
+										ENDIF
+										IF ( ( NOT ( IS_CHARACTER_IN_CAR(p1, m_7_auto3) ) )
+													AND ( m_7_count12 = 1 ) )
+
+													SET m_7_count12 = 0
+													DISPLAY_BRIEF_NOW (87)
+													POINT_ARROW_AT (arrow1, m_7_auto2)
+										ENDIF
+							ENDIF
+				ENDIF
+	ENDWHILE
+	m_7_chr1 = CREATE_CHAR (229.50, 157.50, 3.00) 0 180 DUMMY END
+	SET_CHAR_THREAT_REACTION (m_7_chr1, NO_REACTION)
+	DISPLAY_BRIEF_NOW (88)
+	ORDER_CHAR_TO_DRIVE_CAR (m_7_chr1, m_7_auto1)
+	WHILE_EXEC ( m_7_count8 = 0 )
+				IF ( ( HAS_CHARACTER_DIED(m_7_chr1) )
+							AND ( savecount13 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (89)
+							SET savecount13 = 1
+							DISPLAY_MESSAGE (414)
+							RETURN
+				ENDIF
+				IF ( ( IS_CAR_WRECKED(m_7_auto1) )
+							AND ( savecount13 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (81)
+							SET savecount13 = 1
+							DISPLAY_MESSAGE (414)
+							RETURN
+				ENDIF
+				IF ( ( IS_ITEM_ONSCREEN(m_7_chr1) )
+							AND ( m_7_count1 = 0 ) )
+
+							DISPLAY_BRIEF_NOW (72)
+							SET m_7_count1 = 1
+				ENDIF
+				IF ( IS_CHARACTER_IN_CAR(m_7_chr1, m_7_auto1) )
+							SET m_7_count8 = 1
+				ENDIF
+	ENDWHILE
+	DISABLE_CRANE (crane1)
+	DISABLE_CRANE (crane2)
+	DISABLE_CRANE (crane4)
+	DISABLE_CRANE (crane5)
+	EXPLODE (m_7_auto1)
+	ADD_SCORE (p1, 50000)
+	SET savecount55 = 1
+	DISPLAY_MESSAGE (415)
+	CLEAR_WANTED_LEVEL (p1)
+	ADD_MULTIPLIER (p1, 1)
+	CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (redngang, p1, 1)
+	IF ( savecount64 = 1 )
+				SET_PHONE_DEAD (obj34)
+				DISABLE_THREAD_TRIGGER (trigger14)
+	ENDIF
+	WHILE_EXEC ( IS_ITEM_ONSCREEN(m_7_auto1) )
+				DO_NOWT
+	ENDWHILE
+RETURN
+
+
+m_7_function2:
+	REMOVE_ARROW (arrow1)
+	ENABLE_CRANE (crane1)
+	ENABLE_CRANE (crane2)
+	ENABLE_CRANE (crane4)
+	ENABLE_CRANE (crane5)
+	IF ( savecount55 = 1 )
+				++savecount88
+				++savecount92
+	ENDIF
+	IF ( CHECK_DEATHARREST_EXECUTED() )
+				++savecount91
+				++savecount93
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (redngang, p1, -1)
+				CLEAR_WANTED_LEVEL (p1)
+	ENDIF
+	MISSION_HAS_FINISHED ()
+	SET savecount82 = 0
+	SET savecount84 = 0
+RETURN
+
+MISSIONSTART
+GOSUB m_7_function1:
+GOSUB m_7_function2:
+MISSIONEND

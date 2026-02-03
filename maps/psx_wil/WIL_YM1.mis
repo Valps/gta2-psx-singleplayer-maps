@@ -1,0 +1,605 @@
+// Decompiled from "WIL_YM1.scr" Using Epic GTA2 Script Decompiler by T.M.
+
+CAR_DATA m_14_auto1
+CAR_DATA m_14_auto2
+CAR_DATA m_14_auto3
+CAR_DATA m_14_auto4
+CHAR_DATA m_14_chr1
+CHAR_DATA m_14_chr2
+COUNTER m_14_count1 = 0
+COUNTER m_14_count2 = 0
+COUNTER m_14_count3 = 0
+COUNTER m_14_count4 = 0
+COUNTER m_14_count5 = 1
+COUNTER m_14_count6 = 0
+
+m_14_function1:
+	SET count2 = 1
+	SET count3 = 1
+	SET savecount4 = 0
+	SET_DEATHARREST_STATE (p1, OFF)
+	DISPLAY_MESSAGE (604)
+	DISPLAY_BRIEF (232)
+	POINT_ARROW_AT (arrow1, 41.50, 91.50, 2.00)
+	m_14_auto1 = CREATE_GANG_CAR (40.50, 93.50, 2.00) 2 180 ISETTA END
+	m_14_auto2 = CREATE_CAR (42.50, 93.50, 2.00) 2 180 VAN END
+	CHANGE_CAR_LOCK (m_14_auto1, LOCKOUT_PLAYER)
+	CHANGE_CAR_LOCK (m_14_auto2, LOCKOUT_PLAYER)
+	m_14_chr1 = CREATE_CHAR (43.50, 93.50, 2.00) 11 0 CRIMINAL END
+	m_14_chr2 = CREATE_CHAR_INSIDE_CAR (m_14_auto1) 11 CRIMINAL END
+	GIVE_WEAPON (m_14_chr1, MOLOTOV)
+	SET_CHAR_THREAT_REACTION (m_14_chr1, NO_REACTION)
+	SET_CHAR_THREAT_SEARCH (m_14_chr1, NO_THREATS)
+	ADD_GROUP_TO_CHARACTER (m_14_chr1, 3)
+	ADD_CHAR_TO_GANG (m_14_chr1, looniegang)
+	ADD_CHAR_TO_GANG (m_14_chr2, looniegang)
+	SET_CHAR_THREAT_SEARCH (m_14_chr2, NO_THREATS)
+	SET_CHAR_THREAT_REACTION (m_14_chr2, NO_REACTION)
+	SET_CHAR_OBJECTIVE (m_14_chr2, WAIT_IN_CAR)
+	SET_CHAR_OBJECTIVE (m_14_chr1, ENTER_CAR_AS_PASSENGER, m_14_auto2)
+	SET_CAR_NO_COLLIDE (m_14_auto1)
+	SET_CAR_NO_COLLIDE (m_14_auto2)
+	WHILE_EXEC ( NOT ( IS_CHAR_OBJECTIVE_PASSED(m_14_chr1) ) )
+				DO_NOWT
+	ENDWHILE
+	WHILE_EXEC ( NOT ( LOCATE_CHARACTER_BY_CAR(p1, 41.50, 91.50, 2.00, 3.00, 1.00) ) )
+				IF ( HAS_CHAR_BEEN_ARRESTED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (694)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+				IF ( HAS_CHARACTER_DIED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (691)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+				IF ( IS_CAR_WRECKED(m_14_auto1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (260)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+				IF ( IS_CAR_WRECKED(m_14_auto2) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (260)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+	ENDWHILE
+	REMOVE_ARROW (arrow1)
+	CLEAR_ALL_BRIEFS ()
+	DISPLAY_BRIEF (234)
+	WHILE_EXEC ( ( NOT ( IS_CHAR_PRESSING_HORN(p1) ) )
+				OR ( m_14_count2 = 0 ) )
+
+				IF ( ( LOCATE_CHARACTER_BY_CAR(p1, 41.50, 91.50, 2.00, 3.00, 1.00) )
+							AND ( IS_CHARACTER_IN_ANY_CAR(p1) ) )
+
+							SET m_14_count2 = 1
+				ELSE
+							SET m_14_count2 = 0
+				ENDIF
+				IF ( ( ( m_14_count2 = 0 )
+							AND ( IS_CHARACTER_IN_ANY_CAR(p1) ) )
+							AND ( m_14_count6 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (623)
+							POINT_ARROW_AT (arrow1, 41.50, 91.50, 2.00)
+							SET m_14_count6 = 1
+				ENDIF
+				IF ( ( m_14_count5 = 0 )
+							AND ( NOT ( IS_CHARACTER_IN_ANY_CAR(p1) ) ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (238)
+							SET m_14_count5 = 1
+							SET m_14_count6 = 0
+				ELSE
+							IF ( IS_CHARACTER_IN_ANY_CAR(p1) )
+										SET m_14_count5 = 0
+							ENDIF
+				ENDIF
+				IF ( ( LOCATE_CHARACTER_BY_CAR(p1, 41.50, 91.50, 2.00, 3.00, 1.00) )
+							AND ( IS_CHARACTER_IN_ANY_CAR(p1) ) )
+
+							REMOVE_ARROW (arrow1)
+							SET m_14_count6 = 0
+				ENDIF
+				IF ( HAS_CHAR_BEEN_ARRESTED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (257)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+				IF ( HAS_CHARACTER_DIED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (691)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+				IF ( IS_CAR_WRECKED(m_14_auto1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (260)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+				IF ( IS_CAR_WRECKED(m_14_auto2) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (260)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+				IF ( HAS_CHARACTER_DIED(m_14_chr2) )
+							DISPLAY_BRIEF_NOW (235)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+	ENDWHILE
+	SET_CHAR_OBJECTIVE (m_14_chr2, LEAVE_CAR, m_14_auto1)
+	SET_CHAR_THREAT_REACTION (m_14_chr2, NO_REACTION)
+	WHILE_EXEC ( NOT ( IS_CHAR_OBJECTIVE_PASSED(m_14_chr2) ) )
+				IF ( HAS_CHARACTER_DIED(m_14_chr2) )
+							DISPLAY_BRIEF_NOW (235)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+				IF ( HAS_CHAR_BEEN_ARRESTED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (257)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+				IF ( HAS_CHARACTER_DIED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (691)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+				IF ( IS_CAR_WRECKED(m_14_auto1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (260)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+				IF ( NOT ( LOCATE_CHARACTER_BY_CAR(p1, 41.50, 91.50, 2.00, 3.00, 1.00) ) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (624)
+							POINT_ARROW_AT (arrow1, 41.50, 91.50, 2.00)
+							SET m_14_count3 = 1
+				ENDIF
+				IF ( LOCATE_CHARACTER_BY_CAR(p1, 41.50, 91.50, 2.00, 3.00, 1.00) )
+							REMOVE_ARROW (arrow1)
+							SET m_14_count3 = 0
+				ENDIF
+				IF ( IS_CAR_WRECKED(m_14_auto2) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (260)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+				IF ( HAS_CHARACTER_DIED(p1) )
+							DISPLAY_BRIEF_NOW (256)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+	ENDWHILE
+	CLEAR_ALL_BRIEFS ()
+	DISPLAY_BRIEF_SOON (236)
+	SET_CHAR_OBJECTIVE (m_14_chr1, LEAVE_CAR, m_14_auto2)
+	SET_CHAR_THREAT_REACTION (m_14_chr1, REACT_AS_NORMAL)
+	WHILE_EXEC ( NOT ( IS_CHAR_OBJECTIVE_PASSED(m_14_chr1) ) )
+				IF ( HAS_CHARACTER_DIED(m_14_chr1) )
+							DISPLAY_BRIEF_NOW (235)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+				IF ( ( m_14_count3 = 0 )
+							AND ( NOT ( LOCATE_CHARACTER_BY_CAR(p1, 41.50, 91.50, 2.00, 3.00, 1.00) ) ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (624)
+							POINT_ARROW_AT (arrow1, 41.50, 91.50, 2.00)
+							SET m_14_count3 = 1
+				ENDIF
+				IF ( LOCATE_CHARACTER_BY_CAR(p1, 41.50, 91.50, 2.00, 3.00, 1.00) )
+							REMOVE_ARROW (arrow1)
+							SET m_14_count3 = 0
+				ENDIF
+				IF ( HAS_CHAR_BEEN_ARRESTED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (694)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+				IF ( HAS_CHARACTER_DIED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (691)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+				IF ( IS_CAR_WRECKED(m_14_auto1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (260)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+				IF ( IS_CAR_WRECKED(m_14_auto2) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (260)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+	ENDWHILE
+	CLEAR_ALL_BRIEFS ()
+	DISPLAY_BRIEF_NOW (237)
+	POINT_ARROW_AT (arrow1, m_14_chr1)
+	ADD_EXISTING_CHAR_TO_GROUP (m_14_chr1, m_14_chr2)
+	SET_CHAR_THREAT_SEARCH (m_14_chr1, LINE_OF_SIGHT_PLAYER_ONLY)
+	SET_CHAR_THREAT_REACTION (m_14_chr1, REACT_AS_NORMAL)
+	SET_CHAR_OBJECTIVE (m_14_chr1, KILL_CHAR_ON_FOOT, p1)
+	WHILE_EXEC ( CHECK_NUMBER_ALIVE_IN_GROUP(m_14_chr1, 1) )
+				IF ( HAS_CHAR_BEEN_ARRESTED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (694)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+				IF ( HAS_CHARACTER_DIED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (691)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+	ENDWHILE
+	WHILE_EXEC ( NOT ( HAS_CHARACTER_DIED(m_14_chr1) ) )
+				IF ( HAS_CHAR_BEEN_ARRESTED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (694)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+				IF ( HAS_CHARACTER_DIED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (691)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+	ENDWHILE
+	REMOVE_ARROW (arrow1)
+	CLEAR_ALL_BRIEFS ()
+	DISPLAY_BRIEF_SOON (240)
+	SET_RECYCLE_MODEL_WANTED (ICECREAM)
+	WHILE_EXEC ( NOT ( IS_CHARACTER_IN_MODEL(p1, ICECREAM) ) )
+				IF ( HAS_CHAR_BEEN_ARRESTED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (694)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+				IF ( HAS_CHARACTER_DIED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (691)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+	ENDWHILE
+	STORE_CAR_CHARACTER_IS_IN (p1, m_14_auto3)
+	SET_RECYCLE_MODEL_WANTED (NONE)
+	IF ( NOT ( CHECK_SCORE_GREATER(p1, 4999) ) )
+				CLEAR_ALL_BRIEFS ()
+				DISPLAY_BRIEF (242)
+				WHILE_EXEC ( NOT ( CHECK_SCORE_GREATER(p1, 4999) ) )
+							IF ( HAS_CHAR_BEEN_ARRESTED(p1) )
+										CLEAR_ALL_BRIEFS ()
+										DISPLAY_BRIEF_NOW (694)
+										DISPLAY_MESSAGE (122)
+										SET count6 = 1
+										SET savecount4 = 1
+										RETURN
+							ENDIF
+							IF ( HAS_CHARACTER_DIED(p1) )
+										CLEAR_ALL_BRIEFS ()
+										DISPLAY_BRIEF_NOW (691)
+										DISPLAY_MESSAGE (122)
+										SET count6 = 1
+										SET savecount4 = 1
+										RETURN
+							ENDIF
+							IF ( IS_CAR_WRECKED(m_14_auto3) )
+										DISPLAY_BRIEF_NOW (243)
+										DISPLAY_MESSAGE (122)
+										SET count6 = 1
+										SET savecount4 = 1
+										RETURN
+							ENDIF
+				ENDWHILE
+	ENDIF
+	IF ( NOT ( IS_CHARACTER_IN_CAR(p1, m_14_auto3) ) )
+				POINT_ARROW_AT (arrow1, m_14_auto3)
+	ELSE
+				DISPLAY_BRIEF_NOW (244)
+				POINT_ARROW_AT (arrow1, 84.50, 160.50, 2.00)
+	ENDIF
+	WHILE_EXEC ( NOT ( HAS_CAR_GOT_WEAPON(m_14_auto3, CAR_BOMB) ) )
+				IF ( NOT ( IS_CHARACTER_IN_CAR(p1, m_14_auto3) ) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (250)
+							POINT_ARROW_AT (arrow1, m_14_auto3)
+							WHILE_EXEC ( NOT ( IS_CHARACTER_IN_CAR(p1, m_14_auto3) ) )
+										IF ( HAS_CHAR_BEEN_ARRESTED(p1) )
+													CLEAR_ALL_BRIEFS ()
+													DISPLAY_BRIEF_NOW (694)
+													DISPLAY_MESSAGE (122)
+													SET count6 = 1
+													SET savecount4 = 1
+													RETURN
+										ENDIF
+										IF ( HAS_CHARACTER_DIED(p1) )
+													CLEAR_ALL_BRIEFS ()
+													DISPLAY_BRIEF_NOW (691)
+													DISPLAY_MESSAGE (122)
+													SET count6 = 1
+													SET savecount4 = 1
+													RETURN
+										ENDIF
+										IF ( IS_CAR_WRECKED(m_14_auto3) )
+													DISPLAY_BRIEF_NOW (243)
+													DISPLAY_MESSAGE (122)
+													SET count6 = 1
+													SET savecount4 = 1
+													RETURN
+										ENDIF
+										ENDEXEC
+							ENDWHILE
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (244)
+							POINT_ARROW_AT (arrow1, 84.50, 160.50, 2.00)
+				ENDIF
+				IF ( IS_CAR_WRECKED(m_14_auto3) )
+							DISPLAY_BRIEF_NOW (243)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+				IF ( HAS_CHAR_BEEN_ARRESTED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (694)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+				IF ( HAS_CHARACTER_DIED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (691)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+	ENDWHILE
+	REMOVE_ARROW (arrow1)
+	DISPLAY_BRIEF_NOW (249)
+	POINT_ARROW_AT (arrow1, 59.50, 9.50, 2.00)
+	WHILE_EXEC ( NOT ( IS_CAR_IN_BLOCK(m_14_auto3, 59.50, 9.50, 2.00) ) )
+				IF ( NOT ( IS_CHARACTER_IN_CAR(p1, m_14_auto3) ) )
+							DISPLAY_BRIEF_NOW (250)
+							POINT_ARROW_AT (arrow1, m_14_auto3)
+							WHILE_EXEC ( NOT ( IS_CHARACTER_IN_CAR(p1, m_14_auto3) ) )
+										IF ( HAS_CHAR_BEEN_ARRESTED(p1) )
+													CLEAR_ALL_BRIEFS ()
+													DISPLAY_BRIEF_NOW (694)
+													DISPLAY_MESSAGE (122)
+													SET count6 = 1
+													SET savecount4 = 1
+													RETURN
+										ENDIF
+										IF ( HAS_CHARACTER_DIED(p1) )
+													CLEAR_ALL_BRIEFS ()
+													DISPLAY_BRIEF_NOW (691)
+													DISPLAY_MESSAGE (122)
+													SET count6 = 1
+													SET savecount4 = 1
+													RETURN
+										ENDIF
+										IF ( IS_CAR_WRECKED(m_14_auto3) )
+													DISPLAY_BRIEF_NOW (251)
+													DISPLAY_MESSAGE (122)
+													SET count6 = 1
+													SET savecount4 = 1
+													RETURN
+										ENDIF
+										ENDEXEC
+							ENDWHILE
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (255)
+							POINT_ARROW_AT (arrow1, 59.50, 9.50, 2.00)
+				ENDIF
+				IF ( IS_CAR_WRECKED(m_14_auto3) )
+							DISPLAY_BRIEF_NOW (251)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+				IF ( HAS_CHAR_BEEN_ARRESTED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (694)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+				IF ( HAS_CHARACTER_DIED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (691)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							RETURN
+				ENDIF
+	ENDWHILE
+	REMOVE_ARROW (arrow1)
+	CLEAR_ALL_BRIEFS ()
+	DISPLAY_BRIEF (253)
+	WHILE_EXEC ( NOT ( IS_CAR_WRECKED(m_14_auto3) ) )
+				IF ( HAS_CHAR_BEEN_ARRESTED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (694)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							SET savecount136 = 1
+							RETURN
+				ENDIF
+				IF ( HAS_CHARACTER_DIED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (691)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount4 = 1
+							SET savecount136 = 1
+							RETURN
+				ENDIF
+	ENDWHILE
+	IF ( NOT ( IS_CAR_IN_BLOCK(m_14_auto3, 59.50, 9.50, 2.00, 1.00, 3.00) ) )
+				DISPLAY_BRIEF_NOW (255)
+				DISPLAY_MESSAGE (122)
+				SET count6 = 1
+				SET savecount4 = 1
+				SET m_14_count1 = 1
+				RETURN
+	ENDIF
+	IF ( m_14_count1 = 0 )
+				EXPLODE_LARGE (59.50, 7.50, 3.00)
+				EXPLODE_LARGE (59.50, 6.50, 3.00)
+				REMOVE_BLOCK (58, 6, 2, DONT_DROP)
+				REMOVE_BLOCK (59, 6, 2, DONT_DROP)
+				REMOVE_BLOCK (60, 6, 2, DONT_DROP)
+				REMOVE_BLOCK (58, 7, 2, DONT_DROP)
+				REMOVE_BLOCK (59, 7, 2, DONT_DROP)
+				REMOVE_BLOCK (60, 7, 2, DONT_DROP)
+				REMOVE_BLOCK (58, 8, 2, DONT_DROP)
+				REMOVE_BLOCK (59, 8, 2, DONT_DROP)
+				REMOVE_BLOCK (60, 8, 2, DONT_DROP)
+				REMOVE_BLOCK (61, 7, 2, DONT_DROP)
+				REMOVE_BLOCK (57, 7, 2, DONT_DROP)
+				CHANGE_BLOCK LID (59, 7, 1) NOT_FLAT NOT_FLIP 0 0 202
+				CHANGE_BLOCK LID (59, 8, 1) NOT_FLAT NOT_FLIP 0 180 204
+				CHANGE_BLOCK LID (58, 8, 1) NOT_FLAT NOT_FLIP 0 270 203
+				CHANGE_BLOCK LID (58, 7, 1) NOT_FLAT NOT_FLIP 0 270 204
+				CHANGE_BLOCK LID (58, 6, 1) NOT_FLAT NOT_FLIP 0 0 203
+				CHANGE_BLOCK LID (59, 6, 1) NOT_FLAT NOT_FLIP 0 0 204
+				CHANGE_BLOCK LID (60, 6, 1) NOT_FLAT NOT_FLIP 0 90 203
+				CHANGE_BLOCK LID (60, 7, 1) NOT_FLAT NOT_FLIP 0 90 204
+				CHANGE_BLOCK LID (60, 8, 1) NOT_FLAT NOT_FLIP 0 180 203
+				CHANGE_BLOCK TYPE (59, 7, 1) FIELD 0
+				CHANGE_BLOCK TYPE (59, 8, 1) FIELD 0
+				CHANGE_BLOCK TYPE (58, 8, 1) FIELD 0
+				CHANGE_BLOCK TYPE (58, 7, 1) FIELD 0
+				CHANGE_BLOCK TYPE (58, 6, 1) FIELD 0
+				CHANGE_BLOCK TYPE (59, 6, 1) FIELD 0
+				CHANGE_BLOCK TYPE (60, 6, 1) FIELD 0
+				CHANGE_BLOCK TYPE (60, 7, 1) FIELD 0
+				CHANGE_BLOCK TYPE (60, 8, 1) FIELD 0
+	ENDIF
+	IF ( count6 = 0 )
+				CLEAR_ALL_BRIEFS ()
+				DISPLAY_BRIEF (254)
+				DISPLAY_MESSAGE (121)
+				ADD_SCORE (p1, 40000)
+				ADD_MULTIPLIER (p1, 1)
+				CLEAR_WANTED_LEVEL (p1)
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (yakuzagang, p1, 1)
+				SET savecount54 = 1
+				IF ( ( savecount54 = 1 )
+							AND ( savecount56 = 1 ) )
+
+							SET_PHONE_DEAD (obj3)
+							SET savecount142 = 1
+				ENDIF
+	ENDIF
+RETURN
+
+
+m_14_function2:
+	DESTROY_GROUP (m_14_chr1)
+	REMOVE_ARROW (arrow1)
+	SET count6 = 0
+	CLEAR_WANTED_LEVEL (p1)
+	SET_DEATHARREST_STATE (p1, ON)
+	MISSION_HAS_FINISHED ()
+	IF ( savecount54 = 1 )
+				++savecount124
+				++savecount126
+	ENDIF
+	IF ( savecount4 = 1 )
+				++savecount125
+				++savecount129
+				CLEAR_WANTED_LEVEL (p1)
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (yakuzagang, p1, -1)
+	ENDIF
+	SET count2 = 0
+	SET count3 = 0
+RETURN
+
+MISSIONSTART
+GOSUB m_14_function1:
+GOSUB m_14_function2:
+MISSIONEND

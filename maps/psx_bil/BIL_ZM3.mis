@@ -1,0 +1,279 @@
+// Decompiled from "BIL_ZM3.scr" Using Epic GTA2 Script Decompiler by T.M.
+
+CAR_DATA m_22_auto1
+COUNTER m_22_count1 = 0
+COUNTER m_22_count2 = 0
+COUNTER m_22_count3 = 0
+COUNTER m_22_count4 = 0
+COUNTER m_22_count5 = 0
+CAR_DATA m_22_auto2
+COUNTER m_22_count6 = 0
+COUNTER m_22_count7 = 0
+COUNTER m_22_count8 = 0
+COUNTER m_22_count9 = 0
+COUNTER m_22_count10 = 0
+COUNTER m_22_count11 = 0
+ONSCREEN_COUNTER m_22_onscreen1
+ONSCREEN_COUNTER m_22_onscreen2
+COUNTER m_22_count12 = 0
+COUNTER m_22_count13 = 0
+COUNTER m_22_count14 = 50
+COUNTER m_22_count15 = 20
+COUNTER m_22_count16 = 0
+COUNTER m_22_count17 = 0
+BONUS m_22_bonus1
+BONUS m_22_bonus2
+
+m_22_function1:
+	SET savecount20 = 0
+	DISPLAY_MESSAGE (556)
+	SET savecount78 = 1
+	SET savecount81 = 1
+	DISPLAY_BRIEF_NOW (529)
+	SET_RECYCLE_MODEL_WANTED (BUICK)
+	WHILE_EXEC ( m_22_count2 = 0 )
+				IF ( ( IS_CHAR_IN_GANGZONE(p1, krisgang) )
+							AND ( m_22_count4 = 0 ) )
+
+							SET m_22_count4 = 1
+				ENDIF
+				IF ( ( NOT ( IS_CHAR_IN_GANGZONE(p1, krisgang) ) )
+							AND ( m_22_count4 = 1 ) )
+
+							SET m_22_count4 = 0
+							IF ( m_22_count3 = 1 )
+										IF ( IS_CHARACTER_IN_MODEL(p1, BUICK) )
+													SET m_22_count6 = 0
+													SET m_22_count11 = 1
+										ENDIF
+										IF ( NOT ( IS_CHARACTER_IN_MODEL(p1, BUICK) ) )
+													SET m_22_count6 = 1
+													SET m_22_count11 = 1
+										ENDIF
+							ENDIF
+				ENDIF
+				IF ( m_22_count4 = 0 )
+							IF ( ( IS_CHARACTER_IN_MODEL(p1, BUICK) )
+										AND ( m_22_count6 = 0 ) )
+
+										POINT_ARROW_AT (arrow1, 234.50, 193.50, 2.00)
+										SET m_22_count6 = 1
+										IF ( m_22_count3 = 0 )
+													DISPLAY_BRIEF_NOW (530)
+										ELSE
+													DISPLAY_BRIEF_NOW (533)
+										ENDIF
+							ENDIF
+							IF ( ( NOT ( IS_CHARACTER_IN_MODEL(p1, BUICK) ) )
+										AND ( m_22_count6 = 1 ) )
+
+										SET m_22_count6 = 0
+										REMOVE_ARROW (arrow1)
+										IF ( m_22_count3 = 0 )
+													DISPLAY_BRIEF_NOW (531)
+										ELSE
+													DISPLAY_BRIEF_NOW (543)
+										ENDIF
+							ENDIF
+				ENDIF
+				IF ( m_22_count4 = 1 )
+							IF ( ( IS_CHARACTER_IN_MODEL(p1, BUICK) )
+										AND ( m_22_count3 = 0 ) )
+
+										DISPLAY_BRIEF_NOW (532)
+										m_22_bonus1 = START_BONUS_CHECK (krisgang, 65535, 20, 0, CHAR, NOT_EXCLUSIVE, BY_VEHICLE, BUICK, krisgang, 9)
+										SET m_22_count12 = 20
+										SET m_22_count3 = 1
+										SET m_22_count9 = 1
+										ADD_ONSCREEN_COUNTER (m_22_onscreen1, m_22_count12)
+										REMOVE_ARROW (arrow1)
+							ENDIF
+							IF ( ( IS_CHARACTER_IN_MODEL(p1, BUICK) )
+										AND ( m_22_count11 = 1 ) )
+
+										SET m_22_count11 = 0
+										DISPLAY_BRIEF_NOW (532)
+										REMOVE_ARROW (arrow1)
+							ENDIF
+							IF ( ( NOT ( IS_CHARACTER_IN_MODEL(p1, BUICK) ) )
+										AND ( m_22_count11 = 0 ) )
+
+										SET m_22_count11 = 1
+										DISPLAY_BRIEF_NOW (535)
+							ENDIF
+				ENDIF
+				IF ( m_22_count9 = 1 )
+							STORE_BONUS_COUNT (m_22_bonus1, m_22_count16)
+				ENDIF
+				IF ( m_22_count9 = 1 )
+							SET m_22_count12 = (m_22_count15 - m_22_count16)
+				ENDIF
+				IF ( m_22_count3 = 1 )
+							IF ( HAS_BONUS_PASSED(m_22_bonus1) )
+										DISPLAY_BRIEF_NOW (546)
+										CLEAR_ONSCREEN_COUNTER (m_22_onscreen1)
+										SET m_22_count2 = 1
+										SET m_22_count9 = 0
+							ENDIF
+				ENDIF
+				IF ( m_22_count3 = 1 )
+							IF ( HAS_BONUS_FAILED(m_22_bonus1) )
+										CLEAR_ALL_BRIEFS ()
+										DISPLAY_BRIEF_NOW (541)
+										CLEAR_ONSCREEN_COUNTER (m_22_onscreen1)
+										SET savecount20 = 1
+										DISPLAY_MESSAGE (476)
+										RETURN
+							ENDIF
+				ENDIF
+	ENDWHILE
+	SET_RECYCLE_MODEL_WANTED (KRSNABUS)
+	WHILE_EXEC ( m_22_count7 = 0 )
+				IF ( ( IS_CHAR_IN_GANGZONE(p1, russgang) )
+							AND ( m_22_count10 = 0 ) )
+
+							SET m_22_count10 = 1
+				ENDIF
+				IF ( ( NOT ( IS_CHAR_IN_GANGZONE(p1, russgang) ) )
+							AND ( m_22_count10 = 1 ) )
+
+							SET m_22_count10 = 0
+							IF ( m_22_count8 = 1 )
+										IF ( IS_CHARACTER_IN_MODEL(p1, KRSNABUS) )
+													SET m_22_count1 = 0
+													SET m_22_count5 = 1
+										ENDIF
+										IF ( NOT ( IS_CHARACTER_IN_MODEL(p1, KRSNABUS) ) )
+													SET m_22_count1 = 1
+													SET m_22_count5 = 1
+										ENDIF
+							ENDIF
+				ENDIF
+				IF ( m_22_count10 = 0 )
+							IF ( ( IS_CHARACTER_IN_MODEL(p1, KRSNABUS) )
+										AND ( m_22_count1 = 0 ) )
+
+										POINT_ARROW_AT (arrow1, 202.50, 34.50, 3.00)
+										SET m_22_count1 = 1
+										IF ( m_22_count8 = 0 )
+													DISPLAY_BRIEF_NOW (547)
+										ELSE
+													DISPLAY_BRIEF_NOW (539)
+										ENDIF
+							ENDIF
+							IF ( ( NOT ( IS_CHARACTER_IN_MODEL(p1, KRSNABUS) ) )
+										AND ( m_22_count1 = 1 ) )
+
+										SET m_22_count1 = 0
+										REMOVE_ARROW (arrow1)
+										IF ( m_22_count8 = 0 )
+													DISPLAY_BRIEF_NOW (537)
+										ELSE
+													DISPLAY_BRIEF_NOW (545)
+										ENDIF
+							ENDIF
+				ENDIF
+				IF ( m_22_count10 = 1 )
+							IF ( ( IS_CHARACTER_IN_MODEL(p1, KRSNABUS) )
+										AND ( m_22_count8 = 0 ) )
+
+										DISPLAY_BRIEF_NOW (538)
+										m_22_bonus2 = START_BONUS_CHECK (NO_ZONE, 65535, 20, 0, CHAR, NOT_EXCLUSIVE, BY_VEHICLE, KRSNABUS, russgang, 10)
+										SET m_22_count13 = 20
+										SET m_22_count8 = 1
+										SET m_22_count9 = 1
+										ADD_ONSCREEN_COUNTER (m_22_onscreen2, m_22_count13)
+										REMOVE_ARROW (arrow1)
+							ENDIF
+							IF ( ( IS_CHARACTER_IN_MODEL(p1, KRSNABUS) )
+										AND ( m_22_count5 = 1 ) )
+
+										SET m_22_count5 = 0
+										DISPLAY_BRIEF_NOW (538)
+										REMOVE_ARROW (arrow1)
+							ENDIF
+							IF ( ( NOT ( IS_CHARACTER_IN_MODEL(p1, KRSNABUS) ) )
+										AND ( m_22_count5 = 0 ) )
+
+										SET m_22_count5 = 1
+										DISPLAY_BRIEF_NOW (542)
+							ENDIF
+				ENDIF
+				IF ( m_22_count9 = 1 )
+							STORE_BONUS_COUNT (m_22_bonus2, m_22_count17)
+				ENDIF
+				IF ( m_22_count9 = 1 )
+							SET m_22_count13 = (m_22_count15 - m_22_count17)
+				ENDIF
+				IF ( m_22_count8 = 1 )
+							IF ( HAS_BONUS_PASSED(m_22_bonus2) )
+										CLEAR_ALL_BRIEFS ()
+										DISPLAY_BRIEF_NOW (548)
+										CLEAR_ONSCREEN_COUNTER (m_22_onscreen2)
+										SET m_22_count7 = 1
+							ENDIF
+				ENDIF
+				IF ( m_22_count8 = 1 )
+							IF ( HAS_BONUS_FAILED(m_22_bonus2) )
+										CLEAR_ALL_BRIEFS ()
+										DISPLAY_BRIEF_NOW (541)
+										CLEAR_ONSCREEN_COUNTER (m_22_onscreen2)
+										SET savecount20 = 1
+										DISPLAY_MESSAGE (476)
+										RETURN
+							ENDIF
+				ENDIF
+	ENDWHILE
+	IF ( savecount62 = 0 )
+				SET savecount62 = 1
+				DISPLAY_BRIEF (544)
+				++savecount93
+				DISPLAY_MESSAGE (100)
+				ADD_SCORE (p1, 60000)
+				ADD_MULTIPLIER (p1, 1)
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (zaibgang, p1, 1)
+				CLEAR_WANTED_LEVEL (p1)
+				IF ( savecount55 = 1 )
+							SET_PHONE_DEAD (obj13)
+							DISABLE_THREAD_TRIGGER (trigger8)
+				ENDIF
+				IF ( savecount56 = 1 )
+							SET_PHONE_DEAD (obj14)
+							DISABLE_THREAD_TRIGGER (trigger9)
+				ENDIF
+				RETURN
+	ENDIF
+
+	m_22_function2:
+	REMOVE_ARROW (arrow1)
+	REMOVE_ARROW (arrow2)
+	CLEAR_ONSCREEN_COUNTER (m_22_onscreen1)
+	IF ( savecount62 = 1 )
+				++savecount83
+				++savecount88
+				IF ( savecount83 = 7 )
+							DISPLAY_BRIEF (456)
+							DISPLAY_MESSAGE (455)
+				ENDIF
+	ENDIF
+	IF ( savecount20 = 1 )
+				++savecount86
+				++savecount89
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (zaibgang, p1, -1)
+				CLEAR_WANTED_LEVEL (p1)
+	ENDIF
+	IF ( CHECK_DEATHARREST_EXECUTED() )
+				++savecount86
+				++savecount89
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (zaibgang, p1, -1)
+				CLEAR_WANTED_LEVEL (p1)
+	ENDIF
+	MISSION_HAS_FINISHED ()
+	SET savecount78 = 0
+	SET savecount81 = 0
+RETURN
+
+MISSIONSTART
+GOSUB m_22_function1:
+GOSUB m_22_function2:
+MISSIONEND

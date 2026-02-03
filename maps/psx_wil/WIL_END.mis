@@ -1,0 +1,176 @@
+// Decompiled from "WIL_END.scr" Using Epic GTA2 Script Decompiler by T.M.
+
+CHAR_DATA m_1_chr1
+CHAR_DATA m_1_chr2
+CHAR_DATA m_1_chr3
+CAR_DATA m_1_auto1
+CAR_DATA m_1_auto2
+CAR_DATA m_1_auto3
+COUNTER m_1_count1 = 0
+COUNTER m_1_count2 = 0
+COUNTER m_1_count3 = 0
+COUNTER m_1_count4 = 0
+COUNTER m_1_count5 = 0
+COUNTER m_1_count6 = 0
+COUNTER m_1_count7 = 0
+COUNTER m_1_count8 = 0
+COUNTER m_1_count9 = 0
+COUNTER m_1_count10 = 0
+
+m_1_function1:
+	SET savecount25 = 0
+	DISPLAY_MESSAGE (1953)
+	SET count2 = 1
+	SET count5 = 1
+	m_1_auto1 = CREATE_GANG_CAR (229.50, 86.50, 3.00) 2 0 VTYPE END
+	m_1_chr3 = CREATE_CHAR_INSIDE_CAR (m_1_auto1) 8 CRIMINAL END
+	SET_CHAR_THREAT_REACTION (m_1_chr3, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_SEARCH (m_1_chr3, AREA_PLAYER_ONLY)
+	GIVE_WEAPON (m_1_chr3, MACHINE_GUN)
+	SET_CHAR_OBJECTIVE (m_1_chr3, KILL_CHAR_ANY_MEANS, p1)
+	ADD_CHAR_TO_GANG (m_1_chr3, zaibatsugang)
+	m_1_auto2 = CREATE_GANG_CAR (39.50, 35.50, 2.00) 2 0 ISETTA END
+	m_1_chr1 = CREATE_CHAR_INSIDE_CAR (m_1_auto2) 11 CRIMINAL END
+	SET_CHAR_THREAT_REACTION (m_1_chr1, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_SEARCH (m_1_chr1, AREA_PLAYER_ONLY)
+	GIVE_WEAPON (m_1_chr1, FLAME_THROWER)
+	SET_CHAR_OBJECTIVE (m_1_chr1, KILL_CHAR_ANY_MEANS, p1)
+	ADD_CHAR_TO_GANG (m_1_chr1, looniegang)
+	m_1_auto3 = CREATE_GANG_CAR (16.50, 203.50, 2.00) 2 0 MIURA END
+	m_1_chr2 = CREATE_CHAR_INSIDE_CAR (m_1_auto3) 13 CRIMINAL END
+	SET_CHAR_THREAT_REACTION (m_1_chr2, REACT_AS_NORMAL)
+	SET_CHAR_THREAT_SEARCH (m_1_chr2, AREA_PLAYER_ONLY)
+	GIVE_WEAPON (m_1_chr2, MACHINE_GUN)
+	SET_CHAR_OBJECTIVE (m_1_chr2, KILL_CHAR_ANY_MEANS, p1)
+	ADD_CHAR_TO_GANG (m_1_chr2, yakuzagang)
+	DISPLAY_BRIEF (1800)
+	DISPLAY_BRIEF (1801)
+	WHILE_EXEC ( NOT ( m_1_count1 = 3 ) )
+				IF ( ( m_1_count2 = 0 )
+							AND ( HAS_CHARACTER_DIED(m_1_chr3) ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (1805)
+							++m_1_count1
+							SET m_1_count2 = 1
+							REMOVE_ARROW (arrow2)
+				ENDIF
+				IF ( ( m_1_count3 = 0 )
+							AND ( HAS_CHARACTER_DIED(m_1_chr1) ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (1806)
+							++m_1_count1
+							SET m_1_count3 = 1
+							REMOVE_ARROW (arrow3)
+				ENDIF
+				IF ( ( m_1_count4 = 0 )
+							AND ( HAS_CHARACTER_DIED(m_1_chr2) ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (1807)
+							++m_1_count1
+							SET m_1_count4 = 1
+							REMOVE_ARROW (arrow4)
+				ENDIF
+				IF ( ( ( m_1_count5 = 0 )
+							AND ( m_1_count2 = 0 ) )
+							AND ( IS_ITEM_ONSCREEN(m_1_chr3) ) )
+
+							POINT_ARROW_AT (arrow2, m_1_chr3)
+							DISPLAY_BRIEF (1808)
+							SET m_1_count5 = 1
+							SET m_1_count8 = 1
+							IF ( IS_CHARACTER_IN_ANY_CAR(p1) )
+										SET_CHAR_MAX_DRIVESPEED (m_1_chr3, 0.40)
+							ELSE
+										SET_CHAR_MAX_DRIVESPEED (m_1_chr3, 0.00)
+							ENDIF
+				ENDIF
+				IF ( ( ( m_1_count8 = 1 )
+							AND ( m_1_count2 = 0 ) )
+							AND ( NOT ( IS_ITEM_ONSCREEN(m_1_chr3) ) ) )
+
+							REMOVE_ARROW (arrow2)
+							SET m_1_count8 = 0
+							SET m_1_count5 = 0
+				ENDIF
+				IF ( ( ( m_1_count6 = 0 )
+							AND ( m_1_count3 = 0 ) )
+							AND ( IS_ITEM_ONSCREEN(m_1_chr1) ) )
+
+							POINT_ARROW_AT (arrow3, m_1_chr1)
+							DISPLAY_BRIEF (1809)
+							SET m_1_count6 = 1
+							SET m_1_count9 = 1
+							IF ( IS_CHARACTER_IN_ANY_CAR(p1) )
+										SET_CHAR_MAX_DRIVESPEED (m_1_chr1, 0.40)
+							ELSE
+										SET_CHAR_MAX_DRIVESPEED (m_1_chr1, 0.00)
+							ENDIF
+				ENDIF
+				IF ( ( ( m_1_count9 = 1 )
+							AND ( m_1_count3 = 0 ) )
+							AND ( NOT ( IS_ITEM_ONSCREEN(m_1_chr1) ) ) )
+
+							REMOVE_ARROW (arrow3)
+							SET m_1_count9 = 0
+							SET m_1_count6 = 0
+				ENDIF
+				IF ( ( ( m_1_count7 = 0 )
+							AND ( m_1_count4 = 0 ) )
+							AND ( IS_ITEM_ONSCREEN(m_1_chr2) ) )
+
+							POINT_ARROW_AT (arrow4, m_1_chr2)
+							DISPLAY_BRIEF (1810)
+							SET m_1_count7 = 1
+							SET m_1_count10 = 1
+							IF ( IS_CHARACTER_IN_ANY_CAR(p1) )
+										SET_CHAR_MAX_DRIVESPEED (m_1_chr2, 0.40)
+							ELSE
+										SET_CHAR_MAX_DRIVESPEED (m_1_chr2, 0.00)
+							ENDIF
+				ENDIF
+				IF ( ( ( m_1_count10 = 1 )
+							AND ( m_1_count4 = 0 ) )
+							AND ( NOT ( IS_ITEM_ONSCREEN(m_1_chr2) ) ) )
+
+							REMOVE_ARROW (arrow4)
+							SET m_1_count10 = 0
+							SET m_1_count7 = 0
+				ENDIF
+	ENDWHILE
+	IF ( count6 = 0 )
+				CLEAR_ALL_BRIEFS ()
+				DISPLAY_BRIEF (1802)
+				DISPLAY_MESSAGE (1124)
+				ADD_SCORE (p1, 60000)
+				ADD_MULTIPLIER (p1, 1)
+				CLEAR_WANTED_LEVEL (p1)
+				SET savecount75 = 1
+	ENDIF
+RETURN
+
+
+m_1_function2:
+	REMOVE_ARROW (arrow1)
+	SET count6 = 0
+	CLEAR_WANTED_LEVEL (p1)
+	MISSION_HAS_FINISHED ()
+	IF ( savecount75 = 1 )
+				++savecount124
+	ENDIF
+	IF ( ( savecount25 = 1 )
+				OR ( CHECK_DEATHARREST_EXECUTED() ) )
+
+				++savecount125
+				CLEAR_WANTED_LEVEL (p1)
+	ENDIF
+	SET count2 = 0
+	SET count5 = 0
+RETURN
+
+MISSIONSTART
+GOSUB m_1_function1:
+GOSUB m_1_function2:
+MISSIONEND

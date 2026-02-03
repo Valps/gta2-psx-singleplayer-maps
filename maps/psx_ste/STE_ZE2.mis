@@ -1,0 +1,348 @@
+// Decompiled from "STE_ZE2.scr" Using Epic GTA2 Script Decompiler by T.M.
+
+COUNTER m_17_count1 = 0
+COUNTER m_17_count2 = 0
+COUNTER m_17_count3 = 0
+COUNTER m_17_count4 = 0
+COUNTER m_17_count5 = 0
+COUNTER m_17_count6 = 0
+COUNTER m_17_count7 = 0
+COUNTER m_17_count8 = 0
+COUNTER m_17_count9 = 0
+COUNTER m_17_count10 = 0
+COUNTER m_17_count11 = 0
+COUNTER m_17_count12 = 0
+COUNTER m_17_count13 = 0
+COUNTER m_17_count14 = 0
+COUNTER m_17_count15 = 0
+COUNTER m_17_count16 = 0
+COUNTER m_17_count17 = 0
+COUNTER m_17_count18 = 0
+COUNTER m_17_count19 = 0
+COUNTER m_17_count20 = 10
+COUNTER m_17_count21 = 0
+COUNTER m_17_count22 = 0
+COUNTER m_17_count23 = 0
+COUNTER m_17_count24 = 0
+COUNTER m_17_count25 = 0
+COUNTER m_17_count26 = 0
+BONUS m_17_bonus1
+CAR_DATA m_17_auto1
+CAR_DATA m_17_auto2
+CAR_DATA m_17_auto3
+CAR_DATA m_17_auto4
+CHAR_DATA m_17_chr1
+
+m_17_function1:
+	MAKE_DOOR_AUTOMATIC (door1)
+	SET savecount16 = 0
+	SET savecount82 = 1
+	SET savecount85 = 1
+	DISPLAY_MESSAGE (216)
+	DISPLAY_BRIEF (260)
+	DISPLAY_BRIEF (261)
+	DISPLAY_BRIEF (262)
+	m_17_auto1 = CREATE_CAR (137.50, 197.50, 2.00) 10 90 VAN END
+	UPDATE_DOOR_TARGET (door1, m_17_auto1)
+	m_17_chr1 = CREATE_CHAR (137.50, 198.50, 2.00) 7 90 DUMMY END
+	GIVE_WEAPON (m_17_chr1, MACHINE_GUN)
+	SET_CHAR_THREAT_REACTION (m_17_chr1, NO_REACTION)
+	ADD_CHAR_TO_GANG (m_17_chr1, sciegang)
+	SET_CHAR_OBJECTIVE (m_17_chr1, ENTER_CAR_AS_DRIVER, m_17_auto1)
+	WHILE_EXEC ( m_17_count1 = 0 )
+				IF ( ( IS_CHAR_OBJECTIVE_PASSED(m_17_chr1) )
+							AND ( m_17_count16 = 0 ) )
+
+							CHANGE_CAR_LOCK (m_17_auto1, LOCKED)
+							SET_CHAR_DRIVE_AGGRESSION (m_17_chr1, ON)
+							SET m_17_count16 = 1
+				ENDIF
+				IF ( IS_CHARACTER_IN_MODEL(p1, COPCAR) )
+							IF ( m_17_count2 = 0 )
+										SET m_17_count2 = 1
+										STORE_CAR_CHARACTER_IS_IN (p1, m_17_auto2)
+										DISPLAY_BRIEF (263)
+										SET_CHAR_GRAPHIC_TYPE (p1, EMERG_GRAPHIC, 0)
+										POINT_ARROW_AT (arrow1, m_17_auto1)
+							ENDIF
+				ENDIF
+				IF ( ( m_17_count2 = 1 )
+							AND ( m_17_count17 = 0 ) )
+
+							IF ( NOT ( IS_CHARACTER_IN_CAR(p1, m_17_auto2) ) )
+										SET m_17_count2 = 0
+										DISPLAY_BRIEF_NOW (264)
+										REMOVE_ARROW (arrow1)
+							ENDIF
+				ENDIF
+				IF ( ( IS_CHARACTER_IN_MODEL(p1, COPCAR) )
+							AND ( m_17_count15 = 0 ) )
+
+							IF ( LOCATE_ANOTHER_CHARACTER_BY_CAR(p1, m_17_chr1, 2.00, 1.00) )
+										STOP_CHAR_DRIVING (m_17_chr1)
+										CHANGE_CAR_LOCK (m_17_auto1, UNLOCKED)
+										ORDER_DRIVER_OUT_CAR (m_17_chr1)
+										SET m_17_count17 = 1
+										DISPLAY_BRIEF (265)
+										SET m_17_count15 = 1
+							ENDIF
+				ENDIF
+				IF ( ( IS_CAR_WRECKED(m_17_auto1) )
+							AND ( savecount16 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (266)
+							SET savecount16 = 1
+							DISPLAY_MESSAGE (414)
+							RETURN
+				ENDIF
+				IF ( ( IS_CHARACTER_IN_MODEL(p1, COPCAR) )
+							AND ( m_17_count17 = 0 ) )
+
+							IF ( IS_CAR_WRECKED(m_17_auto2) )
+										SET m_17_count2 = 0
+										DISPLAY_BRIEF_NOW (267)
+										REMOVE_ARROW (arrow1)
+							ENDIF
+				ENDIF
+				IF ( ( IS_CHARACTER_IN_CAR(p1, m_17_auto1) )
+							AND ( m_17_count4 = 0 ) )
+
+							SET m_17_count4 = 1
+							DISPLAY_BRIEF_NOW (268)
+							POINT_ARROW_AT (arrow1, 211.00, 31.00, 3.00)
+							IF ( NOT ( HAS_CHARACTER_DIED(m_17_chr1) ) )
+										SET_CHAR_OBJECTIVE (m_17_chr1, KILL_CHAR_ANY_MEANS, p1)
+							ENDIF
+				ENDIF
+				IF ( ( NOT ( IS_CHARACTER_IN_CAR(p1, m_17_auto1) ) )
+							AND ( m_17_count4 = 1 ) )
+
+							SET m_17_count4 = 0
+							DISPLAY_BRIEF_NOW (269)
+							POINT_ARROW_AT (arrow1, m_17_auto1)
+				ENDIF
+				IF ( ( IS_CAR_IN_BLOCK(m_17_auto1, 211.00, 31.00, 3.00, 2.00, 2.00) )
+							AND ( m_17_count7 = 0 ) )
+
+							PARK (m_17_auto1, door1)
+							SET m_17_count7 = 1
+							REMOVE_ARROW (arrow1)
+							SET_CHAR_GRAPHIC_TYPE (p1, GANG_GRAPHIC, 25)
+				ENDIF
+				IF ( ( m_17_count7 = 1 )
+							AND ( HAS_PARK_FINISHED() ) )
+
+							SET m_17_count4 = 2
+							SET m_17_count7 = 1
+							SET m_17_count1 = 1
+				ENDIF
+	ENDWHILE
+	DISPLAY_BRIEF (270)
+	SET_RECYCLE_MODEL_WANTED (FIRETRUK)
+	WHILE_EXEC ( m_17_count8 = 0 )
+				IF ( ( m_17_count9 = 1 )
+							AND ( m_17_count25 = 0 ) )
+
+							m_17_count11 = CREATE_CHAR (212.50, 32.50, 3.00) 8 90 DUMMY END
+							SET_CHAR_THREAT_REACTION (m_17_count11, NO_REACTION)
+							ADD_CHAR_TO_GANG (m_17_count11, zaibgang)
+							DISPLAY_BRIEF (271)
+							SET m_17_count25 = 1
+							CLOSE_DOOR (door1)
+				ENDIF
+				IF ( m_17_count25 = 1 )
+							IF ( ( HAS_CHARACTER_DIED(m_17_count11) )
+										AND ( savecount16 = 0 ) )
+
+										CLEAR_ALL_BRIEFS ()
+										DISPLAY_BRIEF (276)
+										DISPLAY_MESSAGE (414)
+										SET savecount16 = 1
+										RETURN
+							ENDIF
+				ENDIF
+				IF ( IS_CHARACTER_IN_MODEL(p1, FIRETRUK) )
+							IF ( m_17_count9 = 0 )
+										SET m_17_count9 = 1
+										STORE_CAR_CHARACTER_IS_IN (p1, m_17_auto3)
+										POINT_ARROW_AT (arrow1, 212.50, 32.50, 3.00)
+							ENDIF
+				ENDIF
+				IF ( m_17_count9 = 1 )
+							IF ( NOT ( IS_CHARACTER_IN_CAR(p1, m_17_auto3) ) )
+										SET m_17_count9 = 0
+										DISPLAY_BRIEF_NOW (272)
+										REMOVE_ARROW (arrow1)
+							ENDIF
+				ENDIF
+				IF ( m_17_count9 = 1 )
+							IF ( IS_CAR_WRECKED(m_17_auto3) )
+										SET m_17_count9 = 0
+										DISPLAY_BRIEF_NOW (273)
+										REMOVE_ARROW (arrow1)
+							ENDIF
+				ENDIF
+				IF ( m_17_count25 = 1 )
+							IF ( ( ( m_17_count9 = 1 )
+										AND ( IS_CAR_IN_BLOCK(m_17_auto3, 211.00, 31.00, 3.00, 7.00, 7.00) ) )
+										AND ( m_17_count10 = 0 ) )
+
+										SET_CHAR_OBJECTIVE (m_17_count11, ENTER_CAR_AS_PASSENGER, m_17_auto3)
+										SET m_17_count10 = 1
+										REMOVE_ARROW (arrow1)
+							ENDIF
+				ENDIF
+				IF ( m_17_count25 = 1 )
+							IF ( ( m_17_count10 = 1 )
+										AND ( IS_CHAR_OBJECTIVE_PASSED(m_17_count11) ) )
+
+										DISPLAY_BRIEF_NOW (274)
+										SET m_17_count9 = 2
+										SET m_17_count10 = 1
+										SET m_17_count8 = 1
+							ENDIF
+				ENDIF
+	ENDWHILE
+	SET_RECYCLE_MODEL_WANTED (NONE)
+	DELAY_HERE (100)
+	DISPLAY_BRIEF (285)
+	POINT_ARROW_AT (arrow1, 44.00, 46.00, 3.00)
+	IF ( NOT ( IS_CAR_WRECKED(m_17_auto3) ) )
+				GIVE_WEAPON (m_17_auto3, CAR_FLAMETHROWER)
+	ENDIF
+	SET m_17_count13 = 1
+	WHILE_EXEC ( m_17_count12 = 0 )
+				IF ( ( IS_CAR_WRECKED(m_17_auto3) )
+							AND ( savecount16 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (275)
+							SET savecount16 = 1
+							DISPLAY_MESSAGE (414)
+							RETURN
+				ENDIF
+				IF ( ( NOT ( IS_CHARACTER_IN_CAR(p1, m_17_auto3) ) )
+							AND ( m_17_count13 = 1 ) )
+
+							SET m_17_count13 = 0
+							DISPLAY_BRIEF_NOW (278)
+							POINT_ARROW_AT (arrow1, m_17_auto3)
+				ENDIF
+				IF ( ( IS_CHARACTER_IN_CAR(p1, m_17_auto3) )
+							AND ( m_17_count13 = 0 ) )
+
+							SET m_17_count13 = 1
+							POINT_ARROW_AT (arrow1, 44.00, 46.00, 3.00)
+				ENDIF
+				IF ( IS_CHAR_IN_ZONE(p1, m19) )
+							REMOVE_ARROW (arrow1)
+							DISPLAY_BRIEF (279)
+							SET m_17_count12 = 1
+				ENDIF
+	ENDWHILE
+	m_17_bonus1 = START_BONUS_CHECK (m19, 65535, 10, 0, CHAR, NOT_EXCLUSIVE, BY_FLAMETHROWER, FIRETRUK, redngang)
+	SET m_17_count19 = 10
+	SET m_17_count18 = 1
+	ADD_ONSCREEN_COUNTER (m_17_count22, m_17_count19)
+	REMOVE_ARROW (arrow1)
+	WHILE_EXEC ( m_17_count26 = 0 )
+				IF ( m_17_count18 = 1 )
+							STORE_BONUS_COUNT (m_17_bonus1, m_17_count21)
+				ENDIF
+				IF ( m_17_count18 = 1 )
+							SET m_17_count19 = (m_17_count20 - m_17_count21)
+				ENDIF
+				IF ( HAS_BONUS_PASSED(m_17_bonus1) )
+							SET m_17_count26 = 1
+				ENDIF
+				IF ( ( ( NOT ( IS_CHARACTER_IN_CAR(p1, m_17_auto3) ) )
+							AND ( m_17_count5 = 1 ) )
+							AND ( m_17_count24 = 0 ) )
+
+							SET m_17_count5 = 0
+							DISPLAY_BRIEF_NOW (280)
+							POINT_ARROW_AT (arrow1, m_17_auto3)
+				ENDIF
+				IF ( ( ( IS_CHARACTER_IN_CAR(p1, m_17_auto3) )
+							AND ( m_17_count5 = 0 ) )
+							AND ( m_17_count24 = 0 ) )
+
+							SET m_17_count5 = 1
+							REMOVE_ARROW (arrow1)
+				ENDIF
+				IF ( ( NOT ( IS_CHAR_IN_ZONE(p1, m19) ) )
+							AND ( m_17_count24 = 0 ) )
+
+							POINT_ARROW_AT (arrow1, 44.00, 46.00, 3.00)
+							DISPLAY_BRIEF (281)
+							SET m_17_count24 = 1
+				ENDIF
+				IF ( ( IS_CHAR_IN_ZONE(p1, m19) )
+							AND ( m_17_count24 = 1 ) )
+
+							REMOVE_ARROW (arrow1)
+							DISPLAY_BRIEF (282)
+							SET m_17_count24 = 0
+				ENDIF
+				IF ( ( ( NOT ( IS_CHARACTER_IN_CAR(p1, m_17_auto3) ) )
+							AND ( m_17_count5 = 1 ) )
+							AND ( m_17_count24 = 1 ) )
+
+							SET m_17_count5 = 0
+							DISPLAY_BRIEF_NOW (283)
+							POINT_ARROW_AT (arrow1, m_17_auto3)
+				ENDIF
+				IF ( ( ( IS_CHARACTER_IN_CAR(p1, m_17_auto3) )
+							AND ( m_17_count5 = 0 ) )
+							AND ( m_17_count24 = 1 ) )
+
+							SET m_17_count5 = 1
+							POINT_ARROW_AT (arrow1, 44.00, 46.00, 3.00)
+				ENDIF
+				IF ( ( IS_CAR_WRECKED(m_17_auto3) )
+							AND ( savecount16 = 0 ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (275)
+							SET savecount16 = 1
+							DISPLAY_MESSAGE (414)
+							RETURN
+				ENDIF
+	ENDWHILE
+	CLEAR_ALL_BRIEFS ()
+	ADD_SCORE (p1, 30000)
+	SET savecount58 = 1
+	DISPLAY_MESSAGE (415)
+	CLEAR_WANTED_LEVEL (p1)
+	ADD_MULTIPLIER (p1, 1)
+	CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (zaibgang, p1, 1)
+	SET_PHONE_DEAD (obj37)
+	DISABLE_THREAD_TRIGGER (trigger7)
+RETURN
+
+
+m_17_function2:
+	SET_CHAR_GRAPHIC_TYPE (p1, GANG_GRAPHIC, 25)
+	REMOVE_ARROW (arrow1)
+	MAKE_DOOR_MANUAL (door1)
+	CLEAR_ONSCREEN_COUNTER (m_17_count22)
+	IF ( savecount58 = 1 )
+				++savecount87
+				++savecount92
+	ENDIF
+	IF ( CHECK_DEATHARREST_EXECUTED() )
+				++savecount90
+				++savecount93
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (zaibgang, p1, -1)
+				CLEAR_WANTED_LEVEL (p1)
+	ENDIF
+	MISSION_HAS_FINISHED ()
+	SET savecount82 = 0
+	SET savecount85 = 0
+RETURN
+
+MISSIONSTART
+GOSUB m_17_function1:
+GOSUB m_17_function2:
+MISSIONEND

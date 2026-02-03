@@ -1,0 +1,166 @@
+// Decompiled from "WIL_LE2.scr" Using Epic GTA2 Script Decompiler by T.M.
+
+OBJ_DATA m_3_obj1
+TIMER_DATA m_3_timer1
+COUNTER m_3_count1 = 149
+COUNTER m_3_count2 = 0
+COUNTER m_3_count3 = 0
+COUNTER m_3_count4 = 0
+COUNTER m_3_count5 = 0
+CAR_DATA m_3_auto1
+CHAR_DATA m_3_chr1
+
+m_3_function1:
+	SET count2 = 1
+	SET count4 = 1
+	SET savecount10 = 0
+	SET_DEATHARREST_STATE (p1, OFF)
+	DISPLAY_MESSAGE (583)
+	DISPLAY_BRIEF (388)
+	m_3_obj1 = CREATE_OBJ (28.50, 106.50, 3.00) 0 BRIEFCASE END
+	SET m_3_count4 = 1
+	POINT_ARROW_AT (arrow1, m_3_obj1)
+	WHILE_EXEC ( NOT ( LOCATE_CHARACTER_ON_FOOT(p1, 28.50, 106.50, 3.00, 1.00, 1.00) ) )
+				IF ( HAS_CHAR_BEEN_ARRESTED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (676)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount10 = 1
+							RETURN
+				ENDIF
+				IF ( HAS_CHARACTER_DIED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (669)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount10 = 1
+							RETURN
+				ENDIF
+	ENDWHILE
+	REMOVE_ARROW (arrow1)
+	DELETE_ITEM (m_3_obj1)
+	SET m_3_count2 = 1
+	DISPLAY_BRIEF (390)
+	POINT_ARROW_AT (arrow1, 13.50, 105.50, 3.00)
+	WHILE_EXEC ( NOT ( LOCATE_CHARACTER_ON_FOOT(p1, 13.50, 105.50, 3.00, 1.00, 1.00) ) )
+				IF ( HAS_CHAR_BEEN_ARRESTED(p1) )
+							DISPLAY_BRIEF_NOW (391)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount10 = 1
+							RETURN
+				ENDIF
+				IF ( HAS_CHARACTER_DIED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (669)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount10 = 1
+							RETURN
+				ENDIF
+	ENDWHILE
+	REMOVE_ARROW (arrow1)
+	m_3_obj1 = CREATE_OBJ (13.50, 105.50, 3.00) 0 BRIEFCASE END
+	SET m_3_count5 = 1
+	DISPLAY_TIMER (m_3_timer1, 5)
+	DISPLAY_BRIEF_NOW (393)
+	WHILE_EXEC ( NOT ( m_3_count1 = 0 ) )
+				--m_3_count1
+	ENDWHILE
+	EXPLODE_SMALL (m_3_obj1)
+	DELETE_ITEM (m_3_obj1)
+	SET m_3_count3 = 1
+	CHANGE_BLOCK LID (13, 105, 2) NOT_FLAT NOT_FLIP 0 180 265
+	CHANGE_BLOCK SIDE (14, 105, 3) LEFT WALL BULLET NOT_FLAT NOT_FLIP 0 264
+	CHANGE_BLOCK SIDE (13, 106, 3) TOP WALL BULLET NOT_FLAT NOT_FLIP 0 264
+	CHANGE_BLOCK TYPE (13, 105, 2) FIELD 0
+
+	m_3_function2:
+	DISPLAY_BRIEF (395)
+	m_3_auto1 = CREATE_CAR (125.50, 149.50, 2.00) 1 0 VAN END
+	m_3_chr1 = CREATE_CHAR (125.50, 148.50, 2.00) 1 0 CRIMINAL END
+	CHANGE_CAR_LOCK (m_3_auto1, LOCKOUT_PLAYER)
+	SET_CHAR_THREAT_SEARCH (m_3_chr1, NO_THREATS)
+	SET_CHAR_THREAT_REACTION (m_3_chr1, NO_REACTION)
+	SET_CHAR_OBJECTIVE (m_3_chr1, ENTER_CAR_AS_DRIVER, m_3_auto1)
+	POINT_ARROW_AT (arrow1, m_3_auto1)
+	WHILE_EXEC ( NOT ( IS_CAR_WRECKED(m_3_auto1) ) )
+				IF ( HAS_CHAR_BEEN_ARRESTED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (676)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount10 = 1
+							SET savecount135 = 1
+							RETURN
+				ENDIF
+				IF ( HAS_CHARACTER_DIED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (669)
+							DISPLAY_MESSAGE (122)
+							SET count6 = 1
+							SET savecount10 = 1
+							SET savecount135 = 1
+							RETURN
+				ENDIF
+	ENDWHILE
+	REMOVE_ARROW (arrow1)
+	IF ( count6 = 0 )
+				CLEAR_ALL_BRIEFS ()
+				DISPLAY_BRIEF_NOW (392)
+				DISPLAY_MESSAGE (121)
+				ADD_SCORE (p1, 20000)
+				ADD_MULTIPLIER (p1, 1)
+				CLEAR_WANTED_LEVEL (p1)
+				SET savecount60 = 1
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (looniegang, p1, 1)
+				IF ( savecount60 = 1 )
+							SET_PHONE_DEAD (obj7)
+							SET savecount146 = 1
+				ENDIF
+	ENDIF
+RETURN
+
+
+m_3_function3:
+	CLEAR_TIMER (m_3_timer1)
+	REMOVE_ARROW (arrow1)
+	SET count6 = 0
+	CLEAR_WANTED_LEVEL (p1)
+	SET_DEATHARREST_STATE (p1, ON)
+	IF ( ( m_3_count4 = 1 )
+				AND ( m_3_count2 = 0 ) )
+
+				DELETE_ITEM (m_3_obj1)
+	ENDIF
+	IF ( ( m_3_count5 = 1 )
+				AND ( m_3_count3 = 0 ) )
+
+				DELETE_ITEM (m_3_obj1)
+	ENDIF
+	MISSION_HAS_FINISHED ()
+	IF ( savecount60 = 1 )
+				++savecount124
+				++savecount128
+	ENDIF
+	IF ( savecount10 = 1 )
+				++savecount131
+				++savecount125
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (looniegang, p1, -1)
+				CLEAR_WANTED_LEVEL (p1)
+	ENDIF
+	SET count2 = 0
+	SET count4 = 0
+RETURN
+
+MISSIONSTART
+IF ( savecount135 = 1 )
+			SET count2 = 1
+			SET count4 = 1
+			GOSUB m_3_function2:
+ELSE
+			GOSUB m_3_function1:
+ENDIF
+GOSUB m_3_function3:
+MISSIONEND

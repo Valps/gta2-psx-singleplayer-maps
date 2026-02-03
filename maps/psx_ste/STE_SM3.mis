@@ -1,0 +1,290 @@
+// Decompiled from "STE_SM3.scr" Using Epic GTA2 Script Decompiler by T.M.
+
+CHAR_DATA m_15_chr1
+CHAR_DATA m_15_chr2
+CHAR_DATA m_15_chr3
+CHAR_DATA m_15_chr4
+CHAR_DATA m_15_chr5
+CHAR_DATA m_15_chr6
+CHAR_DATA m_15_chr7
+CHAR_DATA m_15_chr8
+CHAR_DATA m_15_chr9
+CHAR_DATA m_15_chr10
+CHAR_DATA m_15_chr11
+CHAR_DATA m_15_chr12
+COUNTER m_15_count1 = 0
+COUNTER m_15_count2 = 0
+COUNTER m_15_count3 = 0
+COUNTER m_15_count4 = 0
+COUNTER m_15_count5 = 0
+COUNTER m_15_count6 = 0
+COUNTER m_15_count7 = 0
+COUNTER m_15_count8 = 0
+COUNTER m_15_count9 = 0
+COUNTER m_15_count10 = 0
+COUNTER m_15_count11 = 0
+COUNTER m_15_count12 = 0
+COUNTER m_15_count13 = 0
+COUNTER m_15_count14 = 0
+COUNTER m_15_count15 = 0
+OBJ_DATA m_15_obj1
+OBJ_DATA m_15_obj2
+OBJ_DATA m_15_obj3
+COUNTER m_15_count16 = 0
+COUNTER m_15_count17 = 0
+COUNTER m_15_count18 = 0
+COUNTER m_15_count19 = 3600
+
+m_15_function1:
+	SET savecount20 = 0
+	SET savecount82 = 1
+	SET savecount83 = 1
+	DISPLAY_MESSAGE (212)
+	DISPLAY_BRIEF (201)
+	m_15_obj1 = CREATE_OBJ (178.50, 248.50, 2.00) 0 POWERGEN END
+	m_15_obj2 = CREATE_OBJ (173.50, 248.50, 2.00) 0 POWERGEN END
+	m_15_obj3 = CREATE_OBJ (168.50, 248.50, 2.00) 0 POWERGEN END
+	m_15_chr10 = CREATE_CHAR (177.40, 247.60, 2.00) 7 185 CRIMINAL END
+	SET_CHAR_THREAT_REACTION (m_15_chr10, REACT_AS_NORMAL)
+	GIVE_WEAPON (m_15_chr10, MACHINE_GUN)
+	ADD_CHAR_TO_GANG (m_15_chr10, sciegang)
+	SET_CHAR_OBJECTIVE (m_15_chr10, WAIT_ON_FOOT)
+	m_15_chr11 = CREATE_CHAR (173.40, 247.60, 2.00) 7 180 CRIMINAL END
+	SET_CHAR_THREAT_REACTION (m_15_chr11, REACT_AS_NORMAL)
+	GIVE_WEAPON (m_15_chr11, MACHINE_GUN)
+	ADD_CHAR_TO_GANG (m_15_chr11, sciegang)
+	SET_CHAR_OBJECTIVE (m_15_chr11, WAIT_ON_FOOT)
+	m_15_chr12 = CREATE_CHAR (169.40, 247.60, 2.00) 7 190 CRIMINAL END
+	SET_CHAR_THREAT_REACTION (m_15_chr12, REACT_AS_NORMAL)
+	GIVE_WEAPON (m_15_chr12, MACHINE_GUN)
+	ADD_CHAR_TO_GANG (m_15_chr12, sciegang)
+	SET_CHAR_OBJECTIVE (m_15_chr12, WAIT_ON_FOOT)
+	POINT_ARROW_AT (arrow1, 173.50, 248.50, 2.00)
+	WHILE_EXEC ( m_15_count1 = 0 )
+				IF ( IS_ITEM_ACCURATELY_ONSCREEN(m_15_obj2) )
+							REMOVE_ARROW (arrow1)
+							DISPLAY_BRIEF (202)
+							SET m_15_count1 = 1
+							SET m_15_count15 = 1
+							DISPLAY_TIMER (timer1, 120)
+							SET m_15_count3 = 3599
+				ENDIF
+	ENDWHILE
+	WHILE_EXEC ( m_15_count3 > 0 )
+				IF ( m_15_count15 = 1 )
+							--m_15_count3
+				ENDIF
+				IF ( m_15_count9 = 0 )
+							IF ( CHECK_OBJ_MODEL(m_15_obj1, POWERGEN_DEAD) )
+										DISPLAY_BRIEF (203)
+										++m_15_count2
+										SET m_15_count9 = 1
+							ENDIF
+				ENDIF
+				IF ( m_15_count10 = 0 )
+							IF ( CHECK_OBJ_MODEL(m_15_obj2, POWERGEN_DEAD) )
+										DISPLAY_BRIEF (204)
+										++m_15_count2
+										SET m_15_count10 = 1
+							ENDIF
+				ENDIF
+				IF ( m_15_count11 = 0 )
+							IF ( CHECK_OBJ_MODEL(m_15_obj3, POWERGEN_DEAD) )
+										DISPLAY_BRIEF (205)
+										++m_15_count2
+										SET m_15_count11 = 1
+							ENDIF
+				ENDIF
+				IF ( m_15_count2 = 3 )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (206)
+							SET savecount20 = 1
+							DISPLAY_MESSAGE (414)
+							RETURN
+				ENDIF
+				SET m_15_count17 = (m_15_count19 - m_15_count3)
+				SET m_15_count18 = (m_15_count17 / 480)
+				IF ( m_15_count16 <= m_15_count18 )
+							IF ( m_15_count4 = 0 )
+										m_15_chr1 = CREATE_CHAR (177.50, 193.50, 2.00) 5 0 CRIMINAL END
+										SET_CHAR_THREAT_REACTION (m_15_chr1, REACT_AS_NORMAL)
+										GIVE_WEAPON (m_15_chr1, MACHINE_GUN)
+										ADD_CHAR_TO_GANG (m_15_chr1, redngang)
+										SET_CHAR_OBJECTIVE (m_15_chr1, GOTO_AREA_ON_FOOT, 178.50, 244.50, 2.00)
+										SET m_15_count4 = 1
+										++m_15_count16
+							ENDIF
+							IF ( m_15_count5 = 0 )
+										m_15_chr2 = CREATE_CHAR (124.50, 193.50, 2.00) 5 0 CRIMINAL END
+										SET_CHAR_THREAT_REACTION (m_15_chr2, REACT_AS_NORMAL)
+										GIVE_WEAPON (m_15_chr2, MACHINE_GUN)
+										ADD_CHAR_TO_GANG (m_15_chr2, redngang)
+										SET_CHAR_OBJECTIVE (m_15_chr2, GOTO_AREA_ON_FOOT, 173.50, 244.50, 2.00)
+										SET m_15_count5 = 1
+										++m_15_count16
+							ENDIF
+							IF ( m_15_count6 = 0 )
+										m_15_chr3 = CREATE_CHAR (201.50, 171.50, 2.00) 5 0 CRIMINAL END
+										SET_CHAR_THREAT_REACTION (m_15_chr3, REACT_AS_NORMAL)
+										GIVE_WEAPON (m_15_chr3, MACHINE_GUN)
+										ADD_CHAR_TO_GANG (m_15_chr3, redngang)
+										SET_CHAR_OBJECTIVE (m_15_chr3, GOTO_AREA_ON_FOOT, 168.50, 244.50, 2.00)
+										SET m_15_count6 = 1
+										++m_15_count16
+							ENDIF
+				ENDIF
+				IF ( ( m_15_count4 = 1 )
+							AND ( m_15_count12 = 0 ) )
+
+							IF ( IS_CHAR_OBJECTIVE_PASSED(m_15_chr1) )
+										GIVE_WEAPON (m_15_chr1, ROCKET_LAUNCHER)
+										SET_CHAR_THREAT_REACTION (m_15_chr1, NO_REACTION)
+										SET_CHAR_OBJECTIVE (m_15_chr1, DESTROY_OBJECT, m_15_obj1)
+										SET m_15_count12 = 1
+							ENDIF
+				ENDIF
+				IF ( ( m_15_count5 = 1 )
+							AND ( m_15_count13 = 0 ) )
+
+							IF ( IS_CHAR_OBJECTIVE_PASSED(m_15_chr2) )
+										GIVE_WEAPON (m_15_chr2, ROCKET_LAUNCHER)
+										SET_CHAR_THREAT_REACTION (m_15_chr2, NO_REACTION)
+										SET_CHAR_OBJECTIVE (m_15_chr2, DESTROY_OBJECT, m_15_obj2)
+										SET m_15_count13 = 1
+							ENDIF
+				ENDIF
+				IF ( ( m_15_count6 = 1 )
+							AND ( m_15_count14 = 0 ) )
+
+							IF ( IS_CHAR_OBJECTIVE_PASSED(m_15_chr3) )
+										GIVE_WEAPON (m_15_chr3, ROCKET_LAUNCHER)
+										SET_CHAR_THREAT_REACTION (m_15_chr3, NO_REACTION)
+										SET_CHAR_OBJECTIVE (m_15_chr3, DESTROY_OBJECT, m_15_obj3)
+										SET m_15_count14 = 1
+							ENDIF
+				ENDIF
+				IF ( m_15_count4 = 1 )
+							POINT_ARROW_AT (arrow1, m_15_chr1)
+				ELSE
+							REMOVE_ARROW (arrow1)
+				ENDIF
+				IF ( m_15_count5 = 1 )
+							POINT_ARROW_AT (arrow3, m_15_chr2)
+				ELSE
+							REMOVE_ARROW (arrow3)
+				ENDIF
+				IF ( m_15_count6 = 1 )
+							POINT_ARROW_AT (arrow4, m_15_chr3)
+				ELSE
+							REMOVE_ARROW (arrow4)
+				ENDIF
+				IF ( m_15_count4 = 1 )
+							IF ( HAS_CHARACTER_DIED(m_15_chr1) )
+										SET m_15_count4 = 0
+										SET m_15_count12 = 0
+							ENDIF
+				ENDIF
+				IF ( m_15_count5 = 1 )
+							IF ( HAS_CHARACTER_DIED(m_15_chr2) )
+										SET m_15_count5 = 0
+										SET m_15_count13 = 0
+							ENDIF
+				ENDIF
+				IF ( m_15_count6 = 1 )
+							IF ( HAS_CHARACTER_DIED(m_15_chr3) )
+										SET m_15_count6 = 0
+										SET m_15_count14 = 0
+							ENDIF
+				ENDIF
+				IF ( m_15_count12 = 1 )
+							IF ( ( ( m_15_count4 = 1 )
+										AND ( IS_CHAR_OBJECTIVE_PASSED(m_15_chr1) ) )
+										AND ( m_15_count10 = 0 ) )
+
+										SET_CHAR_OBJECTIVE (m_15_chr1, DESTROY_OBJECT, m_15_obj2)
+							ELSE
+										IF ( m_15_count11 = 0 )
+													SET_CHAR_OBJECTIVE (m_15_chr1, DESTROY_OBJECT, m_15_obj3)
+										ENDIF
+							ENDIF
+				ENDIF
+				IF ( m_15_count13 = 1 )
+							IF ( ( ( m_15_count5 = 1 )
+										AND ( IS_CHAR_OBJECTIVE_PASSED(m_15_chr2) ) )
+										AND ( m_15_count9 = 0 ) )
+
+										SET_CHAR_OBJECTIVE (m_15_chr2, DESTROY_OBJECT, m_15_obj1)
+							ELSE
+										IF ( m_15_count11 = 0 )
+													SET_CHAR_OBJECTIVE (m_15_chr2, DESTROY_OBJECT, m_15_obj3)
+										ENDIF
+							ENDIF
+				ENDIF
+				IF ( m_15_count14 = 1 )
+							IF ( ( ( m_15_count6 = 1 )
+										AND ( IS_CHAR_OBJECTIVE_PASSED(m_15_chr3) ) )
+										AND ( m_15_count10 = 0 ) )
+
+										SET_CHAR_OBJECTIVE (m_15_chr3, DESTROY_OBJECT, m_15_obj2)
+							ELSE
+										IF ( m_15_count9 = 0 )
+													SET_CHAR_OBJECTIVE (m_15_chr3, DESTROY_OBJECT, m_15_obj1)
+										ENDIF
+							ENDIF
+				ENDIF
+	ENDWHILE
+	IF ( m_15_count2 = 0 )
+				CLEAR_ALL_BRIEFS ()
+				ADD_SCORE (p1, 50000)
+				DISPLAY_BRIEF (207)
+	ENDIF
+	IF ( m_15_count2 = 1 )
+				CLEAR_ALL_BRIEFS ()
+				ADD_SCORE (p1, 30000)
+				DISPLAY_BRIEF (208)
+	ENDIF
+	IF ( m_15_count2 = 2 )
+				CLEAR_ALL_BRIEFS ()
+				ADD_SCORE (p1, 10000)
+				DISPLAY_BRIEF (209)
+	ENDIF
+	SET savecount62 = 1
+	DISPLAY_MESSAGE (415)
+	ADD_MULTIPLIER (p1, 1)
+	CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (sciegang, p1, 1)
+	CLEAR_WANTED_LEVEL (p1)
+	IF ( savecount49 = 1 )
+				SET_PHONE_DEAD (obj28)
+				DISABLE_THREAD_TRIGGER (trigger3)
+	ENDIF
+	IF ( savecount50 = 1 )
+				SET_PHONE_DEAD (obj29)
+				DISABLE_THREAD_TRIGGER (trigger4)
+	ENDIF
+RETURN
+
+
+m_15_function2:
+	CLEAR_TIMER (timer1)
+	REMOVE_ARROW (arrow1)
+	REMOVE_ARROW (arrow3)
+	REMOVE_ARROW (arrow4)
+	IF ( savecount62 = 1 )
+				++savecount86
+				++savecount92
+	ENDIF
+	IF ( CHECK_DEATHARREST_EXECUTED() )
+				++savecount89
+				++savecount93
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (sciegang, p1, -1)
+				CLEAR_WANTED_LEVEL (p1)
+	ENDIF
+	MISSION_HAS_FINISHED ()
+	SET savecount82 = 0
+	SET savecount83 = 0
+RETURN
+
+MISSIONSTART
+GOSUB m_15_function1:
+GOSUB m_15_function2:
+MISSIONEND

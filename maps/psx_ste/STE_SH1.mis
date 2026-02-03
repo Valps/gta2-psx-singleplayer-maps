@@ -1,0 +1,437 @@
+// Decompiled from "STE_SH1.scr" Using Epic GTA2 Script Decompiler by T.M.
+
+CAR_DATA m_11_auto1
+CAR_DATA m_11_auto2
+CHAR_DATA m_11_chr1
+CHAR_DATA m_11_chr2
+CHAR_DATA m_11_chr3
+CHAR_DATA m_11_chr4
+CHAR_DATA m_11_chr5
+OBJ_DATA m_11_obj1
+COUNTER m_11_count1 = 0
+COUNTER m_11_count2 = 0
+COUNTER m_11_count3 = 7199
+COUNTER m_11_count4 = 0
+COUNTER m_11_count5 = 0
+COUNTER m_11_count6 = 0
+COUNTER m_11_count7 = 0
+COUNTER m_11_count8 = 0
+COUNTER m_11_count9 = 0
+COUNTER m_11_count10 = 0
+COUNTER m_11_count11 = 0
+COUNTER m_11_count12 = 0
+COUNTER m_11_count13 = 0
+COUNTER m_11_count14 = 0
+COUNTER m_11_count15 = 0
+COUNTER m_11_count16 = 0
+COUNTER m_11_count17 = 0
+COUNTER m_11_count18 = 0
+COUNTER m_11_count19 = 0
+COUNTER m_11_count20 = 0
+COUNTER m_11_count21 = 0
+COUNTER m_11_count22 = 0
+COUNTER m_11_count23 = 0
+COUNTER m_11_count24 = 0
+COUNTER m_11_count25 = 0
+COUNTER m_11_count26 = 0
+COUNTER m_11_count27 = 0
+COUNTER m_11_count28 = 0
+COUNTER m_11_count29 = 0
+COUNTER m_11_count30 = 0
+COUNTER m_11_count31 = 0
+COUNTER m_11_count32 = 0
+COUNTER m_11_count33 = 0
+COUNTER m_11_count34 = 0
+COUNTER m_11_count35 = 0
+
+m_11_function1:
+	SET savecount9 = 0
+	SET savecount82 = 1
+	SET savecount83 = 1
+	DISPLAY_MESSAGE (213)
+	m_11_obj1 = CREATE_OBJ (222.50, 241.50, 255.00) 0 REMOTE END
+	m_11_auto2 = CREATE_CAR (217.50, 245.50, 2.00) 0 270 STYPECAB END
+	DISPLAY_BRIEF (222)
+	POINT_ARROW_AT (arrow1, m_11_obj1)
+	WHILE_EXEC ( m_11_count1 = 0 )
+				IF ( m_11_count21 = 0 )
+							IF ( IS_CAR_WRECKED(m_11_auto2) )
+										SET m_11_count21 = 1
+										CLEAR_ALL_BRIEFS ()
+										DISPLAY_BRIEF (231)
+										SET savecount9 = 1
+										DISPLAY_MESSAGE (414)
+										RETURN
+							ENDIF
+				ENDIF
+				IF ( ( ( LOCATE_CHARACTER_ON_FOOT(p1, 222.50, 241.50, 5.00, 0.30, 0.20) )
+							AND ( m_11_count4 = 0 ) )
+							AND ( m_11_count21 = 0 ) )
+
+							POINT_ARROW_AT (arrow1, m_11_auto2)
+							DELETE_ITEM (m_11_obj1)
+							DISPLAY_BRIEF (223)
+							SET m_11_count20 = 1
+							SET m_11_count4 = 1
+				ENDIF
+				IF ( m_11_count21 = 0 )
+							IF ( ( ( m_11_count20 = 1 )
+										AND ( NOT ( IS_BRIEF_ONSCREEN() ) ) )
+										AND ( m_11_count5 = 0 ) )
+
+										TAKE_REMOTE_CONTROL_OF_CAR (p1, m_11_auto2)
+										SET m_11_count4 = 2
+										SET m_11_count5 = 1
+										REMOVE_ARROW (arrow1)
+							ENDIF
+				ENDIF
+				IF ( ( m_11_count20 = 1 )
+							AND ( m_11_count21 = 0 ) )
+
+							IF ( ( ( IS_ITEM_ONSCREEN(m_11_auto2) )
+										AND ( NOT ( IS_BRIEF_ONSCREEN() ) ) )
+										AND ( m_11_count6 = 0 ) )
+
+										DISPLAY_MESSAGE (224)
+										SET m_11_count5 = 1
+										SET m_11_count6 = 1
+										DISPLAY_TIMER (timer2, 120)
+										SET m_11_count3 = 3600
+							ENDIF
+				ENDIF
+				IF ( m_11_count6 = 1 )
+							--m_11_count3
+				ENDIF
+				IF ( m_11_count21 = 0 )
+							IF ( ( IS_CAR_IN_BLOCK(m_11_auto2, 225.50, 243.50, 2.00, 3.00, 4.00) )
+										AND ( m_11_count7 = 0 ) )
+
+										++m_11_count2
+										SET m_11_count7 = 1
+										SET m_11_count8 = 0
+							ENDIF
+				ENDIF
+				IF ( ( m_11_count2 = 1 )
+							AND ( m_11_count25 = 0 ) )
+
+							DISPLAY_MESSAGE (225)
+							SET m_11_count25 = 1
+				ENDIF
+				IF ( ( m_11_count2 = 2 )
+							AND ( m_11_count26 = 0 ) )
+
+							DISPLAY_MESSAGE (226)
+							SET m_11_count26 = 1
+				ENDIF
+				IF ( ( m_11_count2 = 3 )
+							AND ( m_11_count27 = 0 ) )
+
+							DISPLAY_MESSAGE (227)
+							SET m_11_count27 = 1
+				ENDIF
+				IF ( ( m_11_count2 = 4 )
+							AND ( m_11_count28 = 0 ) )
+
+							DISPLAY_MESSAGE (228)
+							SET m_11_count28 = 1
+				ENDIF
+				IF ( ( m_11_count2 = 5 )
+							AND ( m_11_count29 = 0 ) )
+
+							DISPLAY_MESSAGE (229)
+							SET m_11_count29 = 1
+				ENDIF
+				IF ( m_11_count21 = 0 )
+							IF ( ( IS_CAR_IN_BLOCK(m_11_auto2, 218.50, 244.50, 2.00, 5.00, 4.00) )
+										AND ( m_11_count8 = 0 ) )
+
+										SET m_11_count7 = 0
+										SET m_11_count8 = 1
+							ENDIF
+				ENDIF
+				IF ( ( m_11_count3 > 0 )
+							AND ( m_11_count2 = 5 ) )
+
+							DISPLAY_BRIEF (230)
+							SET m_11_count2 = 6
+							SET m_11_count1 = 1
+				ENDIF
+				IF ( m_11_count3 = 0 )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (240)
+							SET savecount9 = 1
+							DISPLAY_MESSAGE (414)
+							RETURN
+				ENDIF
+	ENDWHILE
+	CLEAR_TIMER (timer2)
+	EXPLODE (m_11_auto2)
+	DELAY_HERE (100)
+	DISPLAY_BRIEF (232)
+	DELAY_HERE (100)
+	m_11_auto1 = CREATE_CAR (214.00, 228.50, 2.00) 0 180 STYPECAB END
+	SET m_11_count22 = 1
+	CHANGE_CAR_LOCK (m_11_auto1, LOCKOUT_PLAYER)
+	m_11_chr1 = CREATE_CHAR (107.50, 231.50, 2.00) 19 0 DUMMY END
+	SET_CHAR_OBJECTIVE (m_11_chr1, WAIT_ON_FOOT)
+	SET_CHAR_THREAT_REACTION (m_11_chr1, NO_REACTION)
+	DELAY_HERE (100)
+	DISPLAY_BRIEF (233)
+	TAKE_REMOTE_CONTROL_OF_CAR (p1, m_11_auto1)
+	POINT_ARROW_AT (arrow1, m_11_chr1)
+	WHILE_EXEC ( m_11_count17 = 0 )
+				IF ( ( ( m_11_count12 = 0 )
+							AND ( m_11_count16 = 0 ) )
+							AND ( IS_CAR_WRECKED(m_11_auto1) ) )
+
+							SET m_11_count23 = 0
+							WHILE_EXEC ( m_11_count23 < 70 )
+										++m_11_count23
+										ENDEXEC
+							ENDWHILE
+							CLEAR_ALL_BRIEFS ()
+							SET savecount9 = 1
+							DISPLAY_MESSAGE (414)
+							RETURN
+				ENDIF
+				IF ( ( m_11_count9 = 0 )
+							AND ( IS_ITEM_ONSCREEN(m_11_chr1) ) )
+
+							DISPLAY_BRIEF (235)
+							SET m_11_count9 = 1
+							CHANGE_CAR_LOCK (m_11_auto1, UNLOCKED)
+				ENDIF
+				IF ( ( m_11_count9 = 1 )
+							AND ( IS_ITEM_ONSCREEN(m_11_chr1) ) )
+
+							SET_CHAR_OBJECTIVE (m_11_chr1, ENTER_CAR_AS_PASSENGER, m_11_auto1)
+							SET m_11_count9 = 2
+				ENDIF
+				IF ( ( m_11_count9 = 2 )
+							AND ( IS_CHAR_OBJECTIVE_PASSED(m_11_chr1) ) )
+
+							SET m_11_count12 = 1
+							SET m_11_count9 = 3
+							REMOVE_ARROW (arrow1)
+							DISPLAY_BRIEF (234)
+				ENDIF
+				IF ( m_11_count12 = 1 )
+							IF ( ( IS_CAR_WRECKED(m_11_auto1) )
+										AND ( m_11_count17 = 0 ) )
+
+										SET m_11_count23 = 0
+										WHILE_EXEC ( m_11_count23 < 70 )
+													++m_11_count23
+													ENDEXEC
+										ENDWHILE
+										SET m_11_count17 = 1
+										DISPLAY_BRIEF (236)
+										m_11_auto1 = CREATE_CAR (214.00, 228.50, 2.00) 0 180 STYPECAB END
+										SET m_11_count22 = 1
+										CHANGE_CAR_LOCK (m_11_auto1, LOCKOUT_PLAYER)
+										TAKE_REMOTE_CONTROL_OF_CAR (p1, m_11_auto1)
+										m_11_chr2 = CREATE_CHAR (21.50, 92.50, 2.00) 15 180 DUMMY END
+										SET_CHAR_OBJECTIVE (m_11_chr2, WAIT_ON_FOOT)
+										SET_CHAR_THREAT_REACTION (m_11_chr2, NO_REACTION)
+							ENDIF
+				ENDIF
+				IF ( ( m_11_count12 = 0 )
+							AND ( HAS_CHARACTER_DIED(m_11_chr1) ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (237)
+							SET savecount9 = 1
+							DISPLAY_MESSAGE (414)
+							RETURN
+				ENDIF
+	ENDWHILE
+	POINT_ARROW_AT (arrow1, m_11_chr2)
+	WHILE_EXEC ( m_11_count24 = 0 )
+				IF ( ( ( m_11_count13 = 0 )
+							AND ( m_11_count16 = 0 ) )
+							AND ( IS_CAR_WRECKED(m_11_auto1) ) )
+
+							SET m_11_count23 = 0
+							WHILE_EXEC ( m_11_count23 < 70 )
+										++m_11_count23
+										ENDEXEC
+							ENDWHILE
+							CLEAR_ALL_BRIEFS ()
+							SET savecount9 = 1
+							DISPLAY_MESSAGE (414)
+							RETURN
+				ENDIF
+				IF ( ( m_11_count10 = 0 )
+							AND ( IS_ITEM_ONSCREEN(m_11_chr2) ) )
+
+							DISPLAY_BRIEF (235)
+							SET m_11_count10 = 1
+							CHANGE_CAR_LOCK (m_11_auto1, UNLOCKED)
+				ENDIF
+				IF ( ( m_11_count10 = 1 )
+							AND ( IS_ITEM_ONSCREEN(m_11_chr2) ) )
+
+							SET_CHAR_OBJECTIVE (m_11_chr2, ENTER_CAR_AS_PASSENGER, m_11_auto1)
+							SET m_11_count10 = 2
+				ENDIF
+				IF ( ( m_11_count10 = 2 )
+							AND ( IS_CHAR_OBJECTIVE_PASSED(m_11_chr2) ) )
+
+							SET m_11_count13 = 1
+							SET m_11_count10 = 3
+							REMOVE_ARROW (arrow1)
+							DISPLAY_BRIEF (234)
+				ENDIF
+				IF ( m_11_count13 = 1 )
+							IF ( ( IS_CAR_WRECKED(m_11_auto1) )
+										AND ( m_11_count24 = 0 ) )
+
+										SET m_11_count23 = 0
+										WHILE_EXEC ( m_11_count23 < 70 )
+													++m_11_count23
+													ENDEXEC
+										ENDWHILE
+										SET m_11_count24 = 1
+										DISPLAY_BRIEF (238)
+										m_11_auto1 = CREATE_CAR (214.00, 228.50, 2.00) 0 180 STYPECAB END
+										SET m_11_count22 = 1
+										CHANGE_CAR_LOCK (m_11_auto1, LOCKOUT_PLAYER)
+										TAKE_REMOTE_CONTROL_OF_CAR (p1, m_11_auto1)
+										m_11_chr3 = CREATE_CHAR (179.50, 75.50, 2.00) 20 0 DUMMY END
+										SET_CHAR_OBJECTIVE (m_11_chr3, WAIT_ON_FOOT)
+										SET_CHAR_THREAT_REACTION (m_11_chr3, NO_REACTION)
+							ENDIF
+				ENDIF
+				IF ( ( m_11_count13 = 0 )
+							AND ( HAS_CHARACTER_DIED(m_11_chr2) ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (237)
+							SET savecount9 = 1
+							DISPLAY_MESSAGE (414)
+							RETURN
+				ENDIF
+	ENDWHILE
+	POINT_ARROW_AT (arrow1, m_11_chr3)
+	WHILE_EXEC ( m_11_count19 = 0 )
+				IF ( ( ( m_11_count14 = 0 )
+							AND ( m_11_count16 = 0 ) )
+							AND ( IS_CAR_WRECKED(m_11_auto1) ) )
+
+							SET m_11_count23 = 0
+							WHILE_EXEC ( m_11_count23 < 70 )
+										++m_11_count23
+										ENDEXEC
+							ENDWHILE
+							CLEAR_ALL_BRIEFS ()
+							SET savecount9 = 1
+							DISPLAY_MESSAGE (414)
+							RETURN
+				ENDIF
+				IF ( ( m_11_count11 = 0 )
+							AND ( IS_ITEM_ONSCREEN(m_11_chr3) ) )
+
+							DISPLAY_BRIEF (235)
+							SET m_11_count11 = 1
+							CHANGE_CAR_LOCK (m_11_auto1, UNLOCKED)
+				ENDIF
+				IF ( ( m_11_count11 = 1 )
+							AND ( IS_ITEM_ONSCREEN(m_11_chr3) ) )
+
+							SET_CHAR_OBJECTIVE (m_11_chr3, ENTER_CAR_AS_PASSENGER, m_11_auto1)
+							SET m_11_count11 = 2
+				ENDIF
+				IF ( ( m_11_count11 = 2 )
+							AND ( IS_CHAR_OBJECTIVE_PASSED(m_11_chr3) ) )
+
+							SET m_11_count14 = 1
+							SET m_11_count11 = 3
+							REMOVE_ARROW (arrow1)
+							DISPLAY_BRIEF (234)
+				ENDIF
+				IF ( m_11_count14 = 1 )
+							IF ( ( IS_CAR_WRECKED(m_11_auto1) )
+										AND ( m_11_count19 = 0 ) )
+
+										SET m_11_count19 = 1
+							ENDIF
+				ENDIF
+				IF ( ( m_11_count14 = 0 )
+							AND ( HAS_CHARACTER_DIED(m_11_chr3) ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (237)
+							SET savecount9 = 1
+							DISPLAY_MESSAGE (414)
+							EXPLODE (m_11_auto1)
+							RETURN
+				ENDIF
+				IF ( ( ( m_11_count12 = 1 )
+							OR ( m_11_count13 = 1 ) )
+							OR ( m_11_count14 = 1 ) )
+
+							IF ( CHECK_CAR_DAMAGE_LEVEL(m_11_auto1, 20) )
+										EXPLODE (m_11_auto1)
+							ENDIF
+				ENDIF
+	ENDWHILE
+	CLEAR_ALL_BRIEFS ()
+	ADD_SCORE (p1, 70000)
+	SET savecount51 = 1
+	DISPLAY_MESSAGE (415)
+	DISPLAY_BRIEF (239)
+	CLEAR_WANTED_LEVEL (p1)
+	ADD_MULTIPLIER (p1, 1)
+	CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (sciegang, p1, 1)
+RETURN
+
+
+m_11_function2:
+	REMOVE_ARROW (arrow1)
+	CLEAR_TIMER (timer2)
+	IF ( m_11_count21 = 0 )
+				IF ( NOT ( IS_CAR_WRECKED(m_11_auto2) ) )
+							EXPLODE (m_11_auto2)
+				ENDIF
+	ENDIF
+	IF ( ( m_11_count22 = 1 )
+				AND ( m_11_count17 = 0 ) )
+
+				IF ( NOT ( IS_CAR_WRECKED(m_11_auto1) ) )
+							EXPLODE (m_11_auto1)
+				ENDIF
+	ENDIF
+	IF ( ( m_11_count22 = 1 )
+				AND ( m_11_count24 = 0 ) )
+
+				IF ( NOT ( IS_CAR_WRECKED(m_11_auto1) ) )
+							EXPLODE (m_11_auto1)
+				ENDIF
+	ENDIF
+	IF ( ( m_11_count22 = 1 )
+				AND ( m_11_count19 = 0 ) )
+
+				IF ( NOT ( IS_CAR_WRECKED(m_11_auto1) ) )
+							EXPLODE (m_11_auto1)
+				ENDIF
+	ENDIF
+	IF ( savecount51 = 1 )
+				++savecount86
+				++savecount92
+				CLEAR_TIMER (timer2)
+	ENDIF
+	IF ( CHECK_DEATHARREST_EXECUTED() )
+				++savecount89
+				++savecount93
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (sciegang, p1, -1)
+				CLEAR_WANTED_LEVEL (p1)
+	ENDIF
+	MISSION_HAS_FINISHED ()
+	SET savecount82 = 0
+	SET savecount83 = 0
+RETURN
+
+MISSIONSTART
+GOSUB m_11_function1:
+GOSUB m_11_function2:
+MISSIONEND

@@ -1,0 +1,246 @@
+// Decompiled from "WIL_TRA.scr" Using Epic GTA2 Script Decompiler by T.M.
+
+OBJ_DATA m_9_obj1
+OBJ_DATA m_9_obj2
+CAR_DATA m_9_auto1
+
+m_9_function1:
+	SET savecount139 = 0
+	SET_DEATHARREST_STATE (p1, OFF)
+	m_9_auto1 = CREATE_CAR (156.50, 142.50, 2.00) 1 0 MESSER END
+	DISPLAY_MESSAGE (580)
+	DISPLAY_BRIEF (398)
+	DISPLAY_BRIEF (399)
+	WHILE_EXEC ( NOT ( count7 = 1 ) )
+				IF ( HAS_CHARACTER_DIED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (407)
+							SET count6 = 1
+							SET savecount139 = 1
+							RETURN
+				ENDIF
+				IF ( HAS_CHAR_BEEN_ARRESTED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (407)
+							SET count6 = 1
+							SET savecount139 = 1
+							RETURN
+				ENDIF
+				IF ( NOT ( LOCATE_CHARACTER_ANY_MEANS(p1, 159.50, 140.50, 2.00, 17.00, 14.00) ) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (401)
+							SET count6 = 1
+							SET savecount139 = 1
+							RETURN
+				ENDIF
+				IF ( ( count13 = 0 )
+							AND ( IS_CAR_WRECKED(m_9_auto1) ) )
+
+							SET count12 = 1
+							SET count13 = 1
+				ENDIF
+				IF ( NOT ( count8 = 1 ) )
+							DISPLAY_BRIEF (402)
+							SET count8 = 1
+				ENDIF
+				IF ( NOT ( count9 = 1 ) )
+							DISPLAY_BRIEF (403)
+							SET count9 = 1
+				ENDIF
+				IF ( NOT ( count10 = 1 ) )
+							DISPLAY_BRIEF (404)
+							SET count10 = 1
+				ENDIF
+				IF ( NOT ( count11 = 1 ) )
+							DISPLAY_BRIEF (405)
+							SET count11 = 1
+				ENDIF
+				IF ( NOT ( IS_BRIEF_ONSCREEN() ) )
+							SET count7 = 1
+				ENDIF
+	ENDWHILE
+	SET count2 = 1
+	SET count5 = 1
+	IF ( ( count12 = 0 )
+				AND ( NOT ( IS_CHARACTER_IN_ANY_CAR(p1) ) ) )
+
+				DISPLAY_BRIEF (406)
+				POINT_ARROW_AT (arrow1, m_9_auto1)
+				CHANGE_CAR_LOCK (m_9_auto1, LOCKOUT_THIEF)
+	ENDIF
+	WHILE_EXEC ( NOT ( IS_CHARACTER_IN_ANY_CAR(p1) ) )
+				IF ( HAS_CHARACTER_DIED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (407)
+							SET count6 = 1
+							SET savecount139 = 1
+							RETURN
+				ENDIF
+				IF ( HAS_CHAR_BEEN_ARRESTED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (407)
+							SET count6 = 1
+							SET savecount139 = 1
+							RETURN
+				ENDIF
+				IF ( ( count15 = 0 )
+							AND ( IS_CAR_WRECKED(m_9_auto1) ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (408)
+							REMOVE_ARROW (arrow1)
+							SET count15 = 1
+				ENDIF
+				IF ( ( count16 = 0 )
+							AND ( HAS_CAR_JUST_SUNK(m_9_auto1) ) )
+
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (410)
+							REMOVE_ARROW (arrow1)
+							SET count16 = 1
+				ENDIF
+	ENDWHILE
+	REMOVE_ARROW (arrow1)
+	IF ( IS_CHARACTER_IN_CAR(p1, m_9_auto1) )
+				GIVE_WEAPON (p1, PISTOL, 10)
+	ENDIF
+	DISPLAY_BRIEF (411)
+	POINT_ARROW_AT (arrow1, 188.50, 37.50, 2.00)
+	WHILE_EXEC ( NOT ( LOCATE_CHARACTER_ON_FOOT(p1, 188.50, 37.50, 2.00, 1.00, 1.00) ) )
+				IF ( HAS_CHARACTER_DIED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (407)
+							SET count6 = 1
+							SET savecount139 = 1
+							RETURN
+				ENDIF
+				IF ( HAS_CHAR_BEEN_ARRESTED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (407)
+							SET count6 = 1
+							SET savecount139 = 1
+							RETURN
+				ENDIF
+				IF ( ( count17 = 0 )
+							AND ( HAS_CHARACTER_DIED(p1) ) )
+
+							SET count17 = 1
+				ENDIF
+	ENDWHILE
+	REMOVE_ARROW (arrow1)
+	DELAY_HERE (500)
+	DISPLAY_BRIEF (412)
+	POINT_ARROW_AT (arrow1, 38.50, 38.50, 2.00)
+	WHILE_EXEC ( NOT ( LOCATE_CHARACTER_ON_FOOT(p1, 38.50, 38.50, 2.00, 0.50, 0.50) ) )
+				IF ( HAS_CHARACTER_DIED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (407)
+							SET count6 = 1
+							SET savecount139 = 1
+							RETURN
+				ENDIF
+				IF ( HAS_CHAR_BEEN_ARRESTED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (407)
+							SET count6 = 1
+							SET savecount139 = 1
+							RETURN
+				ENDIF
+				IF ( ( count18 = 0 )
+							AND ( HAS_CHARACTER_DIED(p1) ) )
+
+							SET count18 = 1
+				ENDIF
+	ENDWHILE
+	REMOVE_ARROW (arrow1)
+	DELAY_HERE (500)
+	DISPLAY_BRIEF (413)
+	POINT_ARROW_AT (arrow1, 31.00, 157.00, 2.00)
+	WHILE_EXEC ( NOT ( LOCATE_CHARACTER_ON_FOOT(p1, 31.00, 157.00, 2.00, 0.50, 0.50) ) )
+				IF ( HAS_CHARACTER_DIED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (407)
+							SET count6 = 1
+							SET savecount139 = 1
+							RETURN
+				ENDIF
+				IF ( HAS_CHAR_BEEN_ARRESTED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (407)
+							SET count6 = 1
+							SET savecount139 = 1
+							RETURN
+				ENDIF
+				IF ( ( count19 = 0 )
+							AND ( HAS_CHARACTER_DIED(p1) ) )
+
+							SET count19 = 1
+				ENDIF
+	ENDWHILE
+	REMOVE_ARROW (arrow1)
+	DELAY_HERE (500)
+	DISPLAY_BRIEF (414)
+	POINT_ARROW_AT (arrow1, 159.50, 139.50, 2.00)
+	WHILE_EXEC ( NOT ( LOCATE_CHARACTER_ANY_MEANS(p1, 159.50, 139.50, 2.00, 0.50, 0.50) ) )
+				IF ( HAS_CHARACTER_DIED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (407)
+							SET count6 = 1
+							SET savecount139 = 1
+							RETURN
+				ENDIF
+				IF ( HAS_CHAR_BEEN_ARRESTED(p1) )
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF_NOW (407)
+							SET count6 = 1
+							SET savecount139 = 1
+							RETURN
+				ENDIF
+	ENDWHILE
+	REMOVE_ARROW (arrow1)
+	IF ( count6 = 0 )
+				CLEAR_ALL_BRIEFS ()
+				DISPLAY_BRIEF_NOW (415)
+				ADD_SCORE (p1, 20000)
+				CLEAR_WANTED_LEVEL (p1)
+				m_9_obj1 = CREATE_OBJ (160.50, 138.50, 2.00) 0 COLLECT_01 30 END
+				m_9_obj2 = CREATE_OBJ (161.50, 138.50, 2.00) 0 BONUS_TOKEN END
+				SET savecount138 = 1
+				IF ( savecount138 = 1 )
+							SET_PHONE_DEAD (obj19)
+							SET savecount155 = 1
+				ENDIF
+	ENDIF
+RETURN
+
+
+m_9_function2:
+	SET count6 = 0
+	CLEAR_WANTED_LEVEL (p1)
+	REMOVE_ARROW (arrow1)
+	SET count20 = 0
+	SET savecount139 = 0
+	SET count7 = 0
+	SET_DEATHARREST_STATE (p1, ON)
+	MISSION_HAS_FINISHED ()
+	SET count2 = 0
+	SET count5 = 0
+RETURN
+
+
+m_9_function3:
+	IF ( ( ( count2 = 0 )
+				AND ( savecount138 = 0 ) )
+				AND ( savecount139 = 0 ) )
+
+				GOSUB m_9_function1:
+				GOSUB m_9_function2:
+	ENDIF
+	IF ( savecount138 = 0 )
+				ENABLE_THREAD_TRIGGER (trigger16)
+	ENDIF
+RETURN
+
+MISSIONSTART
+GOSUB m_9_function3:
+MISSIONEND

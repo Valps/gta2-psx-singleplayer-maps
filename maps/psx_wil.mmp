@@ -1,0 +1,5 @@
+[MapFiles]
+GMPFile = psx_wil.gmp
+STYFile = psx_wil.sty
+SCRFile =  psx_wil.scr
+Description = PSX Downtown Singleplayer

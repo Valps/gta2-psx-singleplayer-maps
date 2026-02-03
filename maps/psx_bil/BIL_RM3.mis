@@ -1,0 +1,345 @@
+// Decompiled from "BIL_RM3.scr" Using Epic GTA2 Script Decompiler by T.M.
+
+CAR_DATA m_15_auto1
+CAR_DATA m_15_auto2
+CAR_DATA m_15_auto3
+CAR_DATA m_15_auto4
+CAR_DATA m_15_auto5
+CAR_DATA m_15_auto6
+CHAR_DATA m_15_chr1
+CHAR_DATA m_15_chr2
+CHAR_DATA m_15_chr3
+CHAR_DATA m_15_chr4
+CHAR_DATA m_15_chr5
+CHAR_DATA m_15_chr6
+CHAR_DATA m_15_chr7
+CHAR_DATA m_15_chr8
+CHAR_DATA m_15_chr9
+COUNTER m_15_count1 = 0
+COUNTER m_15_count2 = 0
+COUNTER m_15_count3 = 0
+COUNTER m_15_count4 = 0
+COUNTER m_15_count5 = 0
+COUNTER m_15_count6 = 0
+COUNTER m_15_count7 = 0
+COUNTER m_15_count8 = 0
+COUNTER m_15_count9 = 0
+COUNTER m_15_count10 = 0
+COUNTER m_15_count11 = 0
+COUNTER m_15_count12 = 0
+COUNTER m_15_count13 = 0
+COUNTER m_15_count14 = 0
+COUNTER m_15_count15 = 0
+COUNTER m_15_count16 = 0
+COUNTER m_15_count17 = 0
+OBJ_DATA m_15_obj1
+OBJ_DATA m_15_obj2
+OBJ_DATA m_15_obj3
+
+m_15_function1:
+	SET savecount18 = 0
+	EXEC
+	SET savecount78 = 1
+	SET savecount80 = 1
+	DISPLAY_MESSAGE (567)
+	DISPLAY_BRIEF (450)
+	DISPLAY_BRIEF (440)
+	m_15_obj1 = CREATE_OBJ (197.50, 15.50, 2.00) 0 COLLECT_02 15 END
+	m_15_obj2 = CREATE_OBJ (198.50, 15.50, 2.00) 0 COLLECT_03 20 END
+	FORCE_CLEANUP (m_15_obj1)
+	FORCE_CLEANUP (m_15_obj2)
+	m_15_obj3 = CREATE_OBJ (144.00, 45.50, 2.00) 0 INVISIBLE_TARGET END
+	m_15_auto4 = CREATE_CAR (144.00, 46.50, 2.00) 28 265 BUICK END
+	CHANGE_CAR_LOCK (m_15_auto4, LOCKED)
+	SET_CAR_BULLETPROOF (m_15_auto4, ON)
+	SET_CAR_FLAMEPROOF (m_15_auto4, ON)
+	SET_CAR_NO_COLLIDE (m_15_auto4)
+	m_15_auto5 = CREATE_CAR (142.50, 46.50, 2.00) 28 95 BUICK END
+	CHANGE_CAR_LOCK (m_15_auto5, LOCKED)
+	SET_CAR_BULLETPROOF (m_15_auto5, ON)
+	SET_CAR_FLAMEPROOF (m_15_auto5, ON)
+	SET_CAR_NO_COLLIDE (m_15_auto5)
+	m_15_auto2 = CREATE_CAR (223.50, 72.50, 2.00) -1 180 TANK END
+	SET_CAR_BULLETPROOF (m_15_auto2, ON)
+	SET_CAR_BULLETPROOF (m_15_auto2, ON)
+	CHANGE_CAR_LOCK (m_15_auto2, LOCKED)
+	m_15_chr2 = CREATE_CHAR_INSIDE_CAR (m_15_auto2) 8 TANK_DRIVER END
+	SET_CHAR_THREAT_SEARCH (m_15_chr2, NO_THREATS)
+	SET_CHAR_THREAT_REACTION (m_15_chr2, NO_REACTION)
+	ADD_CHAR_TO_GANG (m_15_chr2, zaibgang)
+	SET_CHAR_DRIVE_AGGRESSION (m_15_chr2, ON)
+	SET_CHAR_MAX_DRIVESPEED (m_15_chr2, 0.02)
+	SET_CHAR_OBJECTIVE (m_15_chr2, GOTO_AREA_IN_CAR, 145.00, 53.50, 2.00)
+	m_15_chr6 = CREATE_CHAR (222.50, 73.50, 2.00) 8 180 CRIMINAL END
+	SET_CHAR_THREAT_SEARCH (m_15_chr6, AREA_PLAYER_ONLY)
+	SET_CHAR_THREAT_REACTION (m_15_chr6, REACT_AS_NORMAL)
+	GIVE_WEAPON (m_15_chr6, MACHINE_GUN)
+	ADD_CHAR_TO_GANG (m_15_chr6, zaibgang)
+	ADD_GROUP_TO_CHARACTER (m_15_chr6, 1)
+	SET_GROUP_TYPE (m_15_chr6, CHAIN)
+	SET_CHAR_OBJECTIVE (m_15_chr6, FOLLOW_CAR_ON_FOOT_WITH_OFFSET, m_15_auto2, 90, 1.00)
+	m_15_chr7 = CREATE_CHAR (224.50, 73.50, 2.00) 8 180 CRIMINAL END
+	SET_CHAR_THREAT_SEARCH (m_15_chr7, AREA_PLAYER_ONLY)
+	SET_CHAR_THREAT_REACTION (m_15_chr7, REACT_AS_NORMAL)
+	GIVE_WEAPON (m_15_chr7, MACHINE_GUN)
+	ADD_CHAR_TO_GANG (m_15_chr7, zaibgang)
+	ADD_GROUP_TO_CHARACTER (m_15_chr7, 1)
+	SET_GROUP_TYPE (m_15_chr7, CHAIN)
+	SET_CHAR_OBJECTIVE (m_15_chr7, FOLLOW_CAR_ON_FOOT_WITH_OFFSET, m_15_auto2, 270, 1.00)
+	m_15_auto6 = CREATE_CAR (145.50, 46.50, 2.00) 28 275 BUICK END
+	CHANGE_CAR_LOCK (m_15_auto6, LOCKED)
+	SET_CAR_BULLETPROOF (m_15_auto6, ON)
+	SET_CAR_FLAMEPROOF (m_15_auto6, ON)
+	SET_CAR_NO_COLLIDE (m_15_auto6)
+	m_15_auto3 = CREATE_CAR (223.50, 87.50, 2.00) -1 180 TANK END
+	SET_CAR_BULLETPROOF (m_15_auto3, ON)
+	SET_CAR_BULLETPROOF (m_15_auto3, ON)
+	CHANGE_CAR_LOCK (m_15_auto3, LOCKED)
+	m_15_chr3 = CREATE_CHAR_INSIDE_CAR (m_15_auto3) 8 TANK_DRIVER END
+	SET_CHAR_THREAT_SEARCH (m_15_chr3, NO_THREATS)
+	SET_CHAR_THREAT_REACTION (m_15_chr3, NO_REACTION)
+	ADD_CHAR_TO_GANG (m_15_chr3, zaibgang)
+	SET_CHAR_DRIVE_AGGRESSION (m_15_chr3, ON)
+	SET_CHAR_MAX_DRIVESPEED (m_15_chr3, 0.02)
+	SET_CHAR_OBJECTIVE (m_15_chr3, GOTO_AREA_IN_CAR, 147.00, 53.50, 2.00)
+	m_15_chr8 = CREATE_CHAR (222.50, 88.50, 2.00) 8 180 CRIMINAL END
+	SET_CHAR_THREAT_SEARCH (m_15_chr8, AREA_PLAYER_ONLY)
+	SET_CHAR_THREAT_REACTION (m_15_chr8, REACT_AS_NORMAL)
+	GIVE_WEAPON (m_15_chr8, MACHINE_GUN)
+	ADD_CHAR_TO_GANG (m_15_chr8, zaibgang)
+	ADD_GROUP_TO_CHARACTER (m_15_chr8, 1)
+	SET_GROUP_TYPE (m_15_chr8, CHAIN)
+	SET_CHAR_OBJECTIVE (m_15_chr8, FOLLOW_CAR_ON_FOOT_WITH_OFFSET, m_15_auto3, 90, 1.00)
+	m_15_chr9 = CREATE_CHAR (224.50, 88.50, 2.00) 8 180 CRIMINAL END
+	SET_CHAR_THREAT_SEARCH (m_15_chr9, AREA_PLAYER_ONLY)
+	SET_CHAR_THREAT_REACTION (m_15_chr9, REACT_AS_NORMAL)
+	GIVE_WEAPON (m_15_chr9, MACHINE_GUN)
+	ADD_CHAR_TO_GANG (m_15_chr9, zaibgang)
+	ADD_GROUP_TO_CHARACTER (m_15_chr9, 1)
+	SET_GROUP_TYPE (m_15_chr9, CHAIN)
+	SET_CHAR_OBJECTIVE (m_15_chr9, FOLLOW_CAR_ON_FOOT_WITH_OFFSET, m_15_auto3, 270, 1.00)
+	POINT_ARROW_AT (arrow2, m_15_auto2)
+	POINT_ARROW_AT (arrow3, m_15_auto3)
+	SET_CAR_DENSITY (m01, 100)
+	SET_CAR_DENSITY (m02, 100)
+	SET_CAR_DENSITY (m03, 100)
+	SET_CAR_DENSITY (m04, 100)
+	SET_CAR_DENSITY (m05, 100)
+	SET_CAR_DENSITY (m06, 100)
+	SET_CAR_DENSITY (m07, 100)
+	SET_CAR_DENSITY (m08, 100)
+	SET_CAR_DENSITY (m09, 100)
+	SET_CAR_DENSITY (m10, 100)
+	SET_CAR_DENSITY (m11, 100)
+	SET_CAR_DENSITY (m12, 100)
+	SET_CAR_DENSITY (m13, 100)
+	SET_CAR_DENSITY (m14, 100)
+	SET_CAR_DENSITY (m15, 100)
+	SET_CAR_DENSITY (cityinfo, 100)
+	ENDEXEC
+	WHILE_EXEC ( m_15_count13 < 2 )
+				IF ( ( ( m_15_count8 = 0 )
+							AND ( m_15_count11 = 0 ) )
+							AND ( IS_ITEM_ACCURATELY_ONSCREEN(m_15_auto2) ) )
+
+							MAKE_CHAR_DO_NOTHING (m_15_chr2)
+							SET_CHAR_OCCUPATION (m_15_chr2, ROAD_BLOCK_TANK_MAN)
+							MAKE_CHAR_DO_NOTHING (m_15_chr2)
+							SET m_15_count11 = 1
+							IF ( m_15_count16 = 0 )
+										DISPLAY_BRIEF_NOW (445)
+										SET m_15_count16 = 1
+							ENDIF
+				ENDIF
+				IF ( ( ( m_15_count8 = 0 )
+							AND ( m_15_count11 = 1 ) )
+							AND ( NOT ( IS_ITEM_ACCURATELY_ONSCREEN(m_15_auto2) ) ) )
+
+							SET m_15_count11 = 0
+							SET_CHAR_OCCUPATION (m_15_chr2, TANK_DRIVER)
+							SET_CHAR_OBJECTIVE (m_15_chr2, GOTO_AREA_IN_CAR, 145.00, 54.00, 2.00)
+				ENDIF
+				IF ( ( ( m_15_count9 = 0 )
+							AND ( m_15_count12 = 0 ) )
+							AND ( IS_ITEM_ACCURATELY_ONSCREEN(m_15_auto3) ) )
+
+							MAKE_CHAR_DO_NOTHING (m_15_chr3)
+							SET_CHAR_OCCUPATION (m_15_chr3, ROAD_BLOCK_TANK_MAN)
+							MAKE_CHAR_DO_NOTHING (m_15_chr3)
+							SET m_15_count12 = 1
+							IF ( m_15_count17 = 0 )
+										DISPLAY_BRIEF_NOW (446)
+										SET m_15_count17 = 1
+							ENDIF
+				ENDIF
+				IF ( ( ( m_15_count9 = 0 )
+							AND ( m_15_count12 = 1 ) )
+							AND ( NOT ( IS_ITEM_ACCURATELY_ONSCREEN(m_15_auto3) ) ) )
+
+							SET m_15_count12 = 0
+							SET_CHAR_OCCUPATION (m_15_chr3, TANK_DRIVER)
+							SET_CHAR_OBJECTIVE (m_15_chr3, GOTO_AREA_IN_CAR, 145.00, 54.00, 2.00)
+				ENDIF
+				IF ( ( IS_CAR_WRECKED(m_15_auto4) )
+							AND ( m_15_count4 = 0 ) )
+
+							SET m_15_count4 = 1
+				ENDIF
+				IF ( ( ( m_15_count4 = 1 )
+							AND ( m_15_count14 = 0 ) )
+							AND ( NOT ( DELAY(10) ) ) )
+
+							EXPLODE_NO_RING (144.30, 46.80, 3.00)
+							SET m_15_count14 = 1
+				ENDIF
+				IF ( ( ( m_15_count4 = 1 )
+							AND ( m_15_count14 = 1 ) )
+							AND ( NOT ( DELAY(10) ) ) )
+
+							EXPLODE (142.50, 46.50, 2.00)
+							SET m_15_count14 = 2
+				ENDIF
+				IF ( ( ( m_15_count4 = 1 )
+							AND ( m_15_count14 = 2 ) )
+							AND ( NOT ( DELAY(10) ) ) )
+
+							EXPLODE_NO_RING (142.80, 46.30, 3.00)
+							SET m_15_count14 = 3
+				ENDIF
+				IF ( ( ( m_15_count4 = 1 )
+							AND ( m_15_count14 = 3 ) )
+							AND ( NOT ( DELAY(10) ) ) )
+
+							EXPLODE (145.50, 46.50, 2.00)
+							SET m_15_count14 = 4
+				ENDIF
+				IF ( ( ( m_15_count4 = 1 )
+							AND ( m_15_count14 = 4 ) )
+							AND ( NOT ( DELAY(10) ) ) )
+
+							EXPLODE_NO_RING (145.50, 46.40, 3.00)
+							SET m_15_count14 = 5
+							SET m_15_count13 = 3
+							CLEAR_ALL_BRIEFS ()
+							DISPLAY_BRIEF (443)
+							SET savecount18 = 1
+							DISPLAY_MESSAGE (476)
+							RETURN
+				ENDIF
+				IF ( ( m_15_count8 = 0 )
+							AND ( IS_CAR_WRECKED(m_15_auto2) ) )
+
+							++m_15_count13
+							REMOVE_ARROW (arrow2)
+							SET m_15_count8 = 1
+							IF ( m_15_count13 = 1 )
+										DISPLAY_BRIEF_NOW (447)
+							ELSE
+										IF ( m_15_count13 = 2 )
+													DISPLAY_BRIEF_NOW (448)
+										ENDIF
+							ENDIF
+				ENDIF
+				IF ( ( m_15_count9 = 0 )
+							AND ( IS_CAR_WRECKED(m_15_auto3) ) )
+
+							++m_15_count13
+							REMOVE_ARROW (arrow3)
+							SET m_15_count9 = 1
+							IF ( m_15_count13 = 1 )
+										DISPLAY_BRIEF_NOW (447)
+							ELSE
+										IF ( m_15_count13 = 2 )
+													DISPLAY_BRIEF_NOW (448)
+										ENDIF
+							ENDIF
+				ENDIF
+				IF ( ( ( m_15_count8 = 0 )
+							AND ( IS_CAR_IN_BLOCK(m_15_auto2, 145.00, 53.50, 2.00, 1.50, 1.50) ) )
+							AND ( m_15_count2 = 0 ) )
+
+							SET m_15_count2 = 1
+							SET_CHAR_OBJECTIVE (m_15_chr2, FIRE_AT_OBJECT_FROM_VEHICLE, m_15_obj3)
+							DISPLAY_BRIEF_NOW (449)
+				ENDIF
+				IF ( ( ( m_15_count9 = 0 )
+							AND ( IS_CAR_IN_BLOCK(m_15_auto3, 147.00, 53.50, 2.00, 1.50, 1.50) ) )
+							AND ( m_15_count3 = 0 ) )
+
+							SET m_15_count3 = 1
+							SET_CHAR_OBJECTIVE (m_15_chr3, FIRE_AT_OBJECT_FROM_VEHICLE, m_15_obj3)
+							DISPLAY_BRIEF_NOW (449)
+				ENDIF
+	ENDWHILE
+	IF ( ( m_15_count13 = 2 )
+				AND ( savecount60 = 0 ) )
+
+				SET savecount60 = 1
+				CLEAR_ALL_BRIEFS ()
+				DISPLAY_BRIEF (441)
+				++savecount93
+				DISPLAY_MESSAGE (100)
+				ADD_SCORE (p1, 60000)
+				ADD_MULTIPLIER (p1, 1)
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (russgang, p1, 1)
+				CLEAR_WANTED_LEVEL (p1)
+				IF ( savecount50 = 1 )
+							SET_PHONE_DEAD (obj8)
+							DISABLE_THREAD_TRIGGER (trigger13)
+				ENDIF
+				IF ( savecount51 = 1 )
+							SET_PHONE_DEAD (obj9)
+							DISABLE_THREAD_TRIGGER (trigger14)
+				ENDIF
+				RETURN
+	ENDIF
+
+	m_15_function2:
+	REMOVE_ARROW (arrow1)
+	REMOVE_ARROW (arrow2)
+	REMOVE_ARROW (arrow3)
+	SET_CAR_DENSITY (cityinfo, 600)
+	SET_CAR_DENSITY (m01, 400)
+	SET_CAR_DENSITY (m02, 400)
+	SET_CAR_DENSITY (m03, 400)
+	SET_CAR_DENSITY (m04, 400)
+	SET_CAR_DENSITY (m05, 400)
+	SET_CAR_DENSITY (m06, 400)
+	SET_CAR_DENSITY (m07, 400)
+	SET_CAR_DENSITY (m08, 400)
+	SET_CAR_DENSITY (m09, 400)
+	SET_CAR_DENSITY (m10, 400)
+	SET_CAR_DENSITY (m11, 400)
+	SET_CAR_DENSITY (m12, 400)
+	SET_CAR_DENSITY (m13, 400)
+	SET_CAR_DENSITY (m14, 400)
+	SET_CAR_DENSITY (m15, 400)
+	IF ( savecount60 = 1 )
+				++savecount84
+				++savecount88
+				IF ( savecount84 = 7 )
+							DISPLAY_BRIEF (454)
+							DISPLAY_MESSAGE (453)
+				ENDIF
+	ENDIF
+	IF ( savecount18 = 1 )
+				++savecount87
+				++savecount89
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (russgang, p1, -1)
+				CLEAR_WANTED_LEVEL (p1)
+	ENDIF
+	IF ( CHECK_DEATHARREST_EXECUTED() )
+				++savecount87
+				++savecount89
+				CHANGE_GANG_CHAR_RESPECT_AND_UPDATE (russgang, p1, -1)
+				CLEAR_WANTED_LEVEL (p1)
+	ENDIF
+	MISSION_HAS_FINISHED ()
+	SET savecount78 = 0
+	SET savecount80 = 0
+RETURN
+
+MISSIONSTART
+GOSUB m_15_function1:
+GOSUB m_15_function2:
+MISSIONEND
